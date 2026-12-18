@@ -119,6 +119,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> 02 / Principles · Proposed 0.1</p>
           <h2 id="principles-title">Soft is a behavior,<br /><em>not just a shape.</em></h2>
           <p>Use these principles together. Material, response, legibility, and access are parts of one interaction—not separate polish passes.</p>
+          <p class="guide-links"><a href="#material-anatomy">Material anatomy <span aria-hidden="true">↘</span></a><a href="#motion-grammar">Motion grammar <span aria-hidden="true">↘</span></a></p>
         </div>
 
         <div class="principle-grid">
@@ -158,6 +159,80 @@
             <p>Prefer transform-based effects for simple surfaces so press feedback stays responsive without shifting surrounding content. Use heavier simulation only when its value justifies its cost.</p>
           </article>
         </div>
+      </section>
+
+      <section class="reference-section container" id="material-anatomy" aria-labelledby="material-title">
+        <div class="reference-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 03 / Material anatomy · Proposed 0.1</p>
+            <h2 id="material-title">Build a surface in layers.</h2>
+          </div>
+          <p>A Jelly surface suggests a soft body through a small set of visual cues. Treat these as optional tools, not a checklist: clarity and the component's purpose decide which layers belong.</p>
+        </div>
+
+        <div class="material-grid">
+          <article class="material-card"><span class="material-number">01</span><h3>Fill</h3><p>The main material color gives the surface its identity. Keep foreground content readable against the fill in every state.</p></article>
+          <article class="material-card"><span class="material-number">02</span><h3>Rim</h3><p>A restrained edge defines the silhouette and separates a surface from its surroundings. Do not use it as a substitute for the focus indicator.</p></article>
+          <article class="material-card"><span class="material-number">03</span><h3>Highlight</h3><p>A small, top-oriented highlight can suggest a light-catching material. Keep it clear of labels and essential icons.</p></article>
+          <article class="material-card"><span class="material-number">04</span><h3>Underside</h3><p>A darker lower edge adds body. Keep it visually attached to the surface rather than reading as a hard, detached shadow.</p></article>
+          <article class="material-card"><span class="material-number">05</span><h3>Depth</h3><p>Inner and outer shading add volume. Use depth sparingly and keep focus treatment visually separate from material shading.</p></article>
+          <article class="material-card"><span class="material-number">06</span><h3>Shape</h3><p>Soft corners and an elastic silhouette support the impression. Shape alone is not Jelly behavior; input response supplies that part.</p></article>
+        </div>
+
+        <div class="token-reference">
+          <div class="token-heading">
+            <div><p class="card-kicker">Exploration candidates</p><h3>Draft color tokens</h3></div>
+            <span class="draft-badge">Not contrast-approved</span>
+          </div>
+          <p>Values below describe this reference site's current art direction. They are not approved universal component colors; validate each text, focus, and state pairing before reuse.</p>
+          <div class="token-table-wrap" role="region" aria-label="Draft Jellyism color tokens" tabindex="0">
+            <table class="token-table">
+              <thead><tr><th scope="col">Token</th><th scope="col">Draft value</th><th scope="col">Current role</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>--jelly-canvas</code></th><td><code>#170F2E</code></td><td>Deep grape page background</td></tr>
+                <tr><th scope="row"><code>--jelly-surface</code></th><td><code>#2A1D52</code></td><td>Raised panel surface</td></tr>
+                <tr><th scope="row"><code>--jelly-surface-quiet</code></th><td><code>#21163F</code></td><td>Secondary panel surface</td></tr>
+                <tr><th scope="row"><code>--jelly-ink</code></th><td><code>#FFF6FF</code></td><td>Primary text</td></tr>
+                <tr><th scope="row"><code>--jelly-ink-muted</code></th><td><code>#CBBDEE</code></td><td>Supporting text</td></tr>
+                <tr><th scope="row"><code>--jelly-lime</code></th><td><code>#B4F03C</code></td><td>Primary candy accent</td></tr>
+                <tr><th scope="row"><code>--jelly-pink</code></th><td><code>#FF4FA8</code></td><td>Secondary accent</td></tr>
+                <tr><th scope="row"><code>--jelly-cyan</code></th><td><code>#3EE0FF</code></td><td>Link and focus exploration</td></tr>
+                <tr><th scope="row"><code>--jelly-rim</code></th><td><code>#4A3A80</code></td><td>Surface edge</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="token-source">The remaining shape and material values are also draft. See <a href="https://github.com/braxys/jellyism/blob/main/design/FOUNDATION.md">the foundation document</a>.</p>
+        </div>
+      </section>
+
+      <section class="reference-section container" id="motion-grammar" aria-labelledby="motion-title">
+        <div class="reference-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 04 / Motion grammar · Proposed 0.1</p>
+            <h2 id="motion-title">Let input lead the motion.</h2>
+          </div>
+          <p>Motion makes an interaction legible when it follows the user's action. No movement is required for every state, and no animation should be the only way to understand a control.</p>
+        </div>
+
+        <dl class="motion-matrix">
+          <div><dt>Rest</dt><dd>A stable surface with no ambient wobble.</dd></div>
+          <div><dt>Hover</dt><dd>An optional, subtle enhancement. It never replaces press or focus feedback.</dd></div>
+          <div><dt>Focus-visible</dt><dd>A persistent, high-contrast indicator, visually separate from the material rim and shadow.</dd></div>
+          <div><dt>Press</dt><dd>Feedback begins with input. The surface may compress and widen while its label stays optically stable.</dd></div>
+          <div><dt>Held</dt><dd>The pressed state remains while input is held; do not add unrelated repeating motion.</dd></div>
+          <div><dt>Release</dt><dd>The surface settles back to rest. Any overshoot should be controlled and brief.</dd></div>
+          <div><dt>Cancel</dt><dd>Pointer cancellation, lost capture, or focus loss clears a held state instead of leaving the surface stuck.</dd></div>
+          <div><dt>Disabled</dt><dd>Show a clearly unavailable state and avoid playful feedback that suggests activation.</dd></div>
+          <div><dt>Reduced motion</dt><dd>Remove squash animation. Keep a clear immediate cue such as an outline or depth change; honor the system preference.</dd></div>
+          <div><dt>Drag</dt><dd>Use input-following deformation only where dragging is meaningful to the component.</dd></div>
+        </dl>
+
+        <div class="motion-notes">
+          <article><h3>Match the input path</h3><p>Support pointer and touch without relying on hover. Preserve native keyboard access and provide a visible focus state. A control's action semantics must remain clear alongside its tactile feedback.</p></article>
+          <article><h3>Keep motion within bounds</h3><p>Prefer transforms for simple deformation so layout does not shift. Leave surrounding space for the silhouette and focus ring. Test repeated use and ordinary devices before increasing complexity.</p></article>
+        </div>
+
+        <aside class="experiment-note"><p class="card-kicker">Demo values only · Experimental</p><p>The current button demo scales its surface from 1× to at most 1.14× horizontally and down to 0.89× vertically. Press feedback uses a 90ms transition; release uses a 470ms spring-like curve. These are implementation values for one specimen, not universal timing or intensity requirements.</p></aside>
       </section>
 
       <section class="button-guide container" id="button-guide" aria-labelledby="button-guide-title">

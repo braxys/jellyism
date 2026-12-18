@@ -6,6 +6,8 @@ The Vite home-page slice and experimental button are implemented. The button now
 
 The home page now includes expanded Definition and Principles sections. Neighboring-style distinctions are presented as working project language, not historical classifications.
 
+Material anatomy and motion grammar guidance are now on the home page. Their tokens, timings, and interaction values remain proposed or experimental; validation is still pending.
+
 - [x] Choose the working project name: Jellyism.
 - [x] Draft the design foundation and site architecture.
 - [x] Define initial MVP boundaries.
@@ -17,7 +19,7 @@ The home page now includes expanded Definition and Principles sections. Neighbor
 - [x] Publish a concise definition and principles on the home page.
 - [x] Build the first documentation shell and anchor navigation.
 - [ ] Create canonical button, card, input, switch, tabs, and dialog specimens.
-- [ ] Build the first interactive motion/material playground.
+- [x] Build the first interactive motion/material playground (initial demo).
 - [ ] Add copyable vanilla CSS/HTML and draft tokens.
 - [ ] Document keyboard, focus, contrast, reduced motion, touch, and performance for each specimen.
 - [ ] Mark the spec as proposed and invite feedback.
