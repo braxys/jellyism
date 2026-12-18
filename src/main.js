@@ -7,6 +7,8 @@ const reducedMotion = document.querySelector('#reduced-motion');
 const motionDescription = document.querySelector('#motion-description');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const jellyCard = document.querySelector('#jelly-card');
+const jellyTextarea = document.querySelector('#jelly-textarea');
+const inputCount = document.querySelector('#input-count');
 
 let isPressed = false;
 let isCardPressed = false;
@@ -89,6 +91,13 @@ jellyCard.addEventListener('keyup', (event) => {
   if (event.key === 'Enter') setCardPressed(false);
 });
 jellyCard.addEventListener('blur', () => setCardPressed(false));
+
+function updateInputCount() {
+  inputCount.textContent = jellyTextarea.value.length;
+}
+
+jellyTextarea.addEventListener('input', updateInputCount);
+updateInputCount();
 
 setIntensity(intensity.value);
 

@@ -10,6 +10,8 @@ Material anatomy and motion grammar guidance are now on the home page. Their tok
 
 The first experimental card / interactive tile is now documented on the home page and in [CARD.md](CARD.md). It uses a native link, stable content, and a decorative surface that responds to pointer and keyboard input.
 
+The first experimental input / textarea is now documented on the home page and in [INPUT.md](INPUT.md). It keeps native editing behavior and responds through focus styling rather than deforming the entered content.
+
 - [x] Choose the working project name: Jellyism.
 - [x] Draft the design foundation and site architecture.
 - [x] Define initial MVP boundaries.
@@ -20,7 +22,7 @@ The first experimental card / interactive tile is now documented on the home pag
 
 - [x] Publish a concise definition and principles on the home page.
 - [x] Build the first documentation shell and anchor navigation.
-- [ ] Create canonical button, card, input, switch, tabs, and dialog specimens.
+- [ ] Create canonical button, card, input, switch, tabs, and dialog specimens. Current button, card, and input examples remain experimental.
 - [x] Build the first interactive motion/material playground (initial demo).
 - [ ] Add copyable vanilla CSS/HTML and draft tokens.
 - [ ] Document keyboard, focus, contrast, reduced motion, touch, and performance for each specimen.

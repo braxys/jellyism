@@ -119,7 +119,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> 02 / Principles · Proposed 0.1</p>
           <h2 id="principles-title">Soft is a behavior,<br /><em>not just a shape.</em></h2>
           <p>Use these principles together. Material, response, legibility, and access are parts of one interaction—not separate polish passes.</p>
-          <p class="guide-links"><a href="#material-anatomy">Material anatomy <span aria-hidden="true">↘</span></a><a href="#motion-grammar">Motion grammar <span aria-hidden="true">↘</span></a><a href="#card-specimen">Card specimen <span aria-hidden="true">↘</span></a></p>
+          <p class="guide-links"><a href="#material-anatomy">Material anatomy <span aria-hidden="true">↘</span></a><a href="#motion-grammar">Motion grammar <span aria-hidden="true">↘</span></a><a href="#card-specimen">Card specimen <span aria-hidden="true">↘</span></a><a href="#input-specimen">Input specimen <span aria-hidden="true">↘</span></a></p>
         </div>
 
         <div class="principle-grid">
@@ -306,6 +306,79 @@
 &lt;/a&gt;</code></pre>
           <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/CARD.md">implementation notes</a>, <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>, and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">input handlers</a>. The current handler adds the held state for pointer input and the Enter key.</p>
           <p>Color tokens, deformation values, and timings remain draft or experimental. The card is not canonical.</p>
+        </details>
+      </section>
+
+      <section class="reference-section container input-reference-section" id="input-specimen" aria-labelledby="input-title">
+        <div class="reference-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 06 / Input and textarea · Experimental</p>
+            <h2 id="input-title">Give the field space to breathe.</h2>
+          </div>
+          <p>Text controls need a soft surface and a calm editing experience. Their value, caret, selection, labels, and validation messages must remain stable while the field responds to focus.</p>
+        </div>
+
+        <div class="input-demo-layout">
+          <div class="input-demo-panel">
+            <div class="field-group">
+              <label for="jelly-input">Project name</label>
+              <div class="jelly-field">
+                <span class="field-surface" aria-hidden="true"></span>
+                <input id="jelly-input" type="text" value="Jellyism" aria-describedby="jelly-input-help" />
+              </div>
+              <p class="field-help" id="jelly-input-help">A short name for your interface experiment.</p>
+            </div>
+            <div class="field-group">
+              <label for="jelly-textarea">Material note</label>
+              <div class="jelly-field jelly-textarea-field">
+                <span class="field-surface" aria-hidden="true"></span>
+                <textarea id="jelly-textarea" rows="4" maxlength="240" aria-describedby="jelly-textarea-help">Keep the content steady while the surface responds.</textarea>
+              </div>
+              <p class="field-help" id="jelly-textarea-help"><span id="input-count">54</span>/240 characters</p>
+            </div>
+          </div>
+
+          <div class="input-contract" id="input-notes">
+            <p class="card-kicker">Interaction contract</p>
+            <h3>Focus is the response.</h3>
+            <dl class="state-list">
+              <div><dt>Rest</dt><dd>Stable field with a clear label and helper text.</dd></div>
+              <div><dt>Focus</dt><dd>Surface lifts optically through border and depth; the field box does not move.</dd></div>
+              <div><dt>Typing</dt><dd>Value, caret, selection, and line wrapping stay native and untransformed.</dd></div>
+              <div><dt>Validation</dt><dd>Reserve space for a message or status so feedback does not cause unexpected shifts.</dd></div>
+              <div><dt>Reduced motion</dt><dd>Remove transition; keep focus, error, and helper cues immediate.</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="guide-columns input-guide-columns">
+          <div>
+            <h3>Purpose and anatomy</h3>
+            <ul>
+              <li><strong>Native control:</strong> keeps browser editing, keyboard, selection, and assistive technology behavior.</li>
+              <li><strong>Field surface:</strong> owns fill, rim, and depth. It responds to `:focus-within` without scaling the value.</li>
+              <li><strong>Label and help:</strong> remain outside the transform and stay associated with the control.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Use with restraint</h3>
+            <p>Use a readable radius and enough padding for a comfortable target. Do not hide labels inside placeholders, and do not use deformation to signal an error or replace a text message.</p>
+            <p>For dense forms, repeated entry, or long content, reduce decoration and prioritize scanability. A field can be Jelly in its surface treatment without animating while users type.</p>
+          </div>
+        </div>
+
+        <details class="recipe">
+          <summary>Inspect the input recipe</summary>
+          <p>Keep the label, control, and help text associated in the markup. The surface is decorative and does not receive focus.</p>
+          <pre tabindex="0" aria-label="Input HTML layer structure"><code>&lt;label for="project-name"&gt;Project name&lt;/label&gt;
+&lt;div class="jelly-field"&gt;
+  &lt;span class="field-surface" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;input id="project-name" type="text"
+    aria-describedby="project-name-help" /&gt;
+&lt;/div&gt;
+&lt;p id="project-name-help"&gt;A short name for your experiment.&lt;/p&gt;</code></pre>
+          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/INPUT.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>. The character count in this demo uses a small native input handler in <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">main.js</a>.</p>
+          <p>Color tokens and field states remain draft or experimental. The input specimen is not canonical.</p>
         </details>
       </section>
 

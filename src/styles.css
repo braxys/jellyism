@@ -1135,6 +1135,140 @@ input[type='range']::-moz-range-thumb {
   margin-top: 14px;
 }
 
+.input-demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 18px;
+}
+
+.input-demo-panel {
+  display: grid;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--jelly-line);
+  border-radius: 22px;
+  background: rgba(42, 29, 82, 0.42);
+}
+
+.field-group {
+  display: grid;
+  gap: 9px;
+}
+
+.field-group > label {
+  color: var(--jelly-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.jelly-field {
+  position: relative;
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--jelly-canvas-deep);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.field-surface {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid var(--jelly-rim);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.jelly-field:focus-within {
+  box-shadow: 0 8px 20px rgba(7, 3, 20, 0.18);
+}
+
+.jelly-field:focus-within .field-surface {
+  border-color: var(--jelly-cyan);
+  box-shadow: 0 0 0 3px rgba(62, 224, 255, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.jelly-field input,
+.jelly-field textarea {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--jelly-ink);
+  caret-color: var(--jelly-cyan);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.jelly-field input {
+  min-height: 52px;
+  padding: 13px 16px;
+}
+
+.jelly-field textarea {
+  min-height: 124px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.jelly-field input::selection,
+.jelly-field textarea::selection {
+  background: rgba(62, 224, 255, 0.35);
+}
+
+.field-help {
+  margin: 0;
+  color: var(--jelly-ink-muted);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.jelly-textarea-field {
+  min-height: 124px;
+}
+
+.input-contract {
+  padding: 24px;
+  border: 1px solid var(--jelly-rim);
+  border-radius: 22px;
+  background: var(--jelly-surface-quiet);
+}
+
+.input-contract .card-kicker {
+  margin-bottom: 8px;
+}
+
+.input-contract h3 {
+  margin-bottom: 18px;
+  font-size: 1.22rem;
+}
+
+.input-guide-columns {
+  margin-top: 30px;
+}
+
+.input-guide-columns p + p {
+  margin-top: 14px;
+}
+
+.input-reference-section .recipe {
+  margin-top: 30px;
+}
+
+.is-reduced-motion .jelly-field,
+.is-reduced-motion .field-surface {
+  transition: none;
+}
+
+.is-reduced-motion .jelly-field:focus-within .field-surface {
+  transform: none;
+}
+
 .is-reduced-motion .jelly-card-demo .jelly-card-surface {
   transition: none;
 }
@@ -1363,6 +1497,15 @@ input[type='range']::-moz-range-thumb {
     box-shadow: 0 0 0 4px rgba(62, 224, 255, 0.26), inset 0 6px 0 rgba(255, 255, 255, 0.35);
     transform: none;
   }
+
+  .jelly-field,
+  .field-surface {
+    transition: none;
+  }
+
+  .jelly-field:focus-within .field-surface {
+    transform: none;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1412,6 +1555,10 @@ input[type='range']::-moz-range-thumb {
     grid-template-columns: 1fr;
   }
 
+  .input-demo-layout {
+    grid-template-columns: 1fr;
+  }
+
   .section-heading > p:last-child {
     max-width: 480px;
   }
@@ -1428,6 +1575,10 @@ input[type='range']::-moz-range-thumb {
 
   .card-demo-stage {
     padding: 14px;
+  }
+
+  .input-demo-panel {
+    padding: 20px;
   }
 
   .jelly-card-content {

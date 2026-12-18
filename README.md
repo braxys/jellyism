@@ -26,6 +26,7 @@ This repository is being prepared as a design standard and learning resource. It
 - [Decision log](docs/DECISIONS.md)
 - [Experimental button specimen](docs/BUTTON.md)
 - [Experimental card specimen](docs/CARD.md)
+- [Experimental input specimen](docs/INPUT.md)
 
 ## Run the reference site locally
 
