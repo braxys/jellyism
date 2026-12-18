@@ -25,6 +25,7 @@ This repository is being prepared as a design standard and learning resource. It
 - [Roadmap](docs/ROADMAP.md)
 - [Decision log](docs/DECISIONS.md)
 - [Experimental button specimen](docs/BUTTON.md)
+- [Experimental card specimen](docs/CARD.md)
 
 ## Run the reference site locally
 

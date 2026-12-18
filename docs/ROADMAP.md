@@ -8,6 +8,8 @@ The home page now includes expanded Definition and Principles sections. Neighbor
 
 Material anatomy and motion grammar guidance are now on the home page. Their tokens, timings, and interaction values remain proposed or experimental; validation is still pending.
 
+The first experimental card / interactive tile is now documented on the home page and in [CARD.md](CARD.md). It uses a native link, stable content, and a decorative surface that responds to pointer and keyboard input.
+
 - [x] Choose the working project name: Jellyism.
 - [x] Draft the design foundation and site architecture.
 - [x] Define initial MVP boundaries.

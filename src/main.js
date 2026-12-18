@@ -6,8 +6,10 @@ const intensityValue = document.querySelector('#intensity-value');
 const reducedMotion = document.querySelector('#reduced-motion');
 const motionDescription = document.querySelector('#motion-description');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const jellyCard = document.querySelector('#jelly-card');
 
 let isPressed = false;
+let isCardPressed = false;
 
 function setIntensity(value) {
   const amount = Number(value) / 100;
@@ -65,6 +67,28 @@ jellyButton.addEventListener('keyup', (event) => {
   setPressed(false, 'keyboard');
 });
 jellyButton.addEventListener('blur', () => setPressed(false));
+
+function setCardPressed(next) {
+  if (isCardPressed === next) return;
+
+  isCardPressed = next;
+  jellyCard.classList.toggle('is-pressed', next);
+}
+
+jellyCard.addEventListener('pointerdown', (event) => {
+  jellyCard.setPointerCapture(event.pointerId);
+  setCardPressed(true);
+});
+jellyCard.addEventListener('pointerup', () => setCardPressed(false));
+jellyCard.addEventListener('pointercancel', () => setCardPressed(false));
+jellyCard.addEventListener('lostpointercapture', () => setCardPressed(false));
+jellyCard.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') setCardPressed(true);
+});
+jellyCard.addEventListener('keyup', (event) => {
+  if (event.key === 'Enter') setCardPressed(false);
+});
+jellyCard.addEventListener('blur', () => setCardPressed(false));
 
 setIntensity(intensity.value);
 

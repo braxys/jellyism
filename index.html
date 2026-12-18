@@ -119,7 +119,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> 02 / Principles · Proposed 0.1</p>
           <h2 id="principles-title">Soft is a behavior,<br /><em>not just a shape.</em></h2>
           <p>Use these principles together. Material, response, legibility, and access are parts of one interaction—not separate polish passes.</p>
-          <p class="guide-links"><a href="#material-anatomy">Material anatomy <span aria-hidden="true">↘</span></a><a href="#motion-grammar">Motion grammar <span aria-hidden="true">↘</span></a></p>
+          <p class="guide-links"><a href="#material-anatomy">Material anatomy <span aria-hidden="true">↘</span></a><a href="#motion-grammar">Motion grammar <span aria-hidden="true">↘</span></a><a href="#card-specimen">Card specimen <span aria-hidden="true">↘</span></a></p>
         </div>
 
         <div class="principle-grid">
@@ -233,6 +233,80 @@
         </div>
 
         <aside class="experiment-note"><p class="card-kicker">Demo values only · Experimental</p><p>The current button demo scales its surface from 1× to at most 1.14× horizontally and down to 0.89× vertically. Press feedback uses a 90ms transition; release uses a 470ms spring-like curve. These are implementation values for one specimen, not universal timing or intensity requirements.</p></aside>
+      </section>
+
+      <section class="reference-section container card-reference-section" id="card-specimen" aria-labelledby="card-title">
+        <div class="reference-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 05 / Card and interactive tile · Experimental</p>
+            <h2 id="card-title">Let the tile give a little.</h2>
+          </div>
+          <p>A card can carry more content than a button, so its surface should respond without distorting the reading area. This example uses a native link for navigation and keeps its copy stable.</p>
+        </div>
+
+        <div class="card-demo-layout">
+          <div class="card-demo-stage">
+            <a class="jelly-card-demo" id="jelly-card" href="#card-notes" aria-describedby="card-demo-description">
+              <span class="jelly-card-surface" aria-hidden="true">
+                <span class="jelly-card-gloss"></span>
+                <span class="jelly-card-orb"></span>
+              </span>
+              <span class="jelly-card-content">
+                <span class="card-demo-meta">Interactive tile / 05</span>
+                <span class="card-demo-title">Make room for a little give.</span>
+                <span class="card-demo-copy">A card can feel soft while its message stays steady and easy to scan.</span>
+                <span class="card-demo-link">Read the card notes <span aria-hidden="true">↗</span></span>
+              </span>
+            </a>
+            <p class="card-demo-description" id="card-demo-description">Hover lifts the surface. Focus shows the persistent ring. Press with a pointer or hold Enter to see the surface give.</p>
+          </div>
+
+          <div class="card-contract" id="card-notes">
+            <p class="card-kicker">Interaction contract</p>
+            <h3>One card, one destination.</h3>
+            <dl class="state-list">
+              <div><dt>Rest</dt><dd>Stable material with no idle movement.</dd></div>
+              <div><dt>Hover</dt><dd>Small lift on the decorative surface only.</dd></div>
+              <div><dt>Focus-visible</dt><dd>High-contrast ring stays outside the material layers.</dd></div>
+              <div><dt>Press / hold</dt><dd>Surface compresses and widens; content does not scale.</dd></div>
+              <div><dt>Release</dt><dd>Surface returns as the link follows its normal destination.</dd></div>
+              <div><dt>Reduced motion</dt><dd>No lift or squash transition; focus and color cues remain.</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="guide-columns card-guide-columns">
+          <div>
+            <h3>Purpose and anatomy</h3>
+            <ul>
+              <li><strong>Native link:</strong> gives the whole tile one clear destination and preserves browser navigation semantics.</li>
+              <li><strong>Decorative surface:</strong> owns fill, rim, gloss, depth, and deformation.</li>
+              <li><strong>Content layer:</strong> stays untransformed so headings, descriptions, and action labels remain readable.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Use with restraint</h3>
+            <p>Keep the entire card target large enough to touch and avoid nesting buttons or links inside it. If a card contains several independent actions, use a calm card with separate controls instead of making the whole surface one link.</p>
+            <p>On narrow screens, let the card grow vertically and keep the destination label visible. Do not depend on hover to reveal meaning.</p>
+          </div>
+        </div>
+
+        <details class="recipe">
+          <summary>Inspect the card recipe</summary>
+          <p>The example uses a native link and separates the decorative surface from the content layer. Replace the destination and copy for your context.</p>
+          <pre tabindex="0" aria-label="Interactive card HTML layer structure"><code>&lt;a class="jelly-card-demo" href="/your-destination"&gt;
+  &lt;span class="jelly-card-surface" aria-hidden="true"&gt;
+    &lt;span class="jelly-card-gloss"&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="jelly-card-content"&gt;
+    &lt;span class="card-demo-title"&gt;A clear destination&lt;/span&gt;
+    &lt;span class="card-demo-copy"&gt;A short explanation.&lt;/span&gt;
+    &lt;span class="card-demo-link"&gt;Read more ↗&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre>
+          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/CARD.md">implementation notes</a>, <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>, and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">input handlers</a>. The current handler adds the held state for pointer input and the Enter key.</p>
+          <p>Color tokens, deformation values, and timings remain draft or experimental. The card is not canonical.</p>
+        </details>
       </section>
 
       <section class="button-guide container" id="button-guide" aria-labelledby="button-guide-title">
