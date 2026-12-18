@@ -1,0 +1,39 @@
+# Jellyism roadmap
+
+## Current — Planning
+
+- [x] Choose the working project name: Jellyism.
+- [x] Draft the design foundation and site architecture.
+- [x] Define initial MVP boundaries.
+- [ ] Decide license and public-facing language.
+- [ ] Review name, domain, and repository availability before public launch.
+
+## 0.1 — Proposed reference
+
+- [ ] Publish a concise definition and principles.
+- [ ] Build the documentation shell and navigation.
+- [ ] Create canonical button, card, input, switch, tabs, and dialog specimens.
+- [ ] Build the first interactive motion/material playground.
+- [ ] Add copyable vanilla CSS/HTML and draft tokens.
+- [ ] Document keyboard, focus, contrast, reduced motion, touch, and performance for each specimen.
+- [ ] Mark the spec as proposed and invite feedback.
+
+## 0.2 — Refine the grammar
+
+- [ ] Use feedback to refine visual and motion rules.
+- [ ] Add component state matrices and examples for real interface contexts.
+- [ ] Add measured contrast results and test notes for approved color pairs.
+- [ ] Add a light theme if it can preserve the material identity and accessibility.
+- [ ] Add decision records and release notes for changes.
+
+## 1.0 — Stable reference
+
+- [ ] Freeze the core definition, principles, token roles, and motion states.
+- [ ] Publish stable component guidance and compatibility notes.
+- [ ] Confirm licensing for spec, code, fonts, and artwork.
+- [ ] Publish contribution and maintenance policy.
+- [ ] Version the stable specification and define how future breaking changes are handled.
+
+## Release gate
+
+Do not label a rule stable until its purpose, state behavior, accessibility behavior, implementation example, and known limitations are documented. Do not describe Jellyism as an ecosystem-wide standard; describe it as this project's open reference unless other maintainers explicitly adopt it.
