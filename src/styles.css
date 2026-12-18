@@ -1760,11 +1760,21 @@ input[type='range']::-moz-range-thumb {
 }
 
 .closing-panel h2 span {
-  color: var(--jelly-ink);
+  color: var(--jelly-canvas-deep);
 }
 
 .closing-panel .button {
   flex: 0 0 auto;
+}
+
+.closing-panel .button-secondary {
+  border-color: var(--jelly-canvas-deep);
+  color: var(--jelly-canvas-deep);
+}
+
+.closing-panel .button-secondary:hover {
+  background: var(--jelly-canvas-deep);
+  color: var(--jelly-ink);
 }
 
 .site-footer {

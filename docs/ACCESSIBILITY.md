@@ -29,6 +29,22 @@ Every Jelly specimen should document and support:
 
 The current page uses a shared cyan focus treatment and draft grape palette. These are implementation choices for the reference slice, not approved universal values.
 
+## Measured draft snapshot
+
+The following solid-color pairs were calculated from the current token values using relative luminance. They are a narrow snapshot, not a complete audit; gradients, alpha overlays, shadows, focus thickness, and large-text context still need review.
+
+| Foreground | Background | Ratio | Snapshot |
+| --- | --- | ---: | --- |
+| `#FFF6FF` | `#170F2E` | 17.37:1 | Strong pair for text review |
+| `#CBBDEE` | `#170F2E` | 10.53:1 | Strong pair for text review |
+| `#3EE0FF` | `#170F2E` | 11.63:1 | Strong pair for link/focus review |
+| `#B4F03C` | `#170F2E` | 13.52:1 | Strong pair for accent review |
+| `#FFF6FF` | `#2A1D52` | 14.24:1 | Strong pair for panel text review |
+| `#CBBDEE` | `#21163F` | 9.63:1 | Strong pair for supporting text review |
+| `#170F2E` | `#FF4FA8` | 6.06:1 | Replacement pair for pink panel text |
+
+An earlier white on pink heading pair measured 2.87:1 and was replaced with deep grape text in the closing panel. These numbers do not approve the draft palette as a whole; every actual rendered pairing still needs context-specific review.
+
 ## Validation matrix
 
 The following checks remain open before any specimen can become stable:
