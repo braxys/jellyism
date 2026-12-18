@@ -12,6 +12,8 @@ The first experimental card / interactive tile is now documented on the home pag
 
 The first experimental input / textarea is now documented on the home page and in [INPUT.md](INPUT.md). It keeps native editing behavior and responds through focus styling rather than deforming the entered content.
 
+Experimental switch/checkbox, tabs, and dialog specimens are now present on the home page with native semantics and implementation notes. None of the component examples is canonical yet.
+
 - [x] Choose the working project name: Jellyism.
 - [x] Draft the design foundation and site architecture.
 - [x] Define initial MVP boundaries.
@@ -22,7 +24,7 @@ The first experimental input / textarea is now documented on the home page and i
 
 - [x] Publish a concise definition and principles on the home page.
 - [x] Build the first documentation shell and anchor navigation.
-- [ ] Create canonical button, card, input, switch, tabs, and dialog specimens. Current button, card, and input examples remain experimental.
+- [ ] Create canonical button, card, input, switch, tabs, and dialog specimens. Current examples remain experimental.
 - [x] Build the first interactive motion/material playground (initial demo).
 - [ ] Add copyable vanilla CSS/HTML and draft tokens.
 - [ ] Document keyboard, focus, contrast, reduced motion, touch, and performance for each specimen.

@@ -1269,6 +1269,305 @@ input[type='range']::-moz-range-thumb {
   transform: none;
 }
 
+.toggle-demo-layout,
+.dialog-demo-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 18px;
+}
+
+.toggle-demo-panel,
+.dialog-demo-panel {
+  padding: 28px;
+  border: 1px solid var(--jelly-line);
+  border-radius: 22px;
+  background: rgba(42, 29, 82, 0.42);
+}
+
+.toggle-demo-panel {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.jelly-switch-row,
+.jelly-checkbox-row {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 16px;
+  color: var(--jelly-ink);
+  cursor: pointer;
+}
+
+.jelly-switch-row > span:first-child,
+.jelly-checkbox-row > span:last-child {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+}
+
+.jelly-switch-row strong,
+.jelly-checkbox-row strong {
+  font-size: 0.8rem;
+}
+
+.jelly-switch-row small,
+.jelly-checkbox-row small {
+  color: var(--jelly-ink-muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.jelly-switch-row input,
+.jelly-checkbox-row input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.jelly-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 28px;
+  border: 1px solid var(--jelly-rim);
+  border-radius: 99px;
+  background: var(--jelly-canvas-deep);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.jelly-switch span {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--jelly-ink-muted);
+  box-shadow: 0 3px 0 rgba(7, 3, 20, 0.25);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.jelly-switch-row input:checked + .jelly-switch {
+  border-color: var(--jelly-lime);
+  background: rgba(180, 240, 60, 0.16);
+}
+
+.jelly-switch-row input:checked + .jelly-switch span {
+  background: var(--jelly-lime);
+  transform: translateX(20px);
+}
+
+.jelly-switch-row input:focus-visible + .jelly-switch,
+.jelly-checkbox-row input:focus-visible + .jelly-checkbox {
+  outline: 3px solid var(--jelly-cyan);
+  outline-offset: 4px;
+}
+
+.jelly-checkbox {
+  position: relative;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--jelly-rim);
+  border-radius: 8px;
+  background: var(--jelly-canvas-deep);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.jelly-checkbox::after {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  width: 5px;
+  height: 10px;
+  border-right: 2px solid var(--jelly-canvas-deep);
+  border-bottom: 2px solid var(--jelly-canvas-deep);
+  content: '';
+  opacity: 0;
+  transform: rotate(45deg) scale(0.7);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.jelly-checkbox-row input:checked + .jelly-checkbox {
+  border-color: var(--jelly-cyan);
+  background: var(--jelly-cyan);
+}
+
+.jelly-checkbox-row input:checked + .jelly-checkbox::after {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+.toggle-status {
+  margin: 4px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--jelly-line);
+  color: var(--jelly-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.toggle-contract {
+  padding: 24px;
+  border: 1px solid var(--jelly-rim);
+  border-radius: 22px;
+  background: var(--jelly-surface-quiet);
+}
+
+.toggle-contract .card-kicker,
+.dialog-demo-panel .card-kicker {
+  margin-bottom: 8px;
+}
+
+.toggle-contract h3,
+.dialog-demo-panel h3 {
+  margin-bottom: 18px;
+  font-size: 1.22rem;
+}
+
+.toggle-guide-columns,
+.tabs-guide-columns,
+.dialog-guide-columns {
+  margin-top: 30px;
+}
+
+.tabs-demo {
+  overflow: hidden;
+  border: 1px solid var(--jelly-rim);
+  border-radius: 22px;
+  background: var(--jelly-surface-quiet);
+}
+
+.jelly-tab-list {
+  display: flex;
+  gap: 5px;
+  padding: 10px;
+  border-bottom: 1px solid var(--jelly-line);
+  background: rgba(16, 10, 35, 0.35);
+}
+
+.jelly-tab {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--jelly-ink-muted);
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.jelly-tab:hover {
+  color: var(--jelly-ink);
+}
+
+.jelly-tab.is-selected {
+  border-color: var(--jelly-lime);
+  background: rgba(180, 240, 60, 0.12);
+  color: var(--jelly-lime);
+}
+
+.jelly-tab-panel {
+  min-height: 190px;
+  padding: 30px;
+}
+
+.jelly-tab-panel .card-kicker {
+  margin-bottom: 8px;
+}
+
+.jelly-tab-panel h3 {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+}
+
+.jelly-tab-panel p:last-child {
+  max-width: 62ch;
+  margin-bottom: 0;
+  color: var(--jelly-ink-muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.jelly-tab-panel:focus-visible {
+  outline-offset: -5px;
+}
+
+.dialog-demo-panel {
+  align-items: center;
+}
+
+.dialog-demo-panel > p,
+.dialog-demo-panel > div > p:last-child {
+  color: var(--jelly-ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.dialog-demo-panel > div > p:last-child {
+  margin-bottom: 0;
+}
+
+.dialog-demo-panel .button {
+  justify-self: end;
+}
+
+.jelly-dialog {
+  width: min(calc(100% - 32px), 520px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--jelly-ink);
+  box-shadow: 0 28px 80px rgba(6, 3, 19, 0.6);
+}
+
+.jelly-dialog::backdrop {
+  background: rgba(10, 5, 25, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-surface {
+  padding: 32px;
+  border: 1px solid var(--jelly-rim);
+  border-radius: inherit;
+  background: var(--jelly-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -10px 0 rgba(16, 10, 35, 0.2);
+}
+
+.dialog-surface h3 {
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+}
+
+.dialog-surface > p:not(.card-kicker) {
+  color: var(--jelly-ink-muted);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.dialog-actions .button {
+  min-height: 44px;
+}
+
+.is-reduced-motion .jelly-switch,
+.is-reduced-motion .jelly-switch span,
+.is-reduced-motion .jelly-checkbox,
+.is-reduced-motion .jelly-checkbox::after {
+  transition: none;
+}
+
 .is-reduced-motion .jelly-card-demo .jelly-card-surface {
   transition: none;
 }
@@ -1506,6 +1805,13 @@ input[type='range']::-moz-range-thumb {
   .jelly-field:focus-within .field-surface {
     transform: none;
   }
+
+  .jelly-switch,
+  .jelly-switch span,
+  .jelly-checkbox,
+  .jelly-checkbox::after {
+    transition: none;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1559,6 +1865,11 @@ input[type='range']::-moz-range-thumb {
     grid-template-columns: 1fr;
   }
 
+  .toggle-demo-layout,
+  .dialog-demo-panel {
+    grid-template-columns: 1fr;
+  }
+
   .section-heading > p:last-child {
     max-width: 480px;
   }
@@ -1579,6 +1890,23 @@ input[type='range']::-moz-range-thumb {
 
   .input-demo-panel {
     padding: 20px;
+  }
+
+  .toggle-demo-panel,
+  .dialog-demo-panel {
+    padding: 20px;
+  }
+
+  .jelly-tab-list {
+    overflow-x: auto;
+  }
+
+  .jelly-tab {
+    flex: 0 0 auto;
+  }
+
+  .dialog-demo-panel .button {
+    justify-self: start;
   }
 
   .jelly-card-content {

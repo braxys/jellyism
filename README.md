@@ -27,6 +27,9 @@ This repository is being prepared as a design standard and learning resource. It
 - [Experimental button specimen](docs/BUTTON.md)
 - [Experimental card specimen](docs/CARD.md)
 - [Experimental input specimen](docs/INPUT.md)
+- [Experimental switch specimen](docs/SWITCH.md)
+- [Experimental tabs specimen](docs/TABS.md)
+- [Experimental dialog specimen](docs/DIALOG.md)
 
 ## Run the reference site locally
 

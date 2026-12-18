@@ -119,7 +119,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> 02 / Principles · Proposed 0.1</p>
           <h2 id="principles-title">Soft is a behavior,<br /><em>not just a shape.</em></h2>
           <p>Use these principles together. Material, response, legibility, and access are parts of one interaction—not separate polish passes.</p>
-          <p class="guide-links"><a href="#material-anatomy">Material anatomy <span aria-hidden="true">↘</span></a><a href="#motion-grammar">Motion grammar <span aria-hidden="true">↘</span></a><a href="#card-specimen">Card specimen <span aria-hidden="true">↘</span></a><a href="#input-specimen">Input specimen <span aria-hidden="true">↘</span></a></p>
+          <p class="guide-links"><a href="#material-anatomy">Material anatomy <span aria-hidden="true">↘</span></a><a href="#motion-grammar">Motion grammar <span aria-hidden="true">↘</span></a><a href="#card-specimen">Card specimen <span aria-hidden="true">↘</span></a><a href="#input-specimen">Input specimen <span aria-hidden="true">↘</span></a><a href="#switch-specimen">Switch <span aria-hidden="true">↘</span></a><a href="#tabs-specimen">Tabs <span aria-hidden="true">↘</span></a><a href="#dialog-specimen">Dialog <span aria-hidden="true">↘</span></a></p>
         </div>
 
         <div class="principle-grid">
@@ -380,6 +380,108 @@
           <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/INPUT.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>. The character count in this demo uses a small native input handler in <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">main.js</a>.</p>
           <p>Color tokens and field states remain draft or experimental. The input specimen is not canonical.</p>
         </details>
+      </section>
+
+      <section class="reference-section container toggle-reference-section" id="switch-specimen" aria-labelledby="switch-title">
+        <div class="reference-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 07 / Switch and checkbox · Experimental</p>
+            <h2 id="switch-title">Make state changes feel grounded.</h2>
+          </div>
+          <p>Toggle controls change a persistent value, so the checked state must be clear without relying on bounce or color alone. Use native checkbox semantics and let the surface support the state.</p>
+        </div>
+
+        <div class="toggle-demo-layout">
+          <div class="toggle-demo-panel">
+            <label class="jelly-switch-row" for="demo-switch">
+              <span><strong>Enable tactile feedback</strong><small>Allow the surface to respond to input.</small></span>
+              <input id="demo-switch" type="checkbox" checked />
+              <span class="jelly-switch" aria-hidden="true"><span></span></span>
+            </label>
+            <label class="jelly-checkbox-row" for="demo-checkbox">
+              <input id="demo-checkbox" type="checkbox" />
+              <span class="jelly-checkbox" aria-hidden="true"></span>
+              <span><strong>Keep labels steady</strong><small>Recommended for content-heavy controls.</small></span>
+            </label>
+            <p class="toggle-status" id="toggle-status" aria-live="polite">Tactile feedback is enabled.</p>
+          </div>
+          <div class="toggle-contract" id="toggle-notes">
+            <p class="card-kicker">Interaction contract</p>
+            <h3>A toggle owns a value.</h3>
+            <dl class="state-list">
+              <div><dt>Unchecked</dt><dd>Clearly off through the track, thumb, and text state.</dd></div>
+              <div><dt>Checked</dt><dd>Clearly on without depending on motion alone.</dd></div>
+              <div><dt>Focus-visible</dt><dd>Ring belongs to the native checkbox and remains separate from the surface.</dd></div>
+              <div><dt>Press</dt><dd>Thumb may settle into place; the label and layout stay still.</dd></div>
+              <div><dt>Disabled</dt><dd>Use native disabled semantics and remove the suggestion of activation.</dd></div>
+              <div><dt>Reduced motion</dt><dd>Change color and position immediately without transition.</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="guide-columns toggle-guide-columns">
+          <div><h3>Purpose and anatomy</h3><ul><li><strong>Native checkbox:</strong> owns checked state, keyboard operation, and form semantics.</li><li><strong>Track and thumb:</strong> decorative state indicator with a sufficient visual difference.</li><li><strong>Visible label:</strong> explains the value being changed; do not make the visual switch the only name.</li></ul></div>
+          <div><h3>Use with restraint</h3><p>Use a switch for an immediate on/off setting and a checkbox when selecting an option in a form. Do not use a switch for navigation or for actions that need a separate confirmation.</p><p>Keep the whole labeled row comfortable to touch, but preserve a single native input in the accessibility tree.</p></div>
+        </div>
+
+        <details class="recipe"><summary>Inspect the switch recipe</summary><p>The visual switch is a styled native checkbox. The input remains the interactive element.</p><pre tabindex="0" aria-label="Switch HTML layer structure"><code>&lt;label class="jelly-switch-row" for="feedback"&gt;
+  &lt;span&gt;
+    &lt;strong&gt;Enable tactile feedback&lt;/strong&gt;
+    &lt;small&gt;Allow the surface to respond.&lt;/small&gt;
+  &lt;/span&gt;
+  &lt;input id="feedback" type="checkbox" /&gt;
+  &lt;span class="jelly-switch" aria-hidden="true"&gt;
+    &lt;span&gt;&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/label&gt;</code></pre><p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/SWITCH.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>.</p></details>
+      </section>
+
+      <section class="reference-section container tabs-reference-section" id="tabs-specimen" aria-labelledby="tabs-title">
+        <div class="reference-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> 08 / Tabs and segmented control · Experimental</p><h2 id="tabs-title">Let the selected surface settle.</h2></div>
+          <p>Tabs change which content is shown. The selected state should be immediate and understandable, with a keyboard path that does not depend on motion or pointer hover.</p>
+        </div>
+
+        <div class="tabs-demo" id="tabs-demo">
+          <div class="jelly-tab-list" role="tablist" aria-label="Jellyism example views">
+            <button class="jelly-tab is-selected" id="tab-material" type="button" role="tab" aria-selected="true" aria-controls="panel-material" tabindex="0">Material</button>
+            <button class="jelly-tab" id="tab-behavior" type="button" role="tab" aria-selected="false" aria-controls="panel-behavior" tabindex="-1">Behavior</button>
+            <button class="jelly-tab" id="tab-access" type="button" role="tab" aria-selected="false" aria-controls="panel-access" tabindex="-1">Access</button>
+          </div>
+          <div class="jelly-tab-panels">
+            <div class="jelly-tab-panel" id="panel-material" role="tabpanel" aria-labelledby="tab-material" tabindex="0"><p class="card-kicker">Surface</p><h3>Show the body, keep the edge calm.</h3><p>Use fill, rim, highlight, and depth to suggest a soft material. These cues support the interaction; they do not replace it.</p></div>
+            <div class="jelly-tab-panel" id="panel-behavior" role="tabpanel" aria-labelledby="tab-behavior" tabindex="0" hidden><p class="card-kicker">Response</p><h3>Let input lead the change.</h3><p>Press begins the response, hold keeps it present, and release settles the surface. A tab selection should change content without decorative delay.</p></div>
+            <div class="jelly-tab-panel" id="panel-access" role="tabpanel" aria-labelledby="tab-access" tabindex="0" hidden><p class="card-kicker">Access</p><h3>Keep every state understandable.</h3><p>Use native buttons, visible focus, arrow-key navigation, and an immediate reduced-motion state. Selected color is one cue among several.</p></div>
+          </div>
+        </div>
+
+        <div class="guide-columns tabs-guide-columns"><div><h3>Purpose and anatomy</h3><ul><li><strong>Tablist:</strong> groups related view controls with an explicit accessible name.</li><li><strong>Tab:</strong> native button with `aria-selected`, roving tabindex, and an associated panel.</li><li><strong>Panel:</strong> contains the selected content and can receive focus for keyboard reading.</li></ul></div><div><h3>Use with restraint</h3><p>Use tabs for peer content at the same hierarchy. Keep labels short, preserve the selected state in more than one way, and avoid hiding critical information only inside an unselected panel.</p><p>Use a segmented control when the selection changes a value or mode; document that behavior separately from content tabs.</p></div></div>
+
+        <details class="recipe"><summary>Inspect the tabs recipe</summary><p>The JavaScript uses roving tabindex and arrow keys while the buttons retain native semantics.</p><pre tabindex="0" aria-label="Tabs HTML layer structure"><code>&lt;div role="tablist" aria-label="Content views"&gt;
+  &lt;button role="tab" aria-selected="true"
+    aria-controls="panel-one"&gt;One&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="panel-one" role="tabpanel"
+  aria-labelledby="tab-one"&gt;Content&lt;/div&gt;</code></pre><p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/TABS.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">keyboard handler</a>.</p></details>
+      </section>
+
+      <section class="reference-section container dialog-reference-section" id="dialog-specimen" aria-labelledby="dialog-title">
+        <div class="reference-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> 09 / Dialog or drawer · Experimental</p><h2 id="dialog-title">Let the surface open with purpose.</h2></div>
+          <p>Overlays interrupt the reading flow, so they need a clear trigger, an obvious close path, and a calm focus model. This specimen uses the native dialog element.</p>
+        </div>
+
+        <div class="dialog-demo-panel"><div><p class="card-kicker">Native overlay</p><h3>A small, focused interruption.</h3><p>Open the dialog to inspect its backdrop, focus behavior, close button, and reduced-motion treatment.</p></div><button class="button button-primary" id="open-dialog" type="button">Open dialog <span aria-hidden="true">↗</span></button></div>
+        <dialog class="jelly-dialog" id="jelly-dialog" aria-labelledby="dialog-heading"><div class="dialog-surface"><p class="card-kicker">Dialog · Experimental</p><h3 id="dialog-heading">Keep the next choice clear.</h3><p>This dialog contains one short decision and a native close path. Use a dialog only when the interruption is worth the context change.</p><div class="dialog-actions"><button class="button button-secondary" id="close-dialog" type="button">Close</button><button class="button button-primary" id="dialog-continue" type="button">Continue</button></div></div></dialog>
+
+        <div class="guide-columns dialog-guide-columns"><div><h3>Purpose and anatomy</h3><ul><li><strong>Trigger:</strong> a native button explains what will open.</li><li><strong>Dialog:</strong> native `dialog` provides modal semantics and Escape handling.</li><li><strong>Close path:</strong> visible close action and Escape keep the interruption reversible.</li></ul></div><div><h3>Use with restraint</h3><p>Do not use an overlay for information that belongs in the normal reading flow. Keep the title, purpose, and actions concise, and avoid stacking dialogs.</p><p>A drawer may be a better fit when users need to keep the underlying context visible. That variant is not implemented in this slice.</p></div></div>
+
+        <details class="recipe"><summary>Inspect the dialog recipe</summary><p>Use the native dialog element and call `showModal()` from a clear trigger. Keep a visible close button inside.</p><pre tabindex="0" aria-label="Dialog HTML layer structure"><code>&lt;button id="open-dialog" type="button"&gt;Open dialog&lt;/button&gt;
+&lt;dialog id="jelly-dialog" aria-labelledby="dialog-title"&gt;
+  &lt;h2 id="dialog-title"&gt;A focused choice&lt;/h2&gt;
+  &lt;p&gt;Short supporting context.&lt;/p&gt;
+  &lt;button id="close-dialog" type="button"&gt;Close&lt;/button&gt;
+&lt;/dialog&gt;</code></pre><p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/DIALOG.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">dialog handlers</a>.</p></details>
       </section>
 
       <section class="button-guide container" id="button-guide" aria-labelledby="button-guide-title">

@@ -9,6 +9,14 @@ const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const jellyCard = document.querySelector('#jelly-card');
 const jellyTextarea = document.querySelector('#jelly-textarea');
 const inputCount = document.querySelector('#input-count');
+const demoSwitch = document.querySelector('#demo-switch');
+const demoCheckbox = document.querySelector('#demo-checkbox');
+const toggleStatus = document.querySelector('#toggle-status');
+const tabs = [...document.querySelectorAll('.jelly-tab')];
+const dialog = document.querySelector('#jelly-dialog');
+const openDialog = document.querySelector('#open-dialog');
+const closeDialog = document.querySelector('#close-dialog');
+const continueDialog = document.querySelector('#dialog-continue');
 
 let isPressed = false;
 let isCardPressed = false;
@@ -98,6 +106,54 @@ function updateInputCount() {
 
 jellyTextarea.addEventListener('input', updateInputCount);
 updateInputCount();
+
+function updateToggleStatus() {
+  toggleStatus.textContent = demoSwitch.checked
+    ? 'Tactile feedback is enabled.'
+    : 'Tactile feedback is disabled.';
+}
+
+demoSwitch.addEventListener('change', updateToggleStatus);
+demoCheckbox.addEventListener('change', () => {
+  demoCheckbox.setAttribute('aria-describedby', 'toggle-status');
+  toggleStatus.textContent = demoCheckbox.checked
+    ? 'Labels will remain steady.'
+    : 'Label stability preference is off.';
+});
+
+function selectTab(nextTab) {
+  tabs.forEach((tab) => {
+    const selected = tab === nextTab;
+    const panel = document.querySelector(`#${tab.getAttribute('aria-controls')}`);
+    tab.classList.toggle('is-selected', selected);
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    panel.hidden = !selected;
+  });
+}
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+
+    event.preventDefault();
+    const nextIndex = event.key === 'Home'
+      ? 0
+      : event.key === 'End'
+        ? tabs.length - 1
+        : (index + (event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[nextIndex].focus();
+    selectTab(tabs[nextIndex]);
+  });
+});
+
+openDialog.addEventListener('click', () => dialog.showModal());
+closeDialog.addEventListener('click', () => dialog.close());
+continueDialog.addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) dialog.close();
+});
 
 setIntensity(intensity.value);
 
