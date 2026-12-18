@@ -704,6 +704,114 @@ input[type='range']::-moz-range-thumb {
 .principle-motion { background: rgba(255, 79, 168, 0.07); }
 .principle-accessibility { background: rgba(62, 224, 255, 0.06); }
 
+.specimen-guide {
+  margin: 0;
+  padding: 20px 28px 0;
+  color: var(--jelly-ink-muted);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.specimen-guide a,
+.button-guide a {
+  color: var(--jelly-cyan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.button-guide {
+  padding-bottom: 100px;
+  scroll-margin-top: 24px;
+}
+
+.button-guide h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.button-guide h3 {
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+}
+
+.guide-intro {
+  max-width: 72ch;
+}
+
+.guide-intro,
+.guide-columns,
+.recipe p {
+  color: var(--jelly-ink-muted);
+  line-height: 1.75;
+}
+
+.guide-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 36px;
+}
+
+.guide-columns h3,
+.guide-columns strong,
+.state-list dt {
+  color: var(--jelly-ink);
+}
+
+.guide-columns ul {
+  padding-left: 22px;
+  margin-bottom: 28px;
+}
+
+.guide-columns li + li {
+  margin-top: 10px;
+}
+
+.state-list {
+  margin: 0;
+}
+
+.state-list > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--jelly-line);
+}
+
+.state-list dt {
+  font-weight: 700;
+}
+
+.state-list dd {
+  margin: 4px 0 0;
+}
+
+.recipe {
+  margin-top: 32px;
+  padding: 16px 24px;
+  border: 1px solid var(--jelly-rim);
+  border-radius: 20px;
+  background: var(--jelly-surface-quiet);
+}
+
+.recipe summary {
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.recipe pre {
+  overflow-x: auto;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--jelly-canvas-deep);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.recipe code {
+  font-family: var(--font-mono);
+}
+
 .closing-section {
   padding-bottom: 120px;
 }
@@ -829,6 +937,11 @@ input[type='range']::-moz-range-thumb {
 }
 
 @media (max-width: 620px) {
+  .guide-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
   .container {
     width: min(calc(100% - 32px), var(--content-width));
   }

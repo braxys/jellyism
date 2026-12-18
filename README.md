@@ -16,7 +16,7 @@ This repository is being prepared as a design standard and learning resource. It
 
 ## Project status
 
-**Planning / pre-MVP.** The first release will be an open reference, with proposed guidance clearly marked while it is being reviewed.
+**Pre-MVP / first reference slice.** The home page includes a live experimental button and specimen notes. The first release will be an open reference, with proposed guidance clearly marked while it is being reviewed.
 
 ## Start here
 
@@ -24,6 +24,7 @@ This repository is being prepared as a design standard and learning resource. It
 - [Site plan](docs/SITE-PLAN.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Decision log](docs/DECISIONS.md)
+- [Experimental button specimen](docs/BUTTON.md)
 
 ## Run the reference site locally
 

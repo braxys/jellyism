@@ -62,6 +62,8 @@
             <p class="demo-status" id="demo-status" aria-live="polite">Press, hold, then release.</p>
           </div>
 
+          <p class="specimen-guide">Use a pointer or touch, or focus the button and hold Space or Enter. <a href="#button-guide">Read the specimen notes →</a></p>
+
           <div class="demo-controls">
             <div class="control-row">
               <label for="intensity">Squash intensity <output id="intensity-value" for="intensity">58%</output></label>
@@ -106,6 +108,52 @@
             <p>Labels remain steady. Focus is visible. Touch, keyboard, and reduced motion belong.</p>
           </article>
         </div>
+      </section>
+
+      <section class="button-guide container" id="button-guide" aria-labelledby="button-guide-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Button specimen · Experimental</p>
+        <h2 id="button-guide-title">One surface. A clear response.</h2>
+        <p class="guide-intro">This button demonstrates pressure and release. It performs no action beyond feedback. The behavior is experimental while input, contrast, and device checks are still in progress.</p>
+
+        <div class="guide-columns">
+          <div>
+            <h3>Material anatomy</h3>
+            <ul>
+              <li><strong>Native button:</strong> a steady focus target and hit area.</li>
+              <li><strong>Surface:</strong> fill, rim, highlight, and underside suggest an elastic material. Only this layer squashes.</li>
+              <li><strong>Label:</strong> a separate layer keeps the message steady while the surface changes.</li>
+            </ul>
+            <h3>Use with restraint</h3>
+            <p>Keep labels short and leave room for the surface to widen. Prefer calm controls for dense forms and repeated tasks. This specimen has no disabled variant yet.</p>
+          </div>
+          <div>
+            <h3>Motion grammar</h3>
+            <dl class="state-list">
+              <div><dt>Rest</dt><dd>No ambient movement.</dd></div>
+              <div><dt>Focus</dt><dd>A visible ring surrounds the stable button.</dd></div>
+              <div><dt>Press & hold</dt><dd>The surface compresses and widens; the label stays still.</dd></div>
+              <div><dt>Release</dt><dd>A small overshoot returns the surface to rest.</dd></div>
+              <div><dt>Reduced motion</dt><dd>An outline and depth change replace squash. A system preference takes priority over the preview.</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <details class="recipe">
+          <summary>Inspect the vanilla recipe</summary>
+          <p>The markup below shows the layer structure. It needs the surface styles and input handlers linked below; it is not a standalone component.</p>
+          <pre tabindex="0" aria-label="Button HTML layer structure"><code>&lt;button class="jelly-button" id="jelly-button" type="button"
+  aria-describedby="demo-status"&gt;
+  &lt;span class="jelly-surface" aria-hidden="true"&gt;
+    &lt;span class="jelly-highlight"&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class="jelly-label"&gt;Press and hold&lt;/span&gt;
+&lt;/button&gt;
+&lt;p id="demo-status" aria-live="polite"&gt;
+  Press, hold, then release.
+&lt;/p&gt;</code></pre>
+          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/BUTTON.md">implementation notes</a>, <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>, and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">JavaScript input handlers</a>. The current JavaScript also expects the intensity and motion controls from the home page.</p>
+          <p>Color tokens are draft. A successful build does not establish contrast compliance or keyboard, touch, and screen-reader compatibility.</p>
+        </details>
       </section>
 
       <section class="closing-section container" aria-labelledby="closing-title">

@@ -1,6 +1,8 @@
 # Jellyism roadmap
 
-## Current — Planning
+## Current — First reference slice
+
+The Vite home-page slice and experimental button are implemented. The button now has anatomy, state, input, reduced-motion, and recipe notes in [BUTTON.md](BUTTON.md) and on the home page. Contrast, browser/device validation, and the remaining component catalogue are still pending; the specimen is not canonical.
 
 - [x] Choose the working project name: Jellyism.
 - [x] Draft the design foundation and site architecture.
