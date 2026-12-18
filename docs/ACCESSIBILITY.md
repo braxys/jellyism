@@ -1,0 +1,48 @@
+# Accessibility and performance review
+
+**Status: Proposed review plan · v0.1.** This document records what the current reference slice implements and what still needs validation. It does not claim conformance or a fully approved palette.
+
+## Requirements
+
+Every Jelly specimen should document and support:
+
+- A native semantic element where one exists.
+- A visible label and a clear accessible name.
+- Keyboard access with a visible focus state.
+- A comfortable touch target and a usable narrow-screen layout.
+- Text and essential icons that remain stable while a decorative surface changes.
+- A reduced-motion path that respects `prefers-reduced-motion: reduce`.
+- Contrast checked for text, focus, selected, disabled, error, and decorative state pairings.
+- Forced-colors behavior reviewed before a palette or component is called stable.
+- Performance appropriate for ordinary devices, with layout shifts avoided during feedback.
+
+## Current implementation map
+
+| Specimen | Native semantics | Keyboard path | Reduced motion | Current status |
+| --- | --- | --- | --- | --- |
+| Button | `button` | Tab, Space, Enter | System preference and preview remove squash | Experimental |
+| Card | `a` | Tab, Enter | System preference and preview remove lift/squash | Experimental |
+| Input / textarea | `input`, `textarea`, `label` | Native editing | System preference and preview remove field transitions | Experimental |
+| Switch / checkbox | Native checkbox | Tab, Space | System preference and preview remove thumb/check transitions | Experimental |
+| Tabs | Buttons with tab roles and panels | Tab, arrows, Home, End | Selection is immediate | Experimental |
+| Dialog | Native `dialog` and buttons | Tab, Escape, native dialog behavior | No required entrance motion | Experimental |
+
+The current page uses a shared cyan focus treatment and draft grape palette. These are implementation choices for the reference slice, not approved universal values.
+
+## Validation matrix
+
+The following checks remain open before any specimen can become stable:
+
+1. **Contrast:** calculate ratios for normal and large text, focus indicators, links, selected states, disabled states, error states, and text over gradient surfaces. Record the exact pair and result.
+2. **Keyboard:** navigate from the page header through every control; verify focus order, focus visibility, activation, cancellation, tab selection, and dialog focus return.
+3. **Screen readers:** test names, descriptions, live regions, tab/panel relationships, checkbox state, dialog announcement, and validation messaging in target browser/screen-reader pairs.
+4. **Touch and pointer:** verify target size, pointer capture cancellation, text selection, scrolling, and accidental activation on physical devices.
+5. **Zoom and content:** review 200% zoom, text-only zoom where available, long labels, translated strings, and user-entered content.
+6. **Forced colors:** verify that focus, selected, disabled, error, and dialog separation remain understandable without relying on draft color values.
+7. **Performance:** inspect interaction responsiveness, paint cost from shadows/backdrop blur, layout stability, and behavior on ordinary devices.
+
+## Current limits
+
+`npm run build` checks that Vite can produce the site; it does not validate accessibility, contrast, or interaction behavior. The copy buttons use the Clipboard API when available and a small browser fallback otherwise. The native dialog path still needs a supported-browser policy or fallback before production use.
+
+Do not label a component canonical or a token accessible until the checks above have evidence recorded in a future review note.

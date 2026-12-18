@@ -17,6 +17,7 @@ const dialog = document.querySelector('#jelly-dialog');
 const openDialog = document.querySelector('#open-dialog');
 const closeDialog = document.querySelector('#close-dialog');
 const continueDialog = document.querySelector('#dialog-continue');
+const copyTokens = document.querySelector('#copy-tokens');
 
 let isPressed = false;
 let isCardPressed = false;
@@ -148,12 +149,59 @@ tabs.forEach((tab, index) => {
   });
 });
 
-openDialog.addEventListener('click', () => dialog.showModal());
+openDialog.addEventListener('click', () => {
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+});
 closeDialog.addEventListener('click', () => dialog.close());
 continueDialog.addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close();
 });
+
+async function copyText(text, button, label) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const copyArea = document.createElement('textarea');
+      copyArea.value = text;
+      copyArea.setAttribute('readonly', '');
+      copyArea.style.position = 'fixed';
+      copyArea.style.opacity = '0';
+      document.body.append(copyArea);
+      copyArea.select();
+      document.execCommand('copy');
+      copyArea.remove();
+    }
+    button.textContent = 'Copied';
+  } catch {
+    button.textContent = 'Copy failed';
+  }
+
+  window.setTimeout(() => { button.textContent = label; }, 1600);
+}
+
+document.querySelectorAll('.recipe pre').forEach((pre) => {
+  const button = document.createElement('button');
+  button.className = 'copy-button recipe-copy-button';
+  button.type = 'button';
+  button.textContent = 'Copy code';
+  button.addEventListener('click', () => copyText(pre.textContent, button, 'Copy code'));
+  pre.parentElement.classList.add('recipe-code');
+  pre.parentElement.insertBefore(button, pre);
+});
+
+const tokenText = `--jelly-canvas: #170F2E;
+--jelly-surface: #2A1D52;
+--jelly-surface-quiet: #21163F;
+--jelly-ink: #FFF6FF;
+--jelly-ink-muted: #CBBDEE;
+--jelly-lime: #B4F03C;
+--jelly-pink: #FF4FA8;
+--jelly-cyan: #3EE0FF;
+--jelly-rim: #4A3A80;`;
+
+copyTokens.addEventListener('click', () => copyText(tokenText, copyTokens, 'Copy tokens'));
 
 setIntensity(intensity.value);
 

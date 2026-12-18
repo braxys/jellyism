@@ -859,6 +859,33 @@ input[type='range']::-moz-range-thumb {
   text-transform: uppercase;
 }
 
+.token-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copy-button {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid var(--jelly-cyan);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--jelly-cyan);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+
+.copy-button:hover {
+  background: rgba(62, 224, 255, 0.12);
+}
+
+.copy-button:active {
+  transform: translateY(1px);
+}
+
 .token-reference > p {
   max-width: 78ch;
   margin: 18px 0;
@@ -1686,6 +1713,21 @@ input[type='range']::-moz-range-thumb {
   line-height: 1.7;
 }
 
+.recipe-code {
+  position: relative;
+}
+
+.recipe-code .recipe-copy-button {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+}
+
+.recipe-code pre {
+  padding-top: 54px;
+}
+
 .recipe code {
   font-family: var(--font-mono);
 }
@@ -1924,6 +1966,11 @@ input[type='range']::-moz-range-thumb {
   }
 
   .token-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .token-actions {
     align-items: flex-start;
     flex-direction: column;
   }

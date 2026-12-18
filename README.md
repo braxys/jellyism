@@ -30,6 +30,7 @@ This repository is being prepared as a design standard and learning resource. It
 - [Experimental switch specimen](docs/SWITCH.md)
 - [Experimental tabs specimen](docs/TABS.md)
 - [Experimental dialog specimen](docs/DIALOG.md)
+- [Accessibility and performance review](docs/ACCESSIBILITY.md)
 
 ## Run the reference site locally
 
