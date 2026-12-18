@@ -15,7 +15,7 @@
 
     <header class="site-header">
       <div class="container nav-wrap">
-        <a class="wordmark" href="#definition" aria-label="Jellyism home">
+        <a class="wordmark" href="#home" aria-label="Jellyism home">
           <span class="wordmark-dot" aria-hidden="true"></span>
           <span>Jellyism</span>
         </a>
@@ -28,7 +28,7 @@
     </header>
 
     <main id="main-content">
-      <section class="hero container" id="definition" aria-labelledby="hero-title">
+      <section class="hero container" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> Proposed standard · v0.1</p>
           <h1 id="hero-title">Interfaces with a little <em>give.</em></h1>
@@ -81,31 +81,81 @@
         </div>
       </section>
 
+      <section class="definition-section container" id="definition" aria-labelledby="definition-title">
+        <div class="definition-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> 01 / Definition · Proposed 0.1</p>
+          <h2 id="definition-title">A soft material language for interfaces that respond to touch.</h2>
+        </div>
+        <div class="definition-copy">
+          <p class="definition-lede">Jellyism brings together two things: a surface that looks soft, and a meaningful response when someone interacts with it.</p>
+          <p>The surface can suggest elasticity through its shape, rim, highlight, and depth. During a press, it gives under input; while held, it stays responsive; after release, it settles. The response is controlled, and essential content stays legible.</p>
+
+          <div class="definition-boundaries">
+            <article>
+              <h3>What it describes</h3>
+              <p>A visual material, an input-led interaction grammar, and framework-independent guidance for implementing them.</p>
+            </article>
+            <article>
+              <h3>What it does not require</h3>
+              <p>A particular framework, a soft-body physics engine, glossy treatment on every surface, or motion without a user action.</p>
+            </article>
+          </div>
+
+          <div class="terminology-note">
+            <h3>Working distinctions</h3>
+            <dl class="terms-list">
+              <div><dt>Clay-like surfaces</dt><dd>May share a puffy look; Jellyism also requires meaningful input response.</dd></div>
+              <div><dt>Neumorphic surfaces</dt><dd>Often rely on subtle extruded shadows; Jellyism emphasizes readable, input-driven feedback.</dd></div>
+              <div><dt>Glass-like surfaces</dt><dd>Emphasize transparency; Jellyism's central material cue is elasticity.</dd></div>
+              <div><dt>Rounded UI</dt><dd>Soft corners alone do not establish either the material behavior or its response.</dd></div>
+            </dl>
+            <p class="definition-caveat">These are working distinctions for this proposed reference, not universal or historical classifications. Terms and usage can vary.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="principles-section container" id="principles" aria-labelledby="principles-title">
         <div class="section-heading">
-          <p class="eyebrow"><span class="eyebrow-line"></span> The short version</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> 02 / Principles · Proposed 0.1</p>
           <h2 id="principles-title">Soft is a behavior,<br /><em>not just a shape.</em></h2>
-          <p>Jellyism keeps the frame calm so the moments of response feel intentional.</p>
+          <p>Use these principles together. Material, response, legibility, and access are parts of one interaction—not separate polish passes.</p>
         </div>
 
         <div class="principle-grid">
           <article class="principle-card principle-material">
             <span class="principle-index">01</span>
-            <div class="principle-symbol symbol-material" aria-hidden="true"></div>
-            <h3>Material</h3>
-            <p>Soft edges, a restrained rim, and depth give the surface a believable body.</p>
+            <h3>Material and behavior agree</h3>
+            <p>Soft edges, a restrained rim, and depth establish a material. Input-driven deformation makes that material feel responsive; decoration alone is not the behavior.</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-index">02</span>
+            <h3>Keep content legible</h3>
+            <p>Text, labels, and essential icons remain optically stable while the surrounding surface changes. Avoid deforming long labels or dense content.</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-index">03</span>
+            <h3>Preserve volume</h3>
+            <p>A pressed surface becomes a little wider as it becomes shorter. Keep the change restrained and apply it to the surface, not the layout or label.</p>
           </article>
           <article class="principle-card principle-motion">
-            <span class="principle-index">02</span>
-            <div class="principle-symbol symbol-motion" aria-hidden="true"><span></span></div>
-            <h3>Motion</h3>
-            <p>Input drives the change: press compresses, hold stays present, release settles.</p>
+            <span class="principle-index">04</span>
+            <h3>Motion communicates input</h3>
+            <p>Feedback begins with press, remains while held, and settles on release. Hover can enhance feedback but is never its only path.</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-index">05</span>
+            <h3>Delight has a budget</h3>
+            <p>Choose a few interactions to make tactile. Avoid idle wobble and avoid making every control compete for attention.</p>
           </article>
           <article class="principle-card principle-accessibility">
-            <span class="principle-index">03</span>
-            <div class="principle-symbol symbol-accessibility" aria-hidden="true">+</div>
-            <h3>Accessibility</h3>
-            <p>Labels remain steady. Focus is visible. Touch, keyboard, and reduced motion belong.</p>
+            <span class="principle-index">06</span>
+            <h3>Accessibility is a first-class state</h3>
+            <p>Provide keyboard access, visible focus, comfortable targets, readable contrast, and a clear non-motion response. Respect the system's reduced-motion preference.</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-index">07</span>
+            <h3>Performance is part of the feel</h3>
+            <p>Prefer transform-based effects for simple surfaces so press feedback stays responsive without shifting surrounding content. Use heavier simulation only when its value justifies its cost.</p>
           </article>
         </div>
       </section>
@@ -169,7 +219,7 @@
       <div class="container footer-wrap">
         <p class="footer-wordmark"><span class="wordmark-dot" aria-hidden="true"></span> Jellyism</p>
         <p>Proposed standard · v0.1</p>
-        <a href="#definition">Back to top <span aria-hidden="true">↑</span></a>
+        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
 

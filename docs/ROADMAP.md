@@ -4,6 +4,8 @@
 
 The Vite home-page slice and experimental button are implemented. The button now has anatomy, state, input, reduced-motion, and recipe notes in [BUTTON.md](BUTTON.md) and on the home page. Contrast, browser/device validation, and the remaining component catalogue are still pending; the specimen is not canonical.
 
+The home page now includes expanded Definition and Principles sections. Neighboring-style distinctions are presented as working project language, not historical classifications.
+
 - [x] Choose the working project name: Jellyism.
 - [x] Draft the design foundation and site architecture.
 - [x] Define initial MVP boundaries.
@@ -12,8 +14,8 @@ The Vite home-page slice and experimental button are implemented. The button now
 
 ## 0.1 — Proposed reference
 
-- [ ] Publish a concise definition and principles.
-- [ ] Build the documentation shell and navigation.
+- [x] Publish a concise definition and principles on the home page.
+- [x] Build the first documentation shell and anchor navigation.
 - [ ] Create canonical button, card, input, switch, tabs, and dialog specimens.
 - [ ] Build the first interactive motion/material playground.
 - [ ] Add copyable vanilla CSS/HTML and draft tokens.

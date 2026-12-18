@@ -593,6 +593,97 @@ input[type='range']::-moz-range-thumb {
   transform: translateX(18px);
 }
 
+.definition-section {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.45fr);
+  gap: clamp(48px, 8vw, 110px);
+  padding-top: 82px;
+  padding-bottom: 96px;
+  border-top: 1px solid var(--jelly-line);
+  scroll-margin-top: 24px;
+}
+
+.definition-heading h2 {
+  max-width: 440px;
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  line-height: 1.02;
+}
+
+.definition-copy {
+  color: var(--jelly-ink-muted);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+.definition-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.definition-lede {
+  color: var(--jelly-ink);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.definition-boundaries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.definition-boundaries article {
+  padding: 20px;
+  border: 1px solid var(--jelly-line);
+  border-radius: 16px;
+  background: rgba(42, 29, 82, 0.42);
+}
+
+.definition-boundaries h3,
+.terminology-note h3 {
+  margin-bottom: 8px;
+  color: var(--jelly-ink);
+  font-size: 0.92rem;
+  letter-spacing: -0.03em;
+}
+
+.definition-boundaries p {
+  margin-bottom: 0;
+  font-size: 0.8rem;
+}
+
+.terminology-note {
+  padding-top: 24px;
+  border-top: 1px solid var(--jelly-line);
+}
+
+.terms-list {
+  margin: 12px 0;
+}
+
+.terms-list > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.65fr) minmax(0, 1.35fr);
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--jelly-line);
+}
+
+.terms-list dt {
+  color: var(--jelly-ink);
+  font-weight: 700;
+}
+
+.terms-list dd {
+  margin: 0;
+}
+
+.definition-caveat {
+  color: rgba(203, 189, 238, 0.76);
+  font-size: 0.73rem;
+}
+
 .principles-section {
   display: grid;
   grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.4fr);
@@ -617,13 +708,13 @@ input[type='range']::-moz-range-thumb {
 
 .principle-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   align-self: end;
 }
 
 .principle-card {
-  min-height: 280px;
+  min-height: 190px;
   padding: 21px;
   border: 1px solid var(--jelly-line);
   border-radius: 20px;
@@ -632,61 +723,9 @@ input[type='range']::-moz-range-thumb {
 
 .principle-index {
   display: block;
-  margin-bottom: 36px;
+  margin-bottom: 24px;
   color: var(--jelly-ink-muted);
   font-size: 0.59rem;
-}
-
-.principle-symbol {
-  position: relative;
-  width: 43px;
-  height: 43px;
-  margin-bottom: 38px;
-}
-
-.symbol-material {
-  border-radius: 48% 52% 46% 54%;
-  background: var(--jelly-lime);
-  box-shadow: 7px 6px 0 rgba(180, 240, 60, 0.2);
-  transform: rotate(-12deg);
-}
-
-.symbol-motion {
-  border: 1px solid var(--jelly-pink);
-  border-radius: 50%;
-}
-
-.symbol-motion::before,
-.symbol-motion::after {
-  position: absolute;
-  top: 20px;
-  width: 12px;
-  height: 1px;
-  background: var(--jelly-pink);
-  content: '';
-}
-
-.symbol-motion::before { left: -7px; }
-.symbol-motion::after { right: -7px; }
-
-.symbol-motion span {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 21px;
-  height: 21px;
-  border: 1px solid var(--jelly-pink);
-  border-radius: 50%;
-}
-
-.symbol-accessibility {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--jelly-cyan);
-  border-radius: 50%;
-  color: var(--jelly-cyan);
-  font-size: 1.55rem;
-  font-weight: 400;
 }
 
 .principle-card h3 {
@@ -931,12 +970,27 @@ input[type='range']::-moz-range-thumb {
     gap: 46px;
   }
 
+  .definition-section {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
   .section-heading > p:last-child {
     max-width: 480px;
   }
 }
 
 @media (max-width: 620px) {
+  .definition-boundaries,
+  .principle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .terms-list > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
   .guide-columns {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -981,16 +1035,11 @@ input[type='range']::-moz-range-thumb {
     min-height: 280px;
   }
 
-  .principle-grid {
-    grid-template-columns: 1fr;
-  }
-
   .principle-card {
     min-height: auto;
   }
 
-  .principle-index,
-  .principle-symbol {
+  .principle-index {
     margin-bottom: 22px;
   }
 
