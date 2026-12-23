@@ -67,6 +67,24 @@ function clamp(value, min, max) {
   return Math.min(max, Math.max(min, n));
 }
 
+function surfaceMetrics(t) {
+  const outerEdge = Math.round(4 + (t.depth / 100) * 12);
+  const outerBlur = Math.round(14 + (t.depth / 100) * 24);
+  const shade = mixHex(t.fill, '#000000', 0.55);
+
+  return {
+    glossAlpha: (0.18 + (t.highlight / 100) * 0.5).toFixed(2),
+    topInset: (2 + (t.highlight / 100) * 6).toFixed(1),
+    bottomInset: (6 + (t.depth / 100) * 12).toFixed(1),
+    outerEdge,
+    outerBlur,
+    pressedEdge: Math.round(outerEdge * 0.55),
+    pressedBlur: Math.round(outerBlur * 0.7),
+    shade,
+    shadeEdge: `${shade}80`,
+  };
+}
+
 export function deriveTokens(state = {}) {
   const fill = normalizeHex(state.fill ?? DEFAULTS.fill, DEFAULTS.fill);
   const accent = normalizeHex(state.accent ?? DEFAULTS.accent, DEFAULTS.accent);
@@ -92,8 +110,14 @@ export function deriveTokens(state = {}) {
   const label = lightContrast > darkContrast ? LIGHT_LABEL : DARK_LABEL;
   const contrast = Number(Math.max(darkContrast, lightContrast).toFixed(2));
 
+  const lightStop = mixHex(fill, '#ffffff', 0.32);
+  const darkStop = mixHex(fill, '#000000', 0.28);
+  const gradientContrast = Number(
+    Math.min(...[lightStop, fill, darkStop].map((stop) => contrastRatio(label, stop))).toFixed(2),
+  );
+
   const warnings = [];
-  if (contrast < 4.5) warnings.push(WARNINGS.lowContrast);
+  if (gradientContrast < 4.5) warnings.push(WARNINGS.lowContrast);
   if (squash >= 90) warnings.push(WARNINGS.extremeSquash);
   if (radius >= 120) warnings.push(WARNINGS.largeRadius);
   if (reducedMotion) warnings.push(WARNINGS.reducedMotion);
@@ -115,21 +139,30 @@ export function deriveTokens(state = {}) {
     squashY,
     label,
     contrast,
+    gradientContrast,
+    stops: { light: lightStop, dark: darkStop },
     warnings,
   };
 }
 
 export function buildPlaygroundOutput(state = {}) {
   const t = deriveTokens(state);
-  const lightFill = mixHex(t.fill, '#ffffff', 0.32);
-  const darkFill = mixHex(t.fill, '#000000', 0.28);
-  const shade = mixHex(t.fill, '#000000', 0.55);
-  const glossAlpha = (0.18 + (t.highlight / 100) * 0.5).toFixed(2);
-  const topInset = (2 + (t.highlight / 100) * 6).toFixed(1);
-  const bottomInset = (6 + (t.depth / 100) * 12).toFixed(1);
-  const outerEdge = Math.round(4 + (t.depth / 100) * 12);
-  const outerBlur = Math.round(14 + (t.depth / 100) * 24);
+  const metrics = surfaceMetrics(t);
+  const lightFill = t.stops.light;
+  const darkFill = t.stops.dark;
+  const {
+    glossAlpha,
+    topInset,
+    bottomInset,
+    outerEdge,
+    outerBlur,
+    pressedEdge,
+    pressedBlur,
+    shadeEdge,
+  } = metrics;
   const label = t.label.toLowerCase();
+  const accent = t.accent;
+  const rim = t.rim;
 
   const cssVars = `:root {
   --jelly-fill: ${t.fill};
@@ -161,7 +194,7 @@ export function buildPlaygroundOutput(state = {}) {
   const pressedSurface = t.reducedMotion
     ? `.jelly-button.is-pressed .jelly-surface {
   transform: none;
-  outline: 3px solid #3ee0ff;
+  outline: 3px solid ${accent};
   outline-offset: 4px;
   box-shadow:
     inset 0 ${topInset}px 0 rgba(255, 255, 255, ${glossAlpha}),
@@ -173,8 +206,8 @@ export function buildPlaygroundOutput(state = {}) {
   box-shadow:
     inset 0 ${topInset}px 0 rgba(255, 255, 255, ${glossAlpha}),
     inset 0 -${bottomInset}px 0 rgba(0, 0, 0, 0.18),
-    0 ${Math.round(outerEdge * 0.55)}px 0 ${shade}80,
-    0 ${Math.round(outerBlur * 0.7)}px ${outerBlur}px rgba(7, 3, 20, 0.3);
+    0 ${pressedEdge}px 0 ${shadeEdge},
+    0 ${pressedBlur}px ${outerBlur}px rgba(7, 3, 20, 0.3);
 }`;
 
   const releaseRule = t.reducedMotion
@@ -203,7 +236,7 @@ export function buildPlaygroundOutput(state = {}) {
 }
 
 .jelly-button:focus-visible {
-  outline: 3px solid #3ee0ff;
+  outline: 3px solid ${accent};
   outline-offset: 5px;
 }
 
@@ -211,13 +244,13 @@ export function buildPlaygroundOutput(state = {}) {
   position: absolute;
   z-index: -1;
   inset: 0;
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  border: 1px solid ${rim};
   border-radius: ${t.radius}px;
   background: linear-gradient(145deg, ${lightFill} 0%, ${t.fill} 52%, ${darkFill} 100%);
   box-shadow:
     inset 0 ${topInset}px 0 rgba(255, 255, 255, ${glossAlpha}),
     inset 0 -${bottomInset}px 0 rgba(0, 0, 0, 0.18),
-    0 ${outerEdge}px 0 ${shade}80,
+    0 ${outerEdge}px 0 ${shadeEdge},
     0 ${outerBlur}px ${outerBlur + 10}px rgba(7, 3, 20, 0.3);
   transform: scale(1);
   transform-origin: center;
@@ -252,7 +285,7 @@ ${releaseRule}
 
   .jelly-button.is-pressed .jelly-surface {
     transform: none;
-    outline: 3px solid #3ee0ff;
+    outline: 3px solid ${accent};
     outline-offset: 4px;
   }
 }`;
@@ -350,22 +383,26 @@ export function initPlayground() {
   function render() {
     const state = readState();
     const tokens = deriveTokens(state);
+    const metrics = surfaceMetrics(tokens);
     current = buildPlaygroundOutput(state);
 
     stage.style.setProperty('--pg-fill', tokens.fill);
-    stage.style.setProperty('--pg-fill-light', mixHex(tokens.fill, '#ffffff', 0.32));
-    stage.style.setProperty('--pg-fill-dark', mixHex(tokens.fill, '#000000', 0.28));
-    stage.style.setProperty('--pg-shade', mixHex(tokens.fill, '#000000', 0.55));
+    stage.style.setProperty('--pg-fill-light', tokens.stops.light);
+    stage.style.setProperty('--pg-fill-dark', tokens.stops.dark);
+    stage.style.setProperty('--pg-shade', metrics.shade);
+    stage.style.setProperty('--pg-shade-soft', metrics.shadeEdge);
     stage.style.setProperty('--pg-accent', tokens.accent);
     stage.style.setProperty('--pg-rim', tokens.rim);
     stage.style.setProperty('--pg-radius', `${tokens.radius}px`);
     stage.style.setProperty('--pg-highlight', `${tokens.highlight}%`);
     stage.style.setProperty('--pg-depth', `${tokens.depth}%`);
-    stage.style.setProperty('--pg-gloss', (0.18 + (tokens.highlight / 100) * 0.5).toFixed(2));
-    stage.style.setProperty('--pg-top-inset', `${(2 + (tokens.highlight / 100) * 6).toFixed(1)}px`);
-    stage.style.setProperty('--pg-bottom-inset', `${(6 + (tokens.depth / 100) * 12).toFixed(1)}px`);
-    stage.style.setProperty('--pg-outer-edge', `${Math.round(4 + (tokens.depth / 100) * 12)}px`);
-    stage.style.setProperty('--pg-outer-blur', `${Math.round(14 + (tokens.depth / 100) * 24)}px`);
+    stage.style.setProperty('--pg-gloss', metrics.glossAlpha);
+    stage.style.setProperty('--pg-top-inset', `${metrics.topInset}px`);
+    stage.style.setProperty('--pg-bottom-inset', `${metrics.bottomInset}px`);
+    stage.style.setProperty('--pg-outer-edge', `${metrics.outerEdge}px`);
+    stage.style.setProperty('--pg-outer-blur', `${metrics.outerBlur}px`);
+    stage.style.setProperty('--pg-outer-edge-pressed', `${metrics.pressedEdge}px`);
+    stage.style.setProperty('--pg-outer-blur-pressed', `${metrics.pressedBlur}px`);
     stage.style.setProperty('--pg-squash-x', String(tokens.squashX));
     stage.style.setProperty('--pg-squash-y', String(tokens.squashY));
     stage.style.setProperty('--pg-label', tokens.label);
@@ -482,9 +519,11 @@ export function initPlayground() {
   if (panels.length && tabs.length) selectTab(tabs[0]);
 
   async function copyText(text, button, label) {
+    let copied = false;
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(text);
+        copied = true;
       } else {
         const area = document.createElement('textarea');
         area.value = text;
@@ -492,14 +531,17 @@ export function initPlayground() {
         area.style.position = 'fixed';
         area.style.opacity = '0';
         document.body.append(area);
-        area.select();
-        document.execCommand('copy');
-        area.remove();
+        try {
+          area.select();
+          copied = document.execCommand('copy') === true;
+        } finally {
+          area.remove();
+        }
       }
-      button.textContent = 'Copied';
     } catch {
-      button.textContent = 'Copy failed';
+      copied = false;
     }
+    button.textContent = copied ? 'Copied' : 'Copy failed';
     window.setTimeout(() => { button.textContent = label; }, 1600);
   }
 

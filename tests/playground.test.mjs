@@ -20,6 +20,36 @@ test('deriveTokens picks the readable label and flags low contrast', () => {
   assert.ok(bad.warnings.includes('Low contrast: label is hard to read on this fill.'));
 });
 
+test('deriveTokens flags low contrast across the rendered gradient stops', () => {
+  const rim = deriveTokens({ ...DEFAULTS, fill: '#4A3A80' });
+  assert.equal(rim.label, '#FFF6FF');
+  assert.equal(rim.contrast, 9);
+  assert.equal(rim.gradientContrast, 3.76);
+  assert.ok(rim.warnings.includes('Low contrast: label is hard to read on this fill.'));
+
+  const pink = deriveTokens({ ...DEFAULTS, fill: '#FF4FA8' });
+  assert.equal(pink.label, '#100A23');
+  assert.equal(pink.contrast, 6.36);
+  assert.equal(pink.gradientContrast, 3.58);
+  assert.ok(pink.warnings.includes('Low contrast: label is hard to read on this fill.'));
+
+  const lime = deriveTokens({ ...DEFAULTS, fill: '#B4F03C' });
+  assert.equal(lime.gradientContrast, 7.31);
+  assert.deepEqual(lime.warnings, []);
+});
+
+test('accent drives focus and reduced outlines; rim drives the surface border', () => {
+  const out = buildPlaygroundOutput({ ...DEFAULTS, accent: '#3EE0FF', rim: '#FF4FA8' });
+  assert.ok(out.cssVars.includes('--jelly-accent: #3ee0ff'));
+  assert.ok(out.cssVars.includes('--jelly-rim: #ff4fa8'));
+  assert.ok(out.css.includes('border: 1px solid #ff4fa8;'));
+  assert.ok(out.css.includes('outline: 3px solid #3ee0ff;'));
+  assert.ok(!out.css.includes('outline: 3px solid #ff4fa8;'));
+
+  const reduced = buildPlaygroundOutput({ ...DEFAULTS, accent: '#3EE0FF', reducedMotion: true });
+  assert.ok(reduced.css.includes('outline: 3px solid #3ee0ff;'));
+});
+
 test('squash formula follows preset multiplier', () => {
   const snappy = deriveTokens({ ...DEFAULTS, squash: 100, preset: 'snappy' });
   assert.equal(snappy.squashX, 1.119);
