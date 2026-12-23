@@ -61,4 +61,4 @@ The following checks remain open before any specimen can become stable:
 
 `npm run build` checks that Vite can produce the site; it does not validate accessibility, contrast, or interaction behavior. The copy buttons use the Clipboard API when available and a small browser fallback otherwise. The native dialog path still needs a supported-browser policy or fallback before production use.
 
-Do not label a component canonical or a token accessible until the checks above have evidence recorded in a future review note.
+Do not label a component **stable** or a token accessible until the checks above have evidence recorded in a future review note. **Canonical** means this repository's reference implementation; it does not claim validation.

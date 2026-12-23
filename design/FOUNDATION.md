@@ -1,7 +1,14 @@
 # Jellyism design foundation
 
-**Status:** Draft 0.1  
+**Status:** Draft 0.1 — proposed reference; components are canonical v0.1 unless marked experimental.  
 **Purpose:** Establish the design principles, visual direction, and interaction grammar for the Jellyism reference site and its examples.
+
+## Maturity labels
+
+- **Proposed** — the specification is a proposal, not an adopted standard.
+- **Canonical** — this repository's reference implementation for a component; the source of truth for v0.1 markup, styles, and state contract. Does not claim accessibility validation.
+- **Experimental** — exploratory, not yet in the reference implementation.
+- **Stable** — validated against the release gate in `docs/ACCESSIBILITY.md`; reserved for a later release.
 
 ## Positioning
 
