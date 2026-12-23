@@ -56,7 +56,7 @@
               <p class="card-kicker">Live specimen</p>
               <h2 id="specimen-title">A surface that responds</h2>
             </div>
-            <span class="status-chip"><span aria-hidden="true"></span> Ready</span>
+            <span class="status-chip"><span aria-hidden="true"></span> Canonical v0.1</span>
           </div>
 
           <div class="demo-stage">
@@ -255,7 +255,7 @@
       <section class="reference-section container playground-section reveal" id="playground" aria-labelledby="playground-title">
         <div class="reference-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> 05 / Playground · Canonical v0.1</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 05 / Playground · Live reference</p>
             <h2 id="playground-title">Squish it your way.</h2>
           </div>
           <p>Change the fill, rim, shape, gloss, depth, and squash. The live button and card update instantly, and the output panels give you framework-independent CSS, HTML, and JSON to copy.</p>
@@ -296,7 +296,7 @@
             <div class="pg-control">
               <label for="pg-radius">Corner radius <output id="pg-radius-value" for="pg-radius">28px</output></label>
               <input id="pg-radius" type="range" min="0" max="999" step="1" value="28" />
-              <p class="pg-help">Above 120px the surface starts to read like a pill.</p>
+              <p class="pg-help">At 120px or more the surface starts to read like a pill.</p>
             </div>
             <div class="pg-control">
               <label for="pg-highlight">Highlight <output id="pg-highlight-value" for="pg-highlight">58%</output></label>
@@ -379,13 +379,13 @@
                 <span class="jelly-card-orb"></span>
               </span>
               <span class="jelly-card-content">
-                <span class="card-demo-meta">Interactive tile / 05</span>
+                <span class="card-demo-meta">Interactive tile / 06</span>
                 <span class="card-demo-title">Make room for a little give.</span>
                 <span class="card-demo-copy">A card can feel soft while its message stays steady and easy to scan.</span>
                 <span class="card-demo-link">Read the card notes <span aria-hidden="true">↗</span></span>
               </span>
             </a>
-            <p class="card-demo-description" id="card-demo-description">Hover lifts the surface. Focus shows the persistent ring. Press with a pointer or hold Enter to see the surface give.</p>
+            <p class="card-demo-description" id="card-demo-description">Hover lifts the surface. Focus shows the persistent ring. Press with a pointer to see the surface give; Enter follows the link as soon as it is pressed.</p>
           </div>
 
           <div class="card-contract" id="card-notes">
@@ -431,7 +431,7 @@
     &lt;span class="card-demo-link"&gt;Read more ↗&lt;/span&gt;
   &lt;/span&gt;
 &lt;/a&gt;</code></pre>
-          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/CARD.md">implementation notes</a>, <a href="https://github.com/braxys/jellyism/blob/main/src/jelly.css">component CSS and tokens</a>, and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">input handlers</a>. The current handler adds the held state for pointer input and the Enter key.</p>
+          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/CARD.md">implementation notes</a>, <a href="https://github.com/braxys/jellyism/blob/main/src/jelly.css">component CSS and tokens</a>, and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">input handlers</a>. The current handler adds the held state for pointer input and on Enter keydown; the link still follows its destination immediately.</p>
           <p>Color tokens, deformation values, and timings remain draft. The card is canonical for v0.1, not yet stable.</p>
         </details>
       </section>
@@ -461,7 +461,7 @@
                 <span class="field-surface" aria-hidden="true"></span>
                 <textarea id="jelly-textarea" rows="4" maxlength="240" aria-describedby="jelly-textarea-help">Keep the content steady while the surface responds.</textarea>
               </div>
-              <p class="field-help" id="jelly-textarea-help"><span id="input-count">54</span>/240 characters</p>
+              <p class="field-help" id="jelly-textarea-help"><span id="input-count">51</span>/240 characters</p>
             </div>
           </div>
 
@@ -522,15 +522,16 @@
           <div class="toggle-demo-panel">
             <label class="jelly-switch-row" for="demo-switch">
               <span><strong>Enable tactile feedback</strong><small>Allow the surface to respond to input.</small></span>
-              <input id="demo-switch" type="checkbox" checked />
+              <input id="demo-switch" type="checkbox" checked aria-describedby="switch-status" />
               <span class="jelly-switch" aria-hidden="true"><span></span></span>
             </label>
             <label class="jelly-checkbox-row" for="demo-checkbox">
-              <input id="demo-checkbox" type="checkbox" />
+              <input id="demo-checkbox" type="checkbox" aria-describedby="checkbox-status" />
               <span class="jelly-checkbox" aria-hidden="true"></span>
               <span><strong>Keep labels steady</strong><small>Recommended for content-heavy controls.</small></span>
             </label>
-            <p class="toggle-status" id="toggle-status" aria-live="polite">Tactile feedback is enabled.</p>
+            <p class="toggle-status" id="switch-status" aria-live="polite">Tactile feedback is enabled.</p>
+            <p class="toggle-status" id="checkbox-status" aria-live="polite">Label stability preference is off.</p>
           </div>
           <div class="toggle-contract" id="toggle-notes">
             <p class="card-kicker">Interaction contract</p>
@@ -625,7 +626,7 @@
               <li><strong>Label:</strong> a separate layer keeps the message steady while the surface changes.</li>
             </ul>
             <h3>Use with restraint</h3>
-            <p>Keep labels short and leave room for the surface to widen. Prefer calm controls for dense forms and repeated tasks. This specimen has no disabled variant yet.</p>
+            <p>Keep labels short and leave room for the surface to widen. Prefer calm controls for dense forms and repeated tasks. This demo keeps one live button; disabled rules live in the component stylesheet.</p>
           </div>
           <div>
             <h3>Motion grammar</h3>

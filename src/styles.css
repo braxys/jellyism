@@ -435,6 +435,7 @@ h2 em {
   position: absolute;
   border-radius: 50%;
   opacity: 0.8;
+  pointer-events: none;
 }
 
 .stage-orb-one {
@@ -1952,8 +1953,21 @@ input[type='range']::-moz-range-thumb {
 
 .is-reduced-motion nav a,
 .is-reduced-motion .reveal,
+.is-reduced-motion .button,
+.is-reduced-motion .toggle span,
 .is-reduced-motion .closing-panel::after {
   transition: none;
+}
+
+.is-reduced-motion nav a,
+.is-reduced-motion .reveal,
+.is-reduced-motion .button,
+.is-reduced-motion .closing-panel::after {
+  transform: none;
+}
+
+.is-reduced-motion .button:hover,
+.is-reduced-motion .button:active {
   transform: none;
 }
 

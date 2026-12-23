@@ -1,6 +1,7 @@
 /* Jellyism canonical component layer · v0.1
-   Imported by the site and quoted by recipes and the playground.
-   Page chrome and demo-only styles live in src/styles.css. */
+   Imported by the site and quoted by the component recipes.
+   The playground emits a self-contained mirror of this layer with resolved
+   literal values; page chrome and demo-only styles live in src/styles.css. */
 
 :root {
   --jelly-canvas: #170f2e;
@@ -262,6 +263,12 @@
   border-color: var(--jelly-cyan);
   box-shadow: 0 0 0 3px rgba(62, 224, 255, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.1);
   transform: translateY(-1px);
+}
+
+.jelly-field:has(input:focus-visible) .field-surface,
+.jelly-field:has(textarea:focus-visible) .field-surface {
+  outline: 3px solid var(--jelly-cyan);
+  outline-offset: 3px;
 }
 
 .jelly-field input,
@@ -592,6 +599,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .jelly-surface {
+    transition: none;
+  }
+
   .jelly-button.is-activated .jelly-surface {
     animation: none;
   }

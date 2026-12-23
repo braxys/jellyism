@@ -26,7 +26,7 @@ Every Jelly specimen should document and support:
 | Switch / checkbox | Native checkbox | Tab, Space | System preference and preview remove thumb/check transitions | Canonical · v0.1 |
 | Tabs | Buttons with tab roles and panels | Tab, arrows, Home, End | Selection is immediate | Canonical · v0.1 |
 | Dialog | Native `dialog` and buttons | Tab, Escape, native dialog behavior | No required entrance motion | Canonical · v0.1 |
-| Playground | Native inputs, select, checkbox, buttons, tabs | Native controls; arrow keys in output tabs | Preview removes squash, shows outline; system preference disables the preview toggle | Canonical · v0.1 |
+| Playground | Native inputs, select, checkbox, buttons, tabs | Native controls; arrow keys in output tabs | Preview removes squash, shows outline; system preference disables the preview toggle | Live reference (not one of the six specimens) |
 
 The current page uses a shared cyan focus treatment and draft grape palette. These are implementation choices for the reference slice, not approved universal values.
 
@@ -50,7 +50,7 @@ An earlier white on pink heading pair measured 2.87:1 and was replaced with deep
 
 ## Art direction and playground snapshot
 
-Tasks 6–7 added the hero blob cluster, sticky header, status strip, contribution cards, playground, and closing-panel gloss. The pairs below were measured with the same relative-luminance formula. Alpha overlays are composited over the nearest opaque surface first, so the table records the effective rendered color.
+The 0.1 art-direction pass added the hero blob cluster, sticky header, status strip, contribution cards, playground, and closing-panel gloss. The pairs below were measured with the same relative-luminance formula. Alpha overlays are composited over the nearest opaque surface first, so the table records the effective rendered color.
 
 | Foreground | Background | Ratio | Snapshot |
 | --- | --- | ---: | --- |
@@ -72,6 +72,20 @@ Tasks 6–7 added the hero blob cluster, sticky header, status strip, contributi
 | `#CBBDEE` | `#383E31` | 6.34:1 | Muted hero copy over the same lime blob peak |
 | `#B4F03C` | `#383E31` | 8.14:1 | Lime eyebrow over the same lime blob peak |
 | `#FF4FA8` | `#383E31` | 3.65:1 | Pink display heading over the lime blob peak — large text only (h1 is 49.6px+ at every breakpoint) |
+| `#8AF4AD` | `#21163F` | 12.49:1 | Status chip label on quiet panel (hero specimen) |
+| `#8AF4AD` | `#2A1D52` | 11.19:1 | Status chip label on raised surface |
+| `#8AF4AD` | `#170F2E` | 13.66:1 | Status chip label on page canvas |
+| `#FF4FA8` | `#21163F` | 5.54:1 | Accent focus outline on the playground stage |
+| `#3EE0FF` | `#1F153D` | 10.80:1 | Field focus outline over the input panel composite (`rgba(42,29,82,0.42)` over `#170F2E`) |
+| `#3EE0FF` | `#21163F` | 10.64:1 | Cyan focus outline on quiet panel surfaces |
+| `#100A23` | `#CCF57A` | 15.52:1 | Default playground label on the light gradient stop |
+| `#100A23` | `#82AD2B` | 7.31:1 | Default playground label on the dark gradient stop |
+| `#FFF6FF` | `#8479A9` | 3.76:1 | Rim fill (`#4A3A80`) with its chosen light label on the light gradient stop — fails 4.5:1; playground warns |
+| `#FFF6FF` | `#352A5C` | 12.14:1 | Rim fill (`#4A3A80`) with its chosen light label on the dark gradient stop |
+| `#100A23` | `#FF87C4` | 8.73:1 | Pink fill (`#FF4FA8`) with its chosen dark label on the light gradient stop |
+| `#100A23` | `#B83979` | 3.58:1 | Pink fill (`#FF4FA8`) with its chosen dark label on the dark gradient stop — fails 4.5:1; playground warns |
+
+The playground gradient stops are computed as `mix(fill, #fff, 0.32)` and `mix(fill, #000, 0.28)`; the flat-fill label still uses the higher-contrast of `#100A23` and `#FFF6FF` against the fill, and the low-contrast warning fires when any stop falls below 4.5:1 for that label. That rule is conservative: across sampled fills it never warned when the other label would have passed every stop.
 
 The header composites use `#FFF6FF` as the worst-case content behind the translucent header; the brightest page surfaces behind it are lime and pink panels. Blob peaks assume the blob is at full opacity and the radial gradient center sits behind the text; real overlap varies with viewport width and scroll position.
 
@@ -89,6 +103,6 @@ The following checks remain open before any specimen can become stable:
 
 ## Current limits
 
-`npm run build` checks that Vite can produce the site; it does not validate accessibility, contrast, or interaction behavior. The copy buttons use the Clipboard API when available and a small browser fallback otherwise. The native dialog path still needs a supported-browser policy or fallback before production use.
+`npm run build` checks that Vite can produce the site; it does not validate accessibility, contrast, or interaction behavior. The copy buttons use the Clipboard API when available and a small `execCommand('copy')` fallback otherwise; a failed copy reports "Copy failed" instead of claiming success. The native dialog path still needs a supported-browser policy or fallback before production use.
 
 Do not label a component **stable** or a token accessible until the checks above have evidence recorded in a future review note. **Canonical** means this repository's reference implementation; it does not claim validation.

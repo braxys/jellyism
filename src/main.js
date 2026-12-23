@@ -14,7 +14,8 @@ const jellyTextarea = document.querySelector('#jelly-textarea');
 const inputCount = document.querySelector('#input-count');
 const demoSwitch = document.querySelector('#demo-switch');
 const demoCheckbox = document.querySelector('#demo-checkbox');
-const toggleStatus = document.querySelector('#toggle-status');
+const switchStatus = document.querySelector('#switch-status');
+const checkboxStatus = document.querySelector('#checkbox-status');
 const tabs = [...document.querySelectorAll('#tabs-demo .jelly-tab')];
 const dialog = document.querySelector('#jelly-dialog');
 const openDialog = document.querySelector('#open-dialog');
@@ -24,6 +25,7 @@ const copyTokens = document.querySelector('#copy-tokens');
 
 let isPressed = false;
 let isCardPressed = false;
+let activatedOnKeydown = false;
 
 function setIntensity(value) {
   const amount = Number(value) / 100;
@@ -36,11 +38,13 @@ function setIntensity(value) {
   intensityValue.textContent = `${value}%`;
 }
 
-function setPressed(next, source = 'pointer') {
+function setPressed(next, source = 'pointer', { announce = true } = {}) {
   if (isPressed === next) return;
 
   isPressed = next;
   jellyButton.classList.toggle('is-pressed', next);
+
+  if (!announce) return;
 
   if (next) {
     demoStatus.textContent = buttonStatusText('press', { source });
@@ -73,11 +77,14 @@ jellyButton.addEventListener('lostpointercapture', () => setPressed(false));
 jellyButton.addEventListener('keydown', (event) => {
   if (event.key !== ' ' && event.key !== 'Enter') return;
   if (event.repeat) return;
+  if (event.key === 'Enter') activatedOnKeydown = true;
   setPressed(true, 'keyboard');
 });
 jellyButton.addEventListener('keyup', (event) => {
   if (event.key !== ' ' && event.key !== 'Enter') return;
-  setPressed(false, 'keyboard');
+  const activated = activatedOnKeydown;
+  activatedOnKeydown = false;
+  setPressed(false, 'keyboard', { announce: !activated });
 });
 jellyButton.addEventListener('blur', () => setPressed(false));
 jellyButton.addEventListener('click', () => {
@@ -117,19 +124,24 @@ function updateInputCount() {
 jellyTextarea.addEventListener('input', updateInputCount);
 updateInputCount();
 
-function updateToggleStatus() {
-  toggleStatus.textContent = demoSwitch.checked
-    ? 'Tactile feedback is enabled.'
-    : 'Tactile feedback is disabled.';
+function updateSwitchStatus() {
+  if (switchStatus) {
+    switchStatus.textContent = demoSwitch.checked
+      ? 'Tactile feedback is enabled.'
+      : 'Tactile feedback is disabled.';
+  }
 }
 
-demoSwitch.addEventListener('change', updateToggleStatus);
-demoCheckbox.addEventListener('change', () => {
-  demoCheckbox.setAttribute('aria-describedby', 'toggle-status');
-  toggleStatus.textContent = demoCheckbox.checked
-    ? 'Labels will remain steady.'
-    : 'Label stability preference is off.';
-});
+function updateCheckboxStatus() {
+  if (checkboxStatus) {
+    checkboxStatus.textContent = demoCheckbox.checked
+      ? 'Labels will remain steady.'
+      : 'Label stability preference is off.';
+  }
+}
+
+demoSwitch.addEventListener('change', updateSwitchStatus);
+demoCheckbox.addEventListener('change', updateCheckboxStatus);
 
 function selectTab(nextTab) {
   tabs.forEach((tab) => {
@@ -168,9 +180,11 @@ dialog.addEventListener('click', (event) => {
 });
 
 async function copyText(text, button, label) {
+  let copied = false;
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
+      copied = true;
     } else {
       const copyArea = document.createElement('textarea');
       copyArea.value = text;
@@ -178,15 +192,18 @@ async function copyText(text, button, label) {
       copyArea.style.position = 'fixed';
       copyArea.style.opacity = '0';
       document.body.append(copyArea);
-      copyArea.select();
-      document.execCommand('copy');
-      copyArea.remove();
+      try {
+        copyArea.select();
+        copied = document.execCommand('copy') === true;
+      } finally {
+        copyArea.remove();
+      }
     }
-    button.textContent = 'Copied';
   } catch {
-    button.textContent = 'Copy failed';
+    copied = false;
   }
 
+  button.textContent = copied ? 'Copied' : 'Copy failed';
   window.setTimeout(() => { button.textContent = label; }, 1600);
 }
 
