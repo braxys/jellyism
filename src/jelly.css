@@ -21,6 +21,11 @@
   --squash-x: 1.081;
   --squash-y: 0.936;
   --squash-progress: 58%;
+  --jelly-squash-x: var(--squash-x);
+  --jelly-squash-y: var(--squash-y);
+  --jelly-press-duration: 90ms;
+  --jelly-release-duration: 470ms;
+  --jelly-spring: cubic-bezier(0.18, 1.32, 0.3, 1);
 }
 
 .jelly-button {
@@ -80,13 +85,35 @@
     inset 0 -8px 0 rgba(91, 125, 19, 0.22),
     0 7px 0 rgba(81, 102, 25, 0.5),
     0 17px 28px rgba(7, 3, 20, 0.28);
-  transform: scale(var(--squash-x), var(--squash-y));
-  transition-duration: 90ms;
+  transform: scale(var(--jelly-squash-x), var(--jelly-squash-y));
+  transition-duration: var(--jelly-press-duration);
 }
 
 .jelly-button:not(.is-pressed) .jelly-surface {
-  transition-duration: 470ms;
-  transition-timing-function: cubic-bezier(0.18, 1.32, 0.3, 1);
+  transition-duration: var(--jelly-release-duration);
+  transition-timing-function: var(--jelly-spring);
+}
+
+.jelly-button.is-activated .jelly-surface {
+  animation: jelly-pulse 320ms var(--jelly-spring);
+}
+
+@keyframes jelly-pulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06, 0.95); }
+  100% { transform: scale(1); }
+}
+
+.jelly-button:disabled,
+.jelly-button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.jelly-button:disabled .jelly-surface,
+.jelly-button[aria-disabled='true'] .jelly-surface {
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.18), inset 0 -8px 0 rgba(91, 125, 19, 0.14);
+  transform: none;
 }
 
 .jelly-card-demo {
@@ -205,7 +232,7 @@
     0 7px 0 rgba(81, 102, 25, 0.48),
     0 18px 25px rgba(7, 3, 20, 0.22);
   transform: scale(1.012, 0.985);
-  transition-duration: 90ms;
+  transition-duration: var(--jelly-press-duration);
 }
 
 .jelly-field {
@@ -273,6 +300,17 @@
   color: var(--jelly-ink-muted);
   font-size: 0.7rem;
   line-height: 1.55;
+}
+
+.jelly-field:has(input:disabled),
+.jelly-field:has(textarea:disabled) {
+  opacity: 0.6;
+}
+
+.jelly-field:has(input:disabled) .field-surface,
+.jelly-field:has(textarea:disabled) .field-surface {
+  border-color: var(--jelly-rim);
+  box-shadow: none;
 }
 
 .jelly-textarea-field {
@@ -355,6 +393,17 @@
   outline-offset: 4px;
 }
 
+.jelly-switch-row input:disabled + .jelly-switch,
+.jelly-checkbox-row input:disabled + .jelly-checkbox {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.jelly-switch-row:has(input:disabled),
+.jelly-checkbox-row:has(input:disabled) {
+  cursor: not-allowed;
+}
+
 .jelly-checkbox {
   position: relative;
   flex: 0 0 auto;
@@ -418,6 +467,11 @@
   border-color: var(--jelly-lime);
   background: rgba(180, 240, 60, 0.12);
   color: var(--jelly-lime);
+}
+
+.jelly-tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .jelly-tab-panel {
@@ -533,7 +587,15 @@
   box-shadow: 0 0 0 4px rgba(62, 224, 255, 0.26), inset 0 5px 0 rgba(255, 255, 255, 0.38);
 }
 
+.is-reduced-motion .jelly-button.is-activated .jelly-surface {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .jelly-button.is-activated .jelly-surface {
+    animation: none;
+  }
+
   .jelly-button.is-pressed .jelly-surface {
     transform: none;
     border-color: var(--jelly-cyan);

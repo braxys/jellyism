@@ -1,3 +1,5 @@
+import { buttonStatusText } from './button-feedback.js';
+
 const root = document.documentElement;
 const jellyButton = document.querySelector('#jelly-button');
 const demoStatus = document.querySelector('#demo-status');
@@ -40,11 +42,11 @@ function setPressed(next, source = 'pointer') {
   jellyButton.classList.toggle('is-pressed', next);
 
   if (next) {
-    demoStatus.textContent = source === 'keyboard' ? 'Held with the keyboard.' : 'Held. The surface gives under pressure.';
+    demoStatus.textContent = buttonStatusText('press', { source });
   } else {
-    demoStatus.textContent = root.classList.contains('is-reduced-motion')
-      ? 'Released. Reduced motion keeps the state change clear.'
-      : 'Released. The surface springs back.';
+    demoStatus.textContent = buttonStatusText('release', {
+      reduced: root.classList.contains('is-reduced-motion'),
+    });
   }
 }
 
@@ -69,15 +71,21 @@ jellyButton.addEventListener('lostpointercapture', () => setPressed(false));
 
 jellyButton.addEventListener('keydown', (event) => {
   if (event.key !== ' ' && event.key !== 'Enter') return;
-  event.preventDefault();
+  if (event.repeat) return;
   setPressed(true, 'keyboard');
 });
 jellyButton.addEventListener('keyup', (event) => {
   if (event.key !== ' ' && event.key !== 'Enter') return;
-  event.preventDefault();
   setPressed(false, 'keyboard');
 });
 jellyButton.addEventListener('blur', () => setPressed(false));
+jellyButton.addEventListener('click', () => {
+  demoStatus.textContent = buttonStatusText('activate');
+  jellyButton.classList.remove('is-activated');
+  void jellyButton.offsetWidth;
+  jellyButton.classList.add('is-activated');
+  window.setTimeout(() => jellyButton.classList.remove('is-activated'), 320);
+});
 
 function setCardPressed(next) {
   if (isCardPressed === next) return;
