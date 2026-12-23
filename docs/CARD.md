@@ -24,13 +24,13 @@ The current demo has a minimum height of 330px and grows vertically on narrow sc
 | Rest | Stable surface with no ambient movement |
 | Hover | Decorative surface lifts by 4px; content stays in place |
 | Focus-visible | Global cyan focus ring surrounds the native link |
-| Press / hold | Decorative surface scales to 1.012 × 0.985 while pointer or Enter is held |
+| Press / hold | Decorative surface scales to 1.012 × 0.985 while a pointer is held |
 | Release | Surface returns; the link follows its destination normally |
 | Pointer cancellation / lost capture / blur | Clears the held state |
 | Reduced motion | No lift or squash transition; focus and border cues remain |
 | Disabled | Not represented by a link; use a disabled control pattern when the destination is unavailable |
 
-Pointer and touch use pointer capture. Keyboard users Tab to the link and can hold Enter to see the pressed surface before the link activates on release. Space is not treated as activation because native links do not activate with Space. The destination must remain understandable without hover.
+Pointer and touch use pointer capture. Keyboard users Tab to the link; Enter activates the link on keydown, so the pressed state is visible only for that instant and there is no held state before activation. Space is not treated as activation because native links do not activate with Space. The destination must remain understandable without hover.
 
 ## Responsive behavior
 
@@ -42,7 +42,7 @@ Allow the tile to become taller when text wraps or the user increases text size.
 
 Use a native link when the tile navigates. Give the tile a meaningful accessible name from its visible heading and ensure the destination label is clear in context. Keep text and essential icons in the untransformed content layer. A visible focus ring must remain distinct from the decorative rim.
 
-The current JavaScript adds a held class for pointer input and the Enter key. CSS honors `prefers-reduced-motion: reduce`, and the page preview class removes hover, squash, and transition movement while leaving an immediate border/focus cue. The system preference takes priority over the manual preview control.
+The current JavaScript adds a held class for pointer input and briefly on Enter keydown, before the browser follows the link. CSS honors `prefers-reduced-motion: reduce`, and the page preview class removes hover, squash, and transition movement while leaving an immediate border/focus cue. The system preference takes priority over the manual preview control.
 
 ## Vanilla recipe
 
@@ -59,7 +59,7 @@ The current JavaScript adds a held class for pointer input and the Enter key. CS
 </a>
 ```
 
-The page demo adds the pointer and Enter handlers from [main.js](../src/main.js). Copy the relevant `.jelly-card-*` styles from [jelly.css](../src/jelly.css) (page layout stays in [styles.css](../src/styles.css)), and replace the destination, copy, and visual tokens. The recipe is framework-independent and has no additional dependency. The playground's card preview quotes the same layer.
+The page demo adds the pointer and Enter handlers from [main.js](../src/main.js). Copy the relevant `.jelly-card-*` styles from [jelly.css](../src/jelly.css) (page layout stays in [styles.css](../src/styles.css)), and replace the destination, copy, and visual tokens. The recipe is framework-independent and has no additional dependency. The playground's card preview reuses the `.jelly-card-*` classes with its own CSS-variable overrides rather than importing a separate layer.
 
 ## Anti-patterns
 
@@ -71,6 +71,6 @@ The page demo adds the pointer and Enter handlers from [main.js](../src/main.js)
 
 ## Review status
 
-Implemented: native link semantics, visible focus treatment, pointer/touch response, Enter-key held state, stable content layer, responsive stacking, and reduced-motion mapping.
+Implemented: native link semantics, visible focus treatment, pointer/touch response, brief Enter-key held state, stable content layer, responsive stacking, and reduced-motion mapping.
 
 Not yet validated: contrast for every surface/state pairing, screen-reader announcements in target browsers, forced colors, text zoom, long or translated content, physical touch devices, and browser compatibility. The demo values are draft; the card is canonical for v0.1, not stable.

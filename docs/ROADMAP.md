@@ -7,7 +7,7 @@ Jellyism 0.1 is a proposed reference slice, not a stable standard. It includes:
 - Full-page Jelly art direction: hero blob cluster, sticky glass header with pill navigation, glossy panel treatment, gradient section dividers, and subtle scroll reveals.
 - Six canonical v0.1 specimens: button, card, input, switch/checkbox, tabs, and dialog. "Canonical" means this repository's reference implementation; validation is still open.
 - A real code-generating playground: live button and card preview, material controls, motion presets, reduced-motion preview, and copyable CSS variables, HTML, self-contained CSS, and JSON.
-- A shared component layer in `src/jelly.css` used by the site and quoted by the playground generator.
+- A shared component layer in `src/jelly.css` imported by the site and quoted by the component recipes; the playground emits a self-contained mirror of the button layer.
 - Honest status and contribution docs: status strip, feedback section, `CONTRIBUTING.md`, and `docs/CHANGELOG.md`.
 
 The Definition and Principles sections present neighboring-style distinctions as working project language, not historical classifications. Material anatomy and motion grammar guidance remain proposed; tokens and timings are draft. Recipe code blocks and draft token values have copy controls. The accessibility and performance review plan is recorded in [ACCESSIBILITY.md](ACCESSIBILITY.md); measured validation remains pending. **Stable** stays reserved for components that pass that review gate.

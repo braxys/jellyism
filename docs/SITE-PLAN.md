@@ -60,12 +60,12 @@ Controls for fill, accent, rim, radius, highlight, depth, squash, and motion pre
 
 Each specimen includes purpose, anatomy, states, responsive behavior, accessibility requirements, code recipe, and anti-patterns.
 
-1. Button and icon button (06 later; button specimen is in the hero and button guide).
-2. Card and interactive tile.
-3. Input and textarea.
-4. Switch and checkbox.
-5. Tabs and segmented control.
-6. Dialog or drawer.
+1. Button and icon button (the button specimen is the hero demo and button guide; the card is section 06).
+2. Card and interactive tile (section 06).
+3. Input and textarea (section 07).
+4. Switch and checkbox (section 08).
+5. Tabs and segmented control (section 09).
+6. Dialog or drawer (section 10).
 
 Expand the catalogue after these six prove the system.
 

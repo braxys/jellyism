@@ -57,9 +57,9 @@
 ## D-009 — Honest recipes share the component stylesheet
 
 **Status:** Accepted for 0.1  
-**Decision:** Extract the reusable Jelly component layer into `src/jelly.css`. The site imports it; recipes and the playground generate CSS from the same layer (playground resolves literal values).  
+**Decision:** Extract the reusable Jelly component layer into `src/jelly.css`. The site imports it and the component recipes quote it. The playground emits a self-contained mirror of the button layer with resolved literal values, so its output can differ from the canonical defaults and does not import `jelly.css`.  
 **Reason:** The previous recipes were hand-written illustrations that could drift from the running styles.  
-**Consequence:** Changing a canonical component rule means changing `src/jelly.css`.
+**Consequence:** Changing a canonical component rule means changing `src/jelly.css`; the playground template in `src/playground.js` must be updated alongside it when the button layer changes.
 
 ## D-010 — Contribution is issues-only until licensing
 

@@ -23,7 +23,7 @@ Do not transform the input or textarea itself. This keeps text selection, caret 
 | State | Current behavior |
 | --- | --- |
 | Rest | Stable field with a visible label and helper text |
-| Focus | Border, depth, and a small optical lift on the decorative surface |
+| Focus | Border, depth, a cyan focus-visible outline on the field surface, and a small optical lift |
 | Typing | Native value, caret, selection, and line wrapping remain untransformed |
 | Validation | Reserve message space; keep status text explicit and associated |
 | Disabled | Native `disabled` semantics: reduced opacity, rim-only surface, no transition |
