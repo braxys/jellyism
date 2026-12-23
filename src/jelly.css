@@ -1,0 +1,572 @@
+/* Jellyism canonical component layer · v0.1
+   Imported by the site and quoted by recipes and the playground.
+   Page chrome and demo-only styles live in src/styles.css. */
+
+:root {
+  --jelly-canvas: #170f2e;
+  --jelly-canvas-deep: #100a23;
+  --jelly-surface: #2a1d52;
+  --jelly-surface-quiet: #21163f;
+  --jelly-ink: #fff6ff;
+  --jelly-ink-muted: #cbbdee;
+  --jelly-lime: #b4f03c;
+  --jelly-pink: #ff4fa8;
+  --jelly-cyan: #3ee0ff;
+  --jelly-rim: #4a3a80;
+  --jelly-grape: #9b7bff;
+  --jelly-line: rgba(203, 189, 238, 0.18);
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', Consolas, monospace;
+  --content-width: 1180px;
+  --squash-x: 1.081;
+  --squash-y: 0.936;
+  --squash-progress: 58%;
+}
+
+.jelly-button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 206px;
+  min-height: 122px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--jelly-canvas-deep);
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.jelly-surface {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 47% 53% 49% 51% / 55% 48% 52% 45%;
+  background: linear-gradient(145deg, #d6ff71 0%, var(--jelly-lime) 52%, #8eca23 100%);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -12px 0 rgba(91, 125, 19, 0.24),
+    0 13px 0 rgba(81, 102, 25, 0.5),
+    0 25px 34px rgba(7, 3, 20, 0.3);
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+  will-change: transform;
+}
+
+.jelly-highlight {
+  position: absolute;
+  top: 13px;
+  left: 24px;
+  width: 54px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: rotate(-8deg);
+}
+
+.jelly-label {
+  position: relative;
+  font-size: 0.83rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.jelly-button.is-pressed .jelly-surface {
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -8px 0 rgba(91, 125, 19, 0.22),
+    0 7px 0 rgba(81, 102, 25, 0.5),
+    0 17px 28px rgba(7, 3, 20, 0.28);
+  transform: scale(var(--squash-x), var(--squash-y));
+  transition-duration: 90ms;
+}
+
+.jelly-button:not(.is-pressed) .jelly-surface {
+  transition-duration: 470ms;
+  transition-timing-function: cubic-bezier(0.18, 1.32, 0.3, 1);
+}
+
+.jelly-card-demo {
+  position: relative;
+  display: block;
+  min-height: 330px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: var(--jelly-canvas-deep);
+  isolation: isolate;
+}
+
+.jelly-card-surface {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.75) 0 4%, transparent 4.5%),
+    linear-gradient(145deg, #d7ff75 0%, #b4f03c 43%, #7caf20 100%);
+  box-shadow:
+    inset 0 6px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -16px 0 rgba(67, 102, 12, 0.2),
+    0 12px 0 rgba(81, 102, 25, 0.48),
+    0 22px 30px rgba(7, 3, 20, 0.24);
+  transform: translateY(0) scale(1);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 180ms ease;
+  will-change: transform;
+}
+
+.jelly-card-gloss {
+  position: absolute;
+  top: 28px;
+  left: 42px;
+  width: 120px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.48);
+  transform: rotate(-10deg);
+}
+
+.jelly-card-orb {
+  position: absolute;
+  right: -30px;
+  bottom: -38px;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 79, 168, 0.8);
+  box-shadow: inset 12px 12px 0 rgba(255, 255, 255, 0.12);
+}
+
+.jelly-card-content {
+  position: relative;
+  display: flex;
+  min-height: 330px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px;
+}
+
+.card-demo-meta {
+  margin-bottom: 54px;
+  color: rgba(23, 15, 46, 0.66);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-demo-title {
+  max-width: 440px;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.98;
+}
+
+.card-demo-copy {
+  max-width: 380px;
+  margin-top: 16px;
+  color: rgba(23, 15, 46, 0.76);
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
+
+.card-demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 28px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.jelly-card-demo:hover .jelly-card-surface {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 6px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -16px 0 rgba(67, 102, 12, 0.2),
+    0 16px 0 rgba(81, 102, 25, 0.48),
+    0 28px 34px rgba(7, 3, 20, 0.28);
+}
+
+.jelly-card-demo.is-pressed .jelly-card-surface {
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -10px 0 rgba(67, 102, 12, 0.18),
+    0 7px 0 rgba(81, 102, 25, 0.48),
+    0 18px 25px rgba(7, 3, 20, 0.22);
+  transform: scale(1.012, 0.985);
+  transition-duration: 90ms;
+}
+
+.jelly-field {
+  position: relative;
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--jelly-canvas-deep);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.field-surface {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid var(--jelly-rim);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.jelly-field:focus-within {
+  box-shadow: 0 8px 20px rgba(7, 3, 20, 0.18);
+}
+
+.jelly-field:focus-within .field-surface {
+  border-color: var(--jelly-cyan);
+  box-shadow: 0 0 0 3px rgba(62, 224, 255, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.jelly-field input,
+.jelly-field textarea {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--jelly-ink);
+  caret-color: var(--jelly-cyan);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.jelly-field input {
+  min-height: 52px;
+  padding: 13px 16px;
+}
+
+.jelly-field textarea {
+  min-height: 124px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.jelly-field input::selection,
+.jelly-field textarea::selection {
+  background: rgba(62, 224, 255, 0.35);
+}
+
+.field-help {
+  margin: 0;
+  color: var(--jelly-ink-muted);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.jelly-textarea-field {
+  min-height: 124px;
+}
+
+.jelly-switch-row,
+.jelly-checkbox-row {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  gap: 16px;
+  color: var(--jelly-ink);
+  cursor: pointer;
+}
+
+.jelly-switch-row > span:first-child,
+.jelly-checkbox-row > span:last-child {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+}
+
+.jelly-switch-row strong,
+.jelly-checkbox-row strong {
+  font-size: 0.8rem;
+}
+
+.jelly-switch-row small,
+.jelly-checkbox-row small {
+  color: var(--jelly-ink-muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.jelly-switch-row input,
+.jelly-checkbox-row input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.jelly-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 28px;
+  border: 1px solid var(--jelly-rim);
+  border-radius: 99px;
+  background: var(--jelly-canvas-deep);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.jelly-switch span {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--jelly-ink-muted);
+  box-shadow: 0 3px 0 rgba(7, 3, 20, 0.25);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.jelly-switch-row input:checked + .jelly-switch {
+  border-color: var(--jelly-lime);
+  background: rgba(180, 240, 60, 0.16);
+}
+
+.jelly-switch-row input:checked + .jelly-switch span {
+  background: var(--jelly-lime);
+  transform: translateX(20px);
+}
+
+.jelly-switch-row input:focus-visible + .jelly-switch,
+.jelly-checkbox-row input:focus-visible + .jelly-checkbox {
+  outline: 3px solid var(--jelly-cyan);
+  outline-offset: 4px;
+}
+
+.jelly-checkbox {
+  position: relative;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--jelly-rim);
+  border-radius: 8px;
+  background: var(--jelly-canvas-deep);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.jelly-checkbox::after {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  width: 5px;
+  height: 10px;
+  border-right: 2px solid var(--jelly-canvas-deep);
+  border-bottom: 2px solid var(--jelly-canvas-deep);
+  content: '';
+  opacity: 0;
+  transform: rotate(45deg) scale(0.7);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.jelly-checkbox-row input:checked + .jelly-checkbox {
+  border-color: var(--jelly-cyan);
+  background: var(--jelly-cyan);
+}
+
+.jelly-checkbox-row input:checked + .jelly-checkbox::after {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+.jelly-tab-list {
+  display: flex;
+  gap: 5px;
+  padding: 10px;
+  border-bottom: 1px solid var(--jelly-line);
+  background: rgba(16, 10, 35, 0.35);
+}
+
+.jelly-tab {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--jelly-ink-muted);
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.jelly-tab:hover {
+  color: var(--jelly-ink);
+}
+
+.jelly-tab.is-selected {
+  border-color: var(--jelly-lime);
+  background: rgba(180, 240, 60, 0.12);
+  color: var(--jelly-lime);
+}
+
+.jelly-tab-panel {
+  min-height: 190px;
+  padding: 30px;
+}
+
+.jelly-tab-panel .card-kicker {
+  margin-bottom: 8px;
+}
+
+.jelly-tab-panel h3 {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+}
+
+.jelly-tab-panel p:last-child {
+  max-width: 62ch;
+  margin-bottom: 0;
+  color: var(--jelly-ink-muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.jelly-tab-panel:focus-visible {
+  outline-offset: -5px;
+}
+
+.jelly-dialog {
+  width: min(calc(100% - 32px), 520px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: var(--jelly-ink);
+  box-shadow: 0 28px 80px rgba(6, 3, 19, 0.6);
+}
+
+.jelly-dialog::backdrop {
+  background: rgba(10, 5, 25, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-surface {
+  padding: 32px;
+  border: 1px solid var(--jelly-rim);
+  border-radius: inherit;
+  background: var(--jelly-surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -10px 0 rgba(16, 10, 35, 0.2);
+}
+
+.dialog-surface h3 {
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+}
+
+.dialog-surface > p:not(.card-kicker) {
+  color: var(--jelly-ink-muted);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.dialog-actions .button {
+  min-height: 44px;
+}
+
+/* Reduced-motion overrides for the canonical layer */
+
+.is-reduced-motion .jelly-field,
+.is-reduced-motion .field-surface {
+  transition: none;
+}
+
+.is-reduced-motion .jelly-field:focus-within .field-surface {
+  transform: none;
+}
+
+.is-reduced-motion .jelly-switch,
+.is-reduced-motion .jelly-switch span,
+.is-reduced-motion .jelly-checkbox,
+.is-reduced-motion .jelly-checkbox::after {
+  transition: none;
+}
+
+.is-reduced-motion .jelly-card-demo .jelly-card-surface {
+  transition: none;
+}
+
+.is-reduced-motion .jelly-card-demo:hover .jelly-card-surface {
+  transform: none;
+}
+
+.is-reduced-motion .jelly-card-demo.is-pressed .jelly-card-surface {
+  border-color: var(--jelly-cyan);
+  box-shadow: 0 0 0 4px rgba(62, 224, 255, 0.26), inset 0 6px 0 rgba(255, 255, 255, 0.35);
+  transform: none;
+}
+
+.is-reduced-motion .jelly-surface {
+  transition: none;
+}
+
+.is-reduced-motion .jelly-button.is-pressed .jelly-surface {
+  transform: none;
+  border-color: var(--jelly-cyan);
+  box-shadow: 0 0 0 4px rgba(62, 224, 255, 0.26), inset 0 5px 0 rgba(255, 255, 255, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jelly-button.is-pressed .jelly-surface {
+    transform: none;
+    border-color: var(--jelly-cyan);
+    box-shadow: 0 0 0 4px rgba(62, 224, 255, 0.26), inset 0 5px 0 rgba(255, 255, 255, 0.38);
+  }
+
+  .jelly-card-demo .jelly-card-surface {
+    transition: none;
+  }
+
+  .jelly-card-demo:hover .jelly-card-surface {
+    transform: none;
+  }
+
+  .jelly-card-demo.is-pressed .jelly-card-surface {
+    border-color: var(--jelly-cyan);
+    box-shadow: 0 0 0 4px rgba(62, 224, 255, 0.26), inset 0 6px 0 rgba(255, 255, 255, 0.35);
+    transform: none;
+  }
+
+  .jelly-field,
+  .field-surface {
+    transition: none;
+  }
+
+  .jelly-field:focus-within .field-surface {
+    transform: none;
+  }
+
+  .jelly-switch,
+  .jelly-switch span,
+  .jelly-checkbox,
+  .jelly-checkbox::after {
+    transition: none;
+  }
+}
