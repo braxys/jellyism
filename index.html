@@ -29,7 +29,13 @@
     </header>
 
     <main id="main-content">
-      <section class="hero container" id="home" aria-labelledby="hero-title">
+      <section class="hero container reveal" id="home" aria-labelledby="hero-title">
+        <div class="hero-blobs" aria-hidden="true">
+          <span class="jelly-blob blob-a"></span>
+          <span class="jelly-blob blob-b"></span>
+          <span class="jelly-blob blob-c"></span>
+          <span class="jelly-blob blob-d"></span>
+        </div>
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> Proposed standard · v0.1</p>
           <h1 id="hero-title">Interfaces with a little <em>give.</em></h1>
@@ -82,7 +88,7 @@
         </div>
       </section>
 
-      <section class="definition-section container" id="definition" aria-labelledby="definition-title">
+      <section class="definition-section container reveal" id="definition" aria-labelledby="definition-title">
         <div class="definition-heading">
           <p class="eyebrow"><span class="eyebrow-line"></span> 01 / Definition · Proposed 0.1</p>
           <h2 id="definition-title">A soft material language for interfaces that respond to touch.</h2>
@@ -115,7 +121,7 @@
         </div>
       </section>
 
-      <section class="principles-section container" id="principles" aria-labelledby="principles-title">
+      <section class="principles-section container reveal" id="principles" aria-labelledby="principles-title">
         <div class="section-heading">
           <p class="eyebrow"><span class="eyebrow-line"></span> 02 / Principles · Proposed 0.1</p>
           <h2 id="principles-title">Soft is a behavior,<br /><em>not just a shape.</em></h2>
@@ -162,7 +168,7 @@
         </div>
       </section>
 
-      <section class="reference-section container" id="material-anatomy" aria-labelledby="material-title">
+      <section class="reference-section container reveal" id="material-anatomy" aria-labelledby="material-title">
         <div class="reference-heading">
           <div>
             <p class="eyebrow"><span class="eyebrow-line"></span> 03 / Material anatomy · Proposed 0.1</p>
@@ -206,7 +212,7 @@
         </div>
       </section>
 
-      <section class="reference-section container" id="motion-grammar" aria-labelledby="motion-title">
+      <section class="reference-section container reveal" id="motion-grammar" aria-labelledby="motion-title">
         <div class="reference-heading">
           <div>
             <p class="eyebrow"><span class="eyebrow-line"></span> 04 / Motion grammar · Proposed 0.1</p>
@@ -236,7 +242,7 @@
         <aside class="experiment-note"><p class="card-kicker">Demo values only · Experimental</p><p>The current button demo scales its surface from 1× to at most 1.14× horizontally and down to 0.89× vertically. Press feedback uses a 90ms transition; release uses a 470ms spring-like curve. These are implementation values for one specimen, not universal timing or intensity requirements.</p></aside>
       </section>
 
-      <section class="reference-section container playground-section" id="playground" aria-labelledby="playground-title">
+      <section class="reference-section container playground-section reveal" id="playground" aria-labelledby="playground-title">
         <div class="reference-heading">
           <div>
             <p class="eyebrow"><span class="eyebrow-line"></span> 05 / Playground · Canonical v0.1</p>
@@ -346,7 +352,7 @@
         </div>
       </section>
 
-      <section class="reference-section container card-reference-section" id="card-specimen" aria-labelledby="card-title">
+      <section class="reference-section container card-reference-section reveal" id="card-specimen" aria-labelledby="card-title">
         <div class="reference-heading">
           <div>
             <p class="eyebrow"><span class="eyebrow-line"></span> 06 / Card and interactive tile · Experimental</p>
@@ -420,7 +426,7 @@
         </details>
       </section>
 
-      <section class="reference-section container input-reference-section" id="input-specimen" aria-labelledby="input-title">
+      <section class="reference-section container input-reference-section reveal" id="input-specimen" aria-labelledby="input-title">
         <div class="reference-heading">
           <div>
             <p class="eyebrow"><span class="eyebrow-line"></span> 07 / Input and textarea · Experimental</p>
@@ -493,7 +499,7 @@
         </details>
       </section>
 
-      <section class="reference-section container toggle-reference-section" id="switch-specimen" aria-labelledby="switch-title">
+      <section class="reference-section container toggle-reference-section reveal" id="switch-specimen" aria-labelledby="switch-title">
         <div class="reference-heading">
           <div>
             <p class="eyebrow"><span class="eyebrow-line"></span> 08 / Switch and checkbox · Experimental</p>
@@ -547,7 +553,7 @@
 &lt;/label&gt;</code></pre><p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/SWITCH.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>.</p></details>
       </section>
 
-      <section class="reference-section container tabs-reference-section" id="tabs-specimen" aria-labelledby="tabs-title">
+      <section class="reference-section container tabs-reference-section reveal" id="tabs-specimen" aria-labelledby="tabs-title">
         <div class="reference-heading">
           <div><p class="eyebrow"><span class="eyebrow-line"></span> 09 / Tabs and segmented control · Experimental</p><h2 id="tabs-title">Let the selected surface settle.</h2></div>
           <p>Tabs change which content is shown. The selected state should be immediate and understandable, with a keyboard path that does not depend on motion or pointer hover.</p>
@@ -576,7 +582,7 @@
   aria-labelledby="tab-one"&gt;Content&lt;/div&gt;</code></pre><p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/TABS.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">keyboard handler</a>.</p></details>
       </section>
 
-      <section class="reference-section container dialog-reference-section" id="dialog-specimen" aria-labelledby="dialog-title">
+      <section class="reference-section container dialog-reference-section reveal" id="dialog-specimen" aria-labelledby="dialog-title">
         <div class="reference-heading">
           <div><p class="eyebrow"><span class="eyebrow-line"></span> 10 / Dialog or drawer · Experimental</p><h2 id="dialog-title">Let the surface open with purpose.</h2></div>
           <p>Overlays interrupt the reading flow, so they need a clear trigger, an obvious close path, and a calm focus model. This specimen uses the native dialog element.</p>
@@ -595,7 +601,7 @@
 &lt;/dialog&gt;</code></pre><p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/DIALOG.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">dialog handlers</a>.</p></details>
       </section>
 
-      <section class="button-guide container" id="button-guide" aria-labelledby="button-guide-title">
+      <section class="button-guide container reveal" id="button-guide" aria-labelledby="button-guide-title">
         <p class="eyebrow"><span class="eyebrow-line"></span> Button specimen · Experimental</p>
         <h2 id="button-guide-title">One surface. A clear response.</h2>
         <p class="guide-intro">This button demonstrates pressure and release. Activation reports a status message in the live region and performs no product action. The behavior is experimental while input, contrast, and device checks are still in progress.</p>
@@ -641,7 +647,7 @@
         </details>
       </section>
 
-      <section class="closing-section container" aria-labelledby="closing-title">
+      <section class="closing-section container reveal" aria-labelledby="closing-title">
         <div class="closing-panel">
           <p class="card-kicker">A small rule with a big payoff</p>
           <h2 id="closing-title">Let the surface move.<br /><span>Keep the message clear.</span></h2>

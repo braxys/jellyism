@@ -238,6 +238,35 @@ applyMotionPreference();
 
 initPlayground();
 
+function initReveals() {
+  const items = [...document.querySelectorAll('.reveal')];
+  if (!items.length) return;
+
+  const reduced = motionPreference.matches || root.classList.contains('is-reduced-motion');
+
+  if (reduced || typeof IntersectionObserver !== 'function') {
+    items.forEach((item) => item.classList.add('is-visible'));
+    return;
+  }
+
+  root.classList.add('has-reveal');
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+  );
+
+  items.forEach((item) => observer.observe(item));
+}
+
+initReveals();
+
 if (typeof motionPreference.addEventListener === 'function') {
   motionPreference.addEventListener('change', applyMotionPreference);
 } else {
