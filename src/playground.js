@@ -54,7 +54,7 @@ export function contrastRatio(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-function mixHex(hex, target, amount) {
+export function mixHex(hex, target, amount) {
   const from = hexToRgb(hex);
   const to = hexToRgb(target);
   const out = from.map((v, i) => Math.round(v + (to[i] - v) * amount));
@@ -326,6 +326,9 @@ export function initPlayground() {
   const warningsList = control('#pg-warnings');
   const previewButton = control('#pg-preview-button');
   const previewCard = control('#pg-preview-card');
+  const motionQuery = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : null;
 
   let current = buildPlaygroundOutput(DEFAULTS);
   let hasRendered = false;
@@ -350,16 +353,34 @@ export function initPlayground() {
     current = buildPlaygroundOutput(state);
 
     stage.style.setProperty('--pg-fill', tokens.fill);
+    stage.style.setProperty('--pg-fill-light', mixHex(tokens.fill, '#ffffff', 0.32));
+    stage.style.setProperty('--pg-fill-dark', mixHex(tokens.fill, '#000000', 0.28));
+    stage.style.setProperty('--pg-shade', mixHex(tokens.fill, '#000000', 0.55));
     stage.style.setProperty('--pg-accent', tokens.accent);
     stage.style.setProperty('--pg-rim', tokens.rim);
     stage.style.setProperty('--pg-radius', `${tokens.radius}px`);
     stage.style.setProperty('--pg-highlight', `${tokens.highlight}%`);
     stage.style.setProperty('--pg-depth', `${tokens.depth}%`);
+    stage.style.setProperty('--pg-gloss', (0.18 + (tokens.highlight / 100) * 0.5).toFixed(2));
+    stage.style.setProperty('--pg-top-inset', `${(2 + (tokens.highlight / 100) * 6).toFixed(1)}px`);
+    stage.style.setProperty('--pg-bottom-inset', `${(6 + (tokens.depth / 100) * 12).toFixed(1)}px`);
+    stage.style.setProperty('--pg-outer-edge', `${Math.round(4 + (tokens.depth / 100) * 12)}px`);
+    stage.style.setProperty('--pg-outer-blur', `${Math.round(14 + (tokens.depth / 100) * 24)}px`);
     stage.style.setProperty('--pg-squash-x', String(tokens.squashX));
     stage.style.setProperty('--pg-squash-y', String(tokens.squashY));
     stage.style.setProperty('--pg-label', tokens.label);
     stage.style.setProperty('--pg-press-duration', `${tokens.pressDuration}ms`);
+    stage.style.setProperty('--pg-release-duration', `${tokens.releaseDuration}ms`);
     stage.classList.toggle('is-reduced-motion', tokens.reducedMotion);
+
+    [
+      [controls.radius, tokens.radius, 999],
+      [controls.highlight, tokens.highlight, 100],
+      [controls.depth, tokens.depth, 100],
+      [controls.squash, tokens.squash, 100],
+    ].forEach(([input, value, max]) => {
+      if (input) input.style.setProperty('--pg-progress', `${(value / max) * 100}%`);
+    });
 
     if (previewCard) {
       previewCard.style.setProperty('--pg-card-radius', `${Math.min(tokens.radius, 48)}px`);
@@ -424,6 +445,9 @@ export function initPlayground() {
       if (event.key === ' ' || event.key === 'Enter') release();
     });
     previewButton.addEventListener('blur', release);
+    previewButton.addEventListener('click', () => {
+      if (status) status.textContent = 'Activated. This preview has no product action.';
+    });
   }
 
   const tabs = [...document.querySelectorAll('.pg-tab')];
@@ -484,6 +508,27 @@ export function initPlayground() {
     const label = button.textContent;
     button.addEventListener('click', () => copyText(current[key] ?? '', button, label));
   });
+
+  function syncSystemMotion() {
+    if (!motionQuery || !controls.reduced) return;
+    if (motionQuery.matches) {
+      controls.reduced.checked = true;
+      controls.reduced.disabled = true;
+    } else if (controls.reduced.disabled) {
+      controls.reduced.disabled = false;
+      controls.reduced.checked = false;
+    }
+  }
+
+  if (motionQuery) {
+    syncSystemMotion();
+    if (typeof motionQuery.addEventListener === 'function') {
+      motionQuery.addEventListener('change', () => {
+        syncSystemMotion();
+        render();
+      });
+    }
+  }
 
   render();
 }

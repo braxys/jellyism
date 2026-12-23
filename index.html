@@ -23,6 +23,7 @@
           <a href="#definition">Definition</a>
           <a href="#principles">Principles</a>
           <a href="#playground">Playground</a>
+          <a href="#contribute">Contribute</a>
         </nav>
       </div>
     </header>
@@ -43,7 +44,7 @@
           <p class="hero-note"><span class="note-dot" aria-hidden="true"></span> Native HTML · CSS · JavaScript</p>
         </div>
 
-        <div class="specimen-card" id="playground" aria-labelledby="specimen-title">
+        <div class="specimen-card" id="hero-specimen" aria-labelledby="specimen-title">
           <div class="specimen-header">
             <div>
               <p class="card-kicker">Live specimen</p>
@@ -119,7 +120,7 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> 02 / Principles · Proposed 0.1</p>
           <h2 id="principles-title">Soft is a behavior,<br /><em>not just a shape.</em></h2>
           <p>Use these principles together. Material, response, legibility, and access are parts of one interaction—not separate polish passes.</p>
-          <p class="guide-links"><a href="#material-anatomy">Material anatomy <span aria-hidden="true">↘</span></a><a href="#motion-grammar">Motion grammar <span aria-hidden="true">↘</span></a><a href="#card-specimen">Card specimen <span aria-hidden="true">↘</span></a><a href="#input-specimen">Input specimen <span aria-hidden="true">↘</span></a><a href="#switch-specimen">Switch <span aria-hidden="true">↘</span></a><a href="#tabs-specimen">Tabs <span aria-hidden="true">↘</span></a><a href="#dialog-specimen">Dialog <span aria-hidden="true">↘</span></a></p>
+          <p class="guide-links"><a href="#material-anatomy">Material anatomy <span aria-hidden="true">↘</span></a><a href="#motion-grammar">Motion grammar <span aria-hidden="true">↘</span></a><a href="#playground">Playground <span aria-hidden="true">↘</span></a><a href="#card-specimen">Card specimen <span aria-hidden="true">↘</span></a><a href="#input-specimen">Input specimen <span aria-hidden="true">↘</span></a><a href="#switch-specimen">Switch <span aria-hidden="true">↘</span></a><a href="#tabs-specimen">Tabs <span aria-hidden="true">↘</span></a><a href="#dialog-specimen">Dialog <span aria-hidden="true">↘</span></a><a href="#contribute">Contribute <span aria-hidden="true">↘</span></a></p>
         </div>
 
         <div class="principle-grid">
@@ -235,10 +236,120 @@
         <aside class="experiment-note"><p class="card-kicker">Demo values only · Experimental</p><p>The current button demo scales its surface from 1× to at most 1.14× horizontally and down to 0.89× vertically. Press feedback uses a 90ms transition; release uses a 470ms spring-like curve. These are implementation values for one specimen, not universal timing or intensity requirements.</p></aside>
       </section>
 
+      <section class="reference-section container playground-section" id="playground" aria-labelledby="playground-title">
+        <div class="reference-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 05 / Playground · Canonical v0.1</p>
+            <h2 id="playground-title">Squish it your way.</h2>
+          </div>
+          <p>Change the fill, rim, shape, gloss, depth, and squash. The live button and card update instantly, and the output panels give you framework-independent CSS, HTML, and JSON to copy.</p>
+        </div>
+
+        <div class="playground-layout">
+          <div class="pg-stage" id="pg-stage">
+            <span class="pg-blob pg-blob-one" aria-hidden="true"></span>
+            <span class="pg-blob pg-blob-two" aria-hidden="true"></span>
+            <button class="jelly-button" id="pg-preview-button" type="button">
+              <span class="jelly-surface" aria-hidden="true"><span class="jelly-highlight"></span></span>
+              <span class="jelly-label">Press me</span>
+            </button>
+            <div class="pg-card-preview" id="pg-preview-card" aria-hidden="true">
+              <span class="jelly-card-surface"><span class="jelly-card-gloss"></span></span>
+              <span class="pg-card-copy">Card preview</span>
+            </div>
+            <p class="pg-status" id="pg-status" aria-live="polite">Defaults loaded.</p>
+          </div>
+
+          <form class="pg-controls" id="pg-controls" onsubmit="return false">
+            <p class="card-kicker">Material controls</p>
+            <div class="pg-control-grid">
+              <div class="pg-control">
+                <label for="pg-fill">Fill <output id="pg-fill-value" for="pg-fill">#b4f03c</output></label>
+                <input id="pg-fill" type="color" value="#b4f03c" />
+              </div>
+              <div class="pg-control">
+                <label for="pg-accent">Accent <output id="pg-accent-value" for="pg-accent">#ff4fa8</output></label>
+                <input id="pg-accent" type="color" value="#ff4fa8" />
+              </div>
+              <div class="pg-control">
+                <label for="pg-rim">Rim <output id="pg-rim-value" for="pg-rim">#4a3a80</output></label>
+                <input id="pg-rim" type="color" value="#4a3a80" />
+              </div>
+            </div>
+
+            <div class="pg-control">
+              <label for="pg-radius">Corner radius <output id="pg-radius-value" for="pg-radius">28px</output></label>
+              <input id="pg-radius" type="range" min="0" max="999" step="1" value="28" />
+              <p class="pg-help">Above 120px the surface starts to read like a pill.</p>
+            </div>
+            <div class="pg-control">
+              <label for="pg-highlight">Highlight <output id="pg-highlight-value" for="pg-highlight">58%</output></label>
+              <input id="pg-highlight" type="range" min="0" max="100" step="1" value="58" />
+            </div>
+            <div class="pg-control">
+              <label for="pg-depth">Depth <output id="pg-depth-value" for="pg-depth">58%</output></label>
+              <input id="pg-depth" type="range" min="0" max="100" step="1" value="58" />
+            </div>
+            <div class="pg-control">
+              <label for="pg-squash">Squash <output id="pg-squash-value" for="pg-squash">58%</output></label>
+              <input id="pg-squash" type="range" min="0" max="100" step="1" value="58" />
+              <p class="pg-help">At 90% or more the deformation can look like a layout error.</p>
+            </div>
+
+            <div class="pg-control">
+              <label for="pg-preset">Motion preset</label>
+              <select id="pg-preset">
+                <option value="snappy">Snappy · 90ms × 0.85</option>
+                <option value="bouncy" selected>Bouncy · 140ms × 1.0</option>
+                <option value="gentle">Gentle · 200ms × 0.65</option>
+              </select>
+            </div>
+
+            <label class="toggle-row" for="pg-reduced">
+              <span>
+                <strong>Reduced motion preview</strong>
+                <small>Show the outline cue instead of squash.</small>
+              </span>
+              <input id="pg-reduced" type="checkbox" />
+              <span class="toggle" aria-hidden="true"><span></span></span>
+            </label>
+
+            <ul class="pg-warnings" id="pg-warnings" aria-live="polite" hidden></ul>
+          </form>
+        </div>
+
+        <div class="pg-output">
+          <div class="jelly-tab-list pg-tabs" role="tablist" aria-label="Playground output formats">
+            <button class="jelly-tab pg-tab is-selected" id="pg-tab-cssvars" type="button" role="tab" aria-selected="true" aria-controls="pg-panel-cssvars" tabindex="0">CSS variables</button>
+            <button class="jelly-tab pg-tab" id="pg-tab-html" type="button" role="tab" aria-selected="false" aria-controls="pg-panel-html" tabindex="-1">HTML</button>
+            <button class="jelly-tab pg-tab" id="pg-tab-css" type="button" role="tab" aria-selected="false" aria-controls="pg-panel-css" tabindex="-1">CSS</button>
+            <button class="jelly-tab pg-tab" id="pg-tab-json" type="button" role="tab" aria-selected="false" aria-controls="pg-panel-json" tabindex="-1">JSON</button>
+          </div>
+          <div class="pg-panels">
+            <div class="pg-panel" id="pg-panel-cssvars" role="tabpanel" aria-labelledby="pg-tab-cssvars" tabindex="0">
+              <button class="copy-button pg-copy" type="button" data-copy="cssvars">Copy</button>
+              <pre><code id="pg-out-cssvars"></code></pre>
+            </div>
+            <div class="pg-panel" id="pg-panel-html" role="tabpanel" aria-labelledby="pg-tab-html" tabindex="0" hidden>
+              <button class="copy-button pg-copy" type="button" data-copy="html">Copy</button>
+              <pre><code id="pg-out-html"></code></pre>
+            </div>
+            <div class="pg-panel" id="pg-panel-css" role="tabpanel" aria-labelledby="pg-tab-css" tabindex="0" hidden>
+              <button class="copy-button pg-copy" type="button" data-copy="css">Copy</button>
+              <pre><code id="pg-out-css"></code></pre>
+            </div>
+            <div class="pg-panel" id="pg-panel-json" role="tabpanel" aria-labelledby="pg-tab-json" tabindex="0" hidden>
+              <button class="copy-button pg-copy" type="button" data-copy="json">Copy</button>
+              <pre><code id="pg-out-json"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="reference-section container card-reference-section" id="card-specimen" aria-labelledby="card-title">
         <div class="reference-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> 05 / Card and interactive tile · Experimental</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 06 / Card and interactive tile · Experimental</p>
             <h2 id="card-title">Let the tile give a little.</h2>
           </div>
           <p>A card can carry more content than a button, so its surface should respond without distorting the reading area. This example uses a native link for navigation and keeps its copy stable.</p>
@@ -312,7 +423,7 @@
       <section class="reference-section container input-reference-section" id="input-specimen" aria-labelledby="input-title">
         <div class="reference-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> 06 / Input and textarea · Experimental</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 07 / Input and textarea · Experimental</p>
             <h2 id="input-title">Give the field space to breathe.</h2>
           </div>
           <p>Text controls need a soft surface and a calm editing experience. Their value, caret, selection, labels, and validation messages must remain stable while the field responds to focus.</p>
@@ -385,7 +496,7 @@
       <section class="reference-section container toggle-reference-section" id="switch-specimen" aria-labelledby="switch-title">
         <div class="reference-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> 07 / Switch and checkbox · Experimental</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 08 / Switch and checkbox · Experimental</p>
             <h2 id="switch-title">Make state changes feel grounded.</h2>
           </div>
           <p>Toggle controls change a persistent value, so the checked state must be clear without relying on bounce or color alone. Use native checkbox semantics and let the surface support the state.</p>
@@ -438,7 +549,7 @@
 
       <section class="reference-section container tabs-reference-section" id="tabs-specimen" aria-labelledby="tabs-title">
         <div class="reference-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> 08 / Tabs and segmented control · Experimental</p><h2 id="tabs-title">Let the selected surface settle.</h2></div>
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> 09 / Tabs and segmented control · Experimental</p><h2 id="tabs-title">Let the selected surface settle.</h2></div>
           <p>Tabs change which content is shown. The selected state should be immediate and understandable, with a keyboard path that does not depend on motion or pointer hover.</p>
         </div>
 
@@ -467,7 +578,7 @@
 
       <section class="reference-section container dialog-reference-section" id="dialog-specimen" aria-labelledby="dialog-title">
         <div class="reference-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> 09 / Dialog or drawer · Experimental</p><h2 id="dialog-title">Let the surface open with purpose.</h2></div>
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> 10 / Dialog or drawer · Experimental</p><h2 id="dialog-title">Let the surface open with purpose.</h2></div>
           <p>Overlays interrupt the reading flow, so they need a clear trigger, an obvious close path, and a calm focus model. This specimen uses the native dialog element.</p>
         </div>
 

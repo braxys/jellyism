@@ -1,4 +1,5 @@
 import { buttonStatusText } from './button-feedback.js';
+import { initPlayground } from './playground.js';
 
 const root = document.documentElement;
 const jellyButton = document.querySelector('#jelly-button');
@@ -14,7 +15,7 @@ const inputCount = document.querySelector('#input-count');
 const demoSwitch = document.querySelector('#demo-switch');
 const demoCheckbox = document.querySelector('#demo-checkbox');
 const toggleStatus = document.querySelector('#toggle-status');
-const tabs = [...document.querySelectorAll('.jelly-tab')];
+const tabs = [...document.querySelectorAll('#tabs-demo .jelly-tab')];
 const dialog = document.querySelector('#jelly-dialog');
 const openDialog = document.querySelector('#open-dialog');
 const closeDialog = document.querySelector('#close-dialog');
@@ -234,6 +235,8 @@ function applyMotionPreference() {
 }
 
 applyMotionPreference();
+
+initPlayground();
 
 if (typeof motionPreference.addEventListener === 'function') {
   motionPreference.addEventListener('change', applyMotionPreference);
