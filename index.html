@@ -88,6 +88,15 @@
         </div>
       </section>
 
+      <section class="status-strip container" id="status" aria-labelledby="status-title">
+        <h2 id="status-title" class="sr-only">Project status</h2>
+        <ul class="status-list">
+          <li><strong>Proposed</strong> — the specification is a proposal, not an adopted standard.</li>
+          <li><strong>Canonical</strong> — the six specimens are this repo's reference implementation for v0.1; not yet validated as stable.</li>
+          <li><strong>Still open</strong> — contrast audit, light theme, screen-reader and touch validation.</li>
+        </ul>
+      </section>
+
       <section class="definition-section container reveal" id="definition" aria-labelledby="definition-title">
         <div class="definition-heading">
           <p class="eyebrow"><span class="eyebrow-line"></span> 01 / Definition · Proposed 0.1</p>
@@ -645,6 +654,33 @@
           <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/BUTTON.md">implementation notes</a>, <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>, and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">JavaScript input handlers</a>. The current JavaScript also expects the intensity and motion controls from the home page.</p>
           <p>Color tokens are draft. A successful build does not establish contrast compliance or keyboard, touch, and screen-reader compatibility.</p>
         </details>
+      </section>
+
+      <section class="reference-section container contribute-section reveal" id="contribute" aria-labelledby="contribute-title">
+        <div class="reference-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 11 / Feedback and contribution</p>
+            <h2 id="contribute-title">Help shape the next squeeze.</h2>
+          </div>
+          <p>Jellyism 0.1 is a proposed reference. Feedback, accessibility evidence, and proposals are welcome as issues. Code pull requests cannot be merged until a license is recorded.</p>
+        </div>
+        <div class="contribute-grid">
+          <article class="contribute-card">
+            <h3>Open an issue</h3>
+            <p>Use the repository issues to report unclear guidance, missing states, or accessibility problems. Include the browser, input method, and what you expected.</p>
+            <a class="text-link" href="https://github.com/braxys/jellyism/issues">github.com/braxys/jellyism/issues</a>
+          </article>
+          <article class="contribute-card">
+            <h3>Share evidence</h3>
+            <p>Contrast measurements, screen-reader notes, touch-device observations, and performance traces are the most useful feedback right now.</p>
+            <a class="text-link" href="https://github.com/braxys/jellyism/blob/main/docs/ACCESSIBILITY.md">Accessibility review</a>
+          </article>
+          <article class="contribute-card">
+            <h3>Read the decisions</h3>
+            <p>See what is decided, what is proposed, and what is still open before suggesting a change.</p>
+            <a class="text-link" href="https://github.com/braxys/jellyism/blob/main/docs/DECISIONS.md">Decision log</a>
+          </article>
+        </div>
       </section>
 
       <section class="closing-section container reveal" aria-labelledby="closing-title">

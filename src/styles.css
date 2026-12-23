@@ -1412,6 +1412,99 @@ input[type='range']::-moz-range-thumb {
 }
 
 
+/* Status strip and feedback */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.status-strip {
+  margin-top: 8px;
+  padding: 20px 26px;
+  border: 1px solid var(--jelly-rim);
+  border-left: 5px solid var(--jelly-lime);
+  border-radius: 22px;
+  background: var(--jelly-surface-quiet);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -6px 0 rgba(16, 10, 35, 0.3);
+}
+
+.status-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0;
+  padding: 0;
+  color: var(--jelly-ink-muted);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  list-style: none;
+}
+
+.status-list li {
+  flex: 1 1 240px;
+}
+
+.status-list strong {
+  color: var(--jelly-ink);
+}
+
+.contribute-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contribute-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 24px 24px;
+  overflow: hidden;
+  border: 1px solid var(--jelly-rim);
+  border-radius: 28px;
+  background: var(--jelly-surface-quiet);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -8px 0 rgba(16, 10, 35, 0.35);
+}
+
+.contribute-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--jelly-lime), var(--jelly-pink) 55%, var(--jelly-cyan));
+  content: '';
+}
+
+.contribute-card h3 {
+  margin: 4px 0 0;
+  font-size: 1.12rem;
+}
+
+.contribute-card p {
+  margin: 0 0 6px;
+  color: var(--jelly-ink-muted);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
+.contribute-card .text-link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
 /* Playground */
 
 .playground-layout {
@@ -1858,6 +1951,10 @@ input[type='range']::-moz-range-thumb {
 }
 
 @media (max-width: 900px) {
+  .contribute-grid {
+    grid-template-columns: 1fr;
+  }
+
   .playground-layout {
     grid-template-columns: 1fr;
   }
