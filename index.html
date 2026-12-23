@@ -248,7 +248,7 @@
           <article><h3>Keep motion within bounds</h3><p>Prefer transforms for simple deformation so layout does not shift. Leave surrounding space for the silhouette and focus ring. Test repeated use and ordinary devices before increasing complexity.</p></article>
         </div>
 
-        <aside class="experiment-note"><p class="card-kicker">Demo values only · Experimental</p><p>The current button demo scales its surface from 1× to at most 1.14× horizontally and down to 0.89× vertically. Press feedback uses a 90ms transition; release uses a 470ms spring-like curve. These are implementation values for one specimen, not universal timing or intensity requirements.</p></aside>
+        <aside class="experiment-note"><p class="card-kicker">Demo values only · Canonical v0.1</p><p>The current button demo scales its surface from 1× to at most 1.14× horizontally and down to 0.89× vertically. Press feedback uses a 90ms transition; release uses a 470ms spring-like curve. These are implementation values for one specimen, not universal timing or intensity requirements.</p></aside>
       </section>
 
       <section class="reference-section container playground-section reveal" id="playground" aria-labelledby="playground-title">
@@ -364,7 +364,7 @@
       <section class="reference-section container card-reference-section reveal" id="card-specimen" aria-labelledby="card-title">
         <div class="reference-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> 06 / Card and interactive tile · Experimental</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 06 / Card and interactive tile · Canonical v0.1</p>
             <h2 id="card-title">Let the tile give a little.</h2>
           </div>
           <p>A card can carry more content than a button, so its surface should respond without distorting the reading area. This example uses a native link for navigation and keeps its copy stable.</p>
@@ -430,15 +430,15 @@
     &lt;span class="card-demo-link"&gt;Read more ↗&lt;/span&gt;
   &lt;/span&gt;
 &lt;/a&gt;</code></pre>
-          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/CARD.md">implementation notes</a>, <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>, and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">input handlers</a>. The current handler adds the held state for pointer input and the Enter key.</p>
-          <p>Color tokens, deformation values, and timings remain draft or experimental. The card is not canonical.</p>
+          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/CARD.md">implementation notes</a>, <a href="https://github.com/braxys/jellyism/blob/main/src/jelly.css">component CSS and tokens</a>, and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">input handlers</a>. The current handler adds the held state for pointer input and the Enter key.</p>
+          <p>Color tokens, deformation values, and timings remain draft. The card is canonical for v0.1, not yet stable.</p>
         </details>
       </section>
 
       <section class="reference-section container input-reference-section reveal" id="input-specimen" aria-labelledby="input-title">
         <div class="reference-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> 07 / Input and textarea · Experimental</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 07 / Input and textarea · Canonical v0.1</p>
             <h2 id="input-title">Give the field space to breathe.</h2>
           </div>
           <p>Text controls need a soft surface and a calm editing experience. Their value, caret, selection, labels, and validation messages must remain stable while the field responds to focus.</p>
@@ -503,15 +503,15 @@
     aria-describedby="project-name-help" /&gt;
 &lt;/div&gt;
 &lt;p id="project-name-help"&gt;A short name for your experiment.&lt;/p&gt;</code></pre>
-          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/INPUT.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>. The character count in this demo uses a small native input handler in <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">main.js</a>.</p>
-          <p>Color tokens and field states remain draft or experimental. The input specimen is not canonical.</p>
+          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/INPUT.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/jelly.css">component CSS and tokens</a>. The character count in this demo uses a small native input handler in <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">main.js</a>.</p>
+          <p>Color tokens and field states remain draft. The input specimen is canonical for v0.1, not yet stable.</p>
         </details>
       </section>
 
       <section class="reference-section container toggle-reference-section reveal" id="switch-specimen" aria-labelledby="switch-title">
         <div class="reference-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> 08 / Switch and checkbox · Experimental</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 08 / Switch and checkbox · Canonical v0.1</p>
             <h2 id="switch-title">Make state changes feel grounded.</h2>
           </div>
           <p>Toggle controls change a persistent value, so the checked state must be clear without relying on bounce or color alone. Use native checkbox semantics and let the surface support the state.</p>
@@ -559,12 +559,12 @@
   &lt;span class="jelly-switch" aria-hidden="true"&gt;
     &lt;span&gt;&lt;/span&gt;
   &lt;/span&gt;
-&lt;/label&gt;</code></pre><p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/SWITCH.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>.</p></details>
+&lt;/label&gt;</code></pre><p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/SWITCH.md">implementation notes</a> and <a href="https://github.com/braxys/jellyism/blob/main/src/jelly.css">component CSS and tokens</a>.</p></details>
       </section>
 
       <section class="reference-section container tabs-reference-section reveal" id="tabs-specimen" aria-labelledby="tabs-title">
         <div class="reference-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> 09 / Tabs and segmented control · Experimental</p><h2 id="tabs-title">Let the selected surface settle.</h2></div>
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> 09 / Tabs and segmented control · Canonical v0.1</p><h2 id="tabs-title">Let the selected surface settle.</h2></div>
           <p>Tabs change which content is shown. The selected state should be immediate and understandable, with a keyboard path that does not depend on motion or pointer hover.</p>
         </div>
 
@@ -593,12 +593,12 @@
 
       <section class="reference-section container dialog-reference-section reveal" id="dialog-specimen" aria-labelledby="dialog-title">
         <div class="reference-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> 10 / Dialog or drawer · Experimental</p><h2 id="dialog-title">Let the surface open with purpose.</h2></div>
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> 10 / Dialog or drawer · Canonical v0.1</p><h2 id="dialog-title">Let the surface open with purpose.</h2></div>
           <p>Overlays interrupt the reading flow, so they need a clear trigger, an obvious close path, and a calm focus model. This specimen uses the native dialog element.</p>
         </div>
 
         <div class="dialog-demo-panel"><div><p class="card-kicker">Native overlay</p><h3>A small, focused interruption.</h3><p>Open the dialog to inspect its backdrop, focus behavior, close button, and reduced-motion treatment.</p></div><button class="button button-primary" id="open-dialog" type="button">Open dialog <span aria-hidden="true">↗</span></button></div>
-        <dialog class="jelly-dialog" id="jelly-dialog" aria-labelledby="dialog-heading"><div class="dialog-surface"><p class="card-kicker">Dialog · Experimental</p><h3 id="dialog-heading">Keep the next choice clear.</h3><p>This dialog contains one short decision and a native close path. Use a dialog only when the interruption is worth the context change.</p><div class="dialog-actions"><button class="button button-secondary" id="close-dialog" type="button">Close</button><button class="button button-primary" id="dialog-continue" type="button">Continue</button></div></div></dialog>
+        <dialog class="jelly-dialog" id="jelly-dialog" aria-labelledby="dialog-heading"><div class="dialog-surface"><p class="card-kicker">Dialog · Canonical v0.1</p><h3 id="dialog-heading">Keep the next choice clear.</h3><p>This dialog contains one short decision and a native close path. Use a dialog only when the interruption is worth the context change.</p><div class="dialog-actions"><button class="button button-secondary" id="close-dialog" type="button">Close</button><button class="button button-primary" id="dialog-continue" type="button">Continue</button></div></div></dialog>
 
         <div class="guide-columns dialog-guide-columns"><div><h3>Purpose and anatomy</h3><ul><li><strong>Trigger:</strong> a native button explains what will open.</li><li><strong>Dialog:</strong> native `dialog` provides modal semantics and Escape handling.</li><li><strong>Close path:</strong> visible close action and Escape keep the interruption reversible.</li></ul></div><div><h3>Use with restraint</h3><p>Do not use an overlay for information that belongs in the normal reading flow. Keep the title, purpose, and actions concise, and avoid stacking dialogs.</p><p>A drawer may be a better fit when users need to keep the underlying context visible. That variant is not implemented in this slice.</p></div></div>
 
@@ -611,9 +611,9 @@
       </section>
 
       <section class="button-guide container reveal" id="button-guide" aria-labelledby="button-guide-title">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Button specimen · Experimental</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Button specimen · Canonical v0.1</p>
         <h2 id="button-guide-title">One surface. A clear response.</h2>
-        <p class="guide-intro">This button demonstrates pressure and release. Activation reports a status message in the live region and performs no product action. The behavior is experimental while input, contrast, and device checks are still in progress.</p>
+        <p class="guide-intro">This button demonstrates pressure, release, and activation feedback. Activation reports a status message in the live region and performs no product action. It is canonical for v0.1 while contrast, input, and device validation remain open.</p>
 
         <div class="guide-columns">
           <div>
@@ -651,7 +651,7 @@
 &lt;p id="demo-status" aria-live="polite"&gt;
   Press, hold, then release.
 &lt;/p&gt;</code></pre>
-          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/BUTTON.md">implementation notes</a>, <a href="https://github.com/braxys/jellyism/blob/main/src/styles.css">CSS and draft tokens</a>, and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">JavaScript input handlers</a>. The current JavaScript also expects the intensity and motion controls from the home page.</p>
+          <p>Read the <a href="https://github.com/braxys/jellyism/blob/main/docs/BUTTON.md">implementation notes</a>, <a href="https://github.com/braxys/jellyism/blob/main/src/jelly.css">component CSS and tokens</a>, and <a href="https://github.com/braxys/jellyism/blob/main/src/main.js">JavaScript input handlers</a>. The current JavaScript also expects the intensity and motion controls from the home page.</p>
           <p>Color tokens are draft. A successful build does not establish contrast compliance or keyboard, touch, and screen-reader compatibility.</p>
         </details>
       </section>

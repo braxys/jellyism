@@ -1,6 +1,6 @@
 # Input and textarea specimen
 
-**Status: Experimental · v0.1.** This documents the current home-page input demo. It is not a canonical component or a standalone component package.
+**Status: Canonical · v0.1.** This repository's reference implementation for the input specimen. Not yet validated as stable: contrast, screen-reader, touch, forced-colors, and browser checks remain open.
 
 ## Purpose and limits
 
@@ -26,7 +26,7 @@ Do not transform the input or textarea itself. This keeps text selection, caret 
 | Focus | Border, depth, and a small optical lift on the decorative surface |
 | Typing | Native value, caret, selection, and line wrapping remain untransformed |
 | Validation | Reserve message space; keep status text explicit and associated |
-| Disabled | Use native `disabled` semantics and a clearly unavailable visual state |
+| Disabled | Native `disabled` semantics: reduced opacity, rim-only surface, no transition |
 | Read-only | Keep the value readable and communicate the state separately from disabled |
 | Reduced motion | Remove transitions; focus and validation cues remain immediate |
 
@@ -53,7 +53,7 @@ The system reduced-motion preference removes transitions, and the manual preview
 <p id="project-name-help">A short name for your experiment.</p>
 ```
 
-For a textarea, keep the same structure and replace the control with a native `textarea`. Copy the `.jelly-field` styles from [styles.css](../src/styles.css), then choose tokens that have been checked for the target text and state pairings. The recipe is framework-independent and has no additional dependency.
+For a textarea, keep the same structure and replace the control with a native `textarea`. Copy the `.jelly-field` styles from [jelly.css](../src/jelly.css), then choose tokens that have been checked for the target text and state pairings. The recipe is framework-independent and has no additional dependency.
 
 ## Anti-patterns
 
@@ -68,4 +68,4 @@ For a textarea, keep the same structure and replace the control with a native `t
 
 Implemented: native input and textarea semantics, visible labels, helper associations, focus-within material response, stable editing content, a native character limit/count, responsive stacking, and reduced-motion mapping.
 
-Not yet validated: contrast for all text and states, screen-reader announcements for future validation messages, forced colors, text zoom, long or translated labels, autofill styling, browser compatibility, and physical touch devices. Color tokens and field values remain draft; the specimen is not canonical.
+Not yet validated: contrast for all text and states, screen-reader announcements for future validation messages, forced colors, text zoom, long or translated labels, autofill styling, browser compatibility, and physical touch devices. Color tokens and field values are draft; the specimen is canonical for v0.1, not stable.

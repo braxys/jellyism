@@ -20,12 +20,13 @@ Every Jelly specimen should document and support:
 
 | Specimen | Native semantics | Keyboard path | Reduced motion | Current status |
 | --- | --- | --- | --- | --- |
-| Button | `button` | Tab, Space, Enter | System preference and preview remove squash | Experimental |
-| Card | `a` | Tab, Enter | System preference and preview remove lift/squash | Experimental |
-| Input / textarea | `input`, `textarea`, `label` | Native editing | System preference and preview remove field transitions | Experimental |
-| Switch / checkbox | Native checkbox | Tab, Space | System preference and preview remove thumb/check transitions | Experimental |
-| Tabs | Buttons with tab roles and panels | Tab, arrows, Home, End | Selection is immediate | Experimental |
-| Dialog | Native `dialog` and buttons | Tab, Escape, native dialog behavior | No required entrance motion | Experimental |
+| Button | `button` | Tab, Space, Enter | System preference and preview remove squash | Canonical · v0.1 |
+| Card | `a` | Tab, Enter | System preference and preview remove lift/squash | Canonical · v0.1 |
+| Input / textarea | `input`, `textarea`, `label` | Native editing | System preference and preview remove field transitions | Canonical · v0.1 |
+| Switch / checkbox | Native checkbox | Tab, Space | System preference and preview remove thumb/check transitions | Canonical · v0.1 |
+| Tabs | Buttons with tab roles and panels | Tab, arrows, Home, End | Selection is immediate | Canonical · v0.1 |
+| Dialog | Native `dialog` and buttons | Tab, Escape, native dialog behavior | No required entrance motion | Canonical · v0.1 |
+| Playground | Native inputs, select, checkbox, buttons, tabs | Native controls; arrow keys in output tabs | Preview removes squash, shows outline; system preference disables the preview toggle | Canonical · v0.1 |
 
 The current page uses a shared cyan focus treatment and draft grape palette. These are implementation choices for the reference slice, not approved universal values.
 
@@ -42,6 +43,8 @@ The following solid-color pairs were calculated from the current token values us
 | `#FFF6FF` | `#2A1D52` | 14.24:1 | Strong pair for panel text review |
 | `#CBBDEE` | `#21163F` | 9.63:1 | Strong pair for supporting text review |
 | `#170F2E` | `#FF4FA8` | 6.06:1 | Replacement pair for pink panel text |
+| `#9B7BFF` | `#170F2E` | 5.83:1 | New grape accent token on page canvas |
+| `#9B7BFF` | `#2A1D52` | 4.78:1 | Grape accent on raised panel surface |
 
 An earlier white on pink heading pair measured 2.87:1 and was replaced with deep grape text in the closing panel. These numbers do not approve the draft palette as a whole; every actual rendered pairing still needs context-specific review.
 

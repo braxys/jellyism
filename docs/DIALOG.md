@@ -1,6 +1,6 @@
 # Dialog and drawer specimen
 
-**Status: Experimental · v0.1.** The home-page example uses the native `dialog` element. It is not a canonical dialog or drawer component.
+**Status: Canonical · v0.1.** This repository's reference implementation for the dialog specimen. Not yet validated as stable: contrast, screen-reader, touch, forced-colors, and browser checks remain open.
 
 ## Purpose and limits
 
@@ -45,7 +45,7 @@ The current surface uses `width: min(calc(100% - 32px), 520px)` and grows with c
 </script>
 ```
 
-The page uses the same native API in [main.js](../src/main.js) and the `.jelly-dialog` styles in [styles.css](../src/styles.css). Add a feature fallback or a supported browser policy before shipping to environments without native dialog support.
+The page uses the same native API in [main.js](../src/main.js) and the `.jelly-dialog` styles in [jelly.css](../src/jelly.css). Add a feature fallback or a supported browser policy before shipping to environments without native dialog support.
 
 ## Anti-patterns and review status
 
@@ -56,4 +56,4 @@ The page uses the same native API in [main.js](../src/main.js) and the `.jelly-d
 
 Implemented: native dialog semantics, clear trigger, visible close paths, Escape support from the platform, responsive width, backdrop, and no-motion entrance behavior.
 
-Not yet validated: focus return across target browsers, screen-reader announcements, scroll locking, long content, forced colors, contrast, and physical touch devices. The specimen remains experimental.
+Not yet validated: focus return across target browsers, screen-reader announcements, scroll locking, long content, forced colors, contrast, and physical touch devices. The specimen is canonical for v0.1, not stable.

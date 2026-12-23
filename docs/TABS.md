@@ -1,6 +1,6 @@
 # Tabs and segmented control specimen
 
-**Status: Experimental · v0.1.** The home-page tabs are an accessible content-tabs example. They are not a canonical component or a standalone package.
+**Status: Canonical · v0.1.** This repository's reference implementation for the tabs specimen. Not yet validated as stable: contrast, screen-reader, touch, forced-colors, and browser checks remain open.
 
 ## Purpose and limits
 
@@ -24,6 +24,7 @@ The demo supports click, Enter/Space through native buttons, and arrow-key navig
 | Selected | Selection is communicated by border, color, and the visible panel |
 | Focus-visible | High-contrast focus ring remains visible |
 | Panel focus | Panel can receive focus without an unnecessary animation |
+| Disabled | Native `disabled` on a tab; reduced opacity, not-allowed cursor |
 | Reduced motion | Selection and panel changes are immediate |
 
 Tabs should not bounce or squash enough to move the tablist. If a selected indicator animates, it must not delay content changes or be the only selected cue.
@@ -46,7 +47,7 @@ Use native buttons rather than links when tabs change content in place. If click
 </div>
 ```
 
-The home-page handler in [main.js](../src/main.js) implements the roving tabindex and keyboard contract. The `.jelly-tab-*` styles live in [styles.css](../src/styles.css).
+The home-page handler in [main.js](../src/main.js) implements the roving tabindex and keyboard contract. The `.jelly-tab-*` styles live in [jelly.css](../src/jelly.css); the playground output tabs reuse the same layer.
 
 ## Anti-patterns and review status
 
@@ -57,4 +58,4 @@ The home-page handler in [main.js](../src/main.js) implements the roving tabinde
 
 Implemented: native buttons, tab and panel relationships, click and keyboard selection, roving tabindex, hidden inactive panels, responsive tablist, and reduced-motion-compatible styling.
 
-Not yet validated: screen-reader behavior in target browsers, long labels, URL/history integration, forced colors, contrast, and touch devices. The specimen remains experimental.
+Not yet validated: screen-reader behavior in target browsers, long labels, URL/history integration, forced colors, contrast, and touch devices. The specimen is canonical for v0.1, not stable.

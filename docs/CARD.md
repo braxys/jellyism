@@ -1,6 +1,6 @@
 # Card and interactive tile specimen
 
-**Status: Experimental · v0.1.** This documents the current home-page card demo. It is not a canonical component or a standalone component package.
+**Status: Canonical · v0.1.** This repository's reference implementation for the card specimen. Not yet validated as stable: contrast, screen-reader, touch, forced-colors, and browser checks remain open.
 
 ## Purpose and limits
 
@@ -59,7 +59,7 @@ The current JavaScript adds a held class for pointer input and the Enter key. CS
 </a>
 ```
 
-The page demo adds the pointer and Enter handlers from [main.js](../src/main.js). Copy the relevant `.jelly-card-*` styles from [styles.css](../src/styles.css), and replace the destination, copy, and visual tokens. The recipe is framework-independent and has no additional dependency.
+The page demo adds the pointer and Enter handlers from [main.js](../src/main.js). Copy the relevant `.jelly-card-*` styles from [jelly.css](../src/jelly.css) (page layout stays in [styles.css](../src/styles.css)), and replace the destination, copy, and visual tokens. The recipe is framework-independent and has no additional dependency. The playground's card preview quotes the same layer.
 
 ## Anti-patterns
 
@@ -73,4 +73,4 @@ The page demo adds the pointer and Enter handlers from [main.js](../src/main.js)
 
 Implemented: native link semantics, visible focus treatment, pointer/touch response, Enter-key held state, stable content layer, responsive stacking, and reduced-motion mapping.
 
-Not yet validated: contrast for every surface/state pairing, screen-reader announcements in target browsers, forced colors, text zoom, long or translated content, physical touch devices, and browser compatibility. The demo values are experimental and the card is not canonical.
+Not yet validated: contrast for every surface/state pairing, screen-reader announcements in target browsers, forced colors, text zoom, long or translated content, physical touch devices, and browser compatibility. The demo values are draft; the card is canonical for v0.1, not stable.
