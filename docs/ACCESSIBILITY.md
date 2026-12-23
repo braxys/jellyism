@@ -48,6 +48,33 @@ The following solid-color pairs were calculated from the current token values us
 
 An earlier white on pink heading pair measured 2.87:1 and was replaced with deep grape text in the closing panel. These numbers do not approve the draft palette as a whole; every actual rendered pairing still needs context-specific review.
 
+## Art direction and playground snapshot
+
+Tasks 6–7 added the hero blob cluster, sticky header, status strip, contribution cards, playground, and closing-panel gloss. The pairs below were measured with the same relative-luminance formula. Alpha overlays are composited over the nearest opaque surface first, so the table records the effective rendered color.
+
+| Foreground | Background | Ratio | Snapshot |
+| --- | --- | ---: | --- |
+| `#FFF6FF` | `#21163F` | 15.89:1 | Ink on quiet panel (status strip, contribute cards, playground controls) |
+| `#B4F03C` | `#21163F` | 12.36:1 | Lime value text on quiet panel (playground range outputs) |
+| `#FFF6FF` | `#100A23` | 18.24:1 | Ink on deep code block (playground output, recipe code) |
+| `#3EE0FF` | `#100A23` | 12.22:1 | Cyan copy button label on deep code block |
+| `#FFF6FF` | `#331B47` | 14.32:1 | Warning text on pink-tinted warning panel composite (`rgba(255,79,168,0.08)` over `#21163F`) |
+| `#FF4FA8` | `#331B47` | 5.00:1 | Warning marker on the same warning panel composite |
+| `#CBBDEE` | `#1B1235` | 10.18:1 | Unselected tab label on tab-list composite (`rgba(16,10,35,0.35)` over `#21163F`) |
+| `#FFF6FF` | `#1B1235` | 16.78:1 | Tab hover label on the same tab-list composite |
+| `#B4F03C` | `#2D2D36` | 10.04:1 | Selected tab label on lime-tinted composite (`rgba(180,240,60,0.12)` over `#1B1235`) |
+| `#B4F03C` | `#2A2A30` | 10.51:1 | Nav pill hover/focus label on pill composite (`rgba(180,240,60,0.12)` over `#170F2E`) |
+| `#CBBDEE` | `#413954` | 6.22:1 | Nav text on the translucent header over the lightest page content (`rgba(23,15,46,0.82)` over `#FFF6FF`) |
+| `#B4F03C` | `#4F4F51` | 6.02:1 | Nav pill hover label on the same header composite |
+| `#100A23` | `#FF4FA8` | 6.36:1 | Closing panel body text on pink |
+| `#341437` | `#FF4FA8` | 5.33:1 | Closing panel kicker composite (`rgba(16,10,35,0.85)` over `#FF4FA8`) |
+| `#FFF6FF` | `#383E31` | 10.45:1 | Ink over the brightest lime hero blob peak (blob opacity `0.42` over `#170F2E`) |
+| `#CBBDEE` | `#383E31` | 6.34:1 | Muted hero copy over the same lime blob peak |
+| `#B4F03C` | `#383E31` | 8.14:1 | Lime eyebrow over the same lime blob peak |
+| `#FF4FA8` | `#383E31` | 3.65:1 | Pink display heading over the lime blob peak — large text only (h1 is 49.6px+ at every breakpoint) |
+
+The header composites use `#FFF6FF` as the worst-case content behind the translucent header; the brightest page surfaces behind it are lime and pink panels. Blob peaks assume the blob is at full opacity and the radial gradient center sits behind the text; real overlap varies with viewport width and scroll position.
+
 ## Validation matrix
 
 The following checks remain open before any specimen can become stable:

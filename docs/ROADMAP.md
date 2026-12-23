@@ -1,20 +1,16 @@
 # Jellyism roadmap
 
-## Current — First reference slice
+## Current — 0.1 proposed reference
 
-The Vite home-page slice and experimental button are implemented. The button now has anatomy, state, input, reduced-motion, and recipe notes in [BUTTON.md](BUTTON.md) and on the home page. Contrast, browser/device validation, and the remaining component catalogue are still pending; the specimen is not canonical.
+Jellyism 0.1 is a proposed reference slice, not a stable standard. It includes:
 
-The home page now includes expanded Definition and Principles sections. Neighboring-style distinctions are presented as working project language, not historical classifications.
+- Full-page Jelly art direction: hero blob cluster, sticky glass header with pill navigation, glossy panel treatment, gradient section dividers, and subtle scroll reveals.
+- Six canonical v0.1 specimens: button, card, input, switch/checkbox, tabs, and dialog. "Canonical" means this repository's reference implementation; validation is still open.
+- A real code-generating playground: live button and card preview, material controls, motion presets, reduced-motion preview, and copyable CSS variables, HTML, self-contained CSS, and JSON.
+- A shared component layer in `src/jelly.css` used by the site and quoted by the playground generator.
+- Honest status and contribution docs: status strip, feedback section, `CONTRIBUTING.md`, and `docs/CHANGELOG.md`.
 
-Material anatomy and motion grammar guidance are now on the home page. Their tokens, timings, and interaction values remain proposed or experimental; validation is still pending.
-
-The first experimental card / interactive tile is now documented on the home page and in [CARD.md](CARD.md). It uses a native link, stable content, and a decorative surface that responds to pointer and keyboard input.
-
-The first experimental input / textarea is now documented on the home page and in [INPUT.md](INPUT.md). It keeps native editing behavior and responds through focus styling rather than deforming the entered content.
-
-Experimental switch/checkbox, tabs, and dialog specimens are now present on the home page with native semantics and implementation notes. None of the component examples is canonical yet.
-
-Recipe code blocks and draft token values now have copy controls. The accessibility and performance review plan is recorded in [ACCESSIBILITY.md](ACCESSIBILITY.md); measured validation remains pending.
+The Definition and Principles sections present neighboring-style distinctions as working project language, not historical classifications. Material anatomy and motion grammar guidance remain proposed; tokens and timings are draft. Recipe code blocks and draft token values have copy controls. The accessibility and performance review plan is recorded in [ACCESSIBILITY.md](ACCESSIBILITY.md); measured validation remains pending. **Stable** stays reserved for components that pass that review gate.
 
 - [x] Choose the working project name: Jellyism.
 - [x] Draft the design foundation and site architecture.
@@ -26,11 +22,11 @@ Recipe code blocks and draft token values now have copy controls. The accessibil
 
 - [x] Publish a concise definition and principles on the home page.
 - [x] Build the first documentation shell and anchor navigation.
-- [ ] Create canonical button, card, input, switch, tabs, and dialog specimens. Current examples remain experimental.
-- [x] Build the first interactive motion/material playground (initial demo).
+- [x] Create canonical button, card, input, switch, tabs, and dialog specimens.
+- [x] Build the interactive motion/material playground.
 - [x] Add copyable vanilla CSS/HTML and draft tokens.
 - [x] Document keyboard, focus, contrast, reduced motion, touch, and performance for each specimen.
-- [ ] Mark the spec as proposed and invite feedback.
+- [x] Mark the spec as proposed and invite feedback.
 
 ## 0.2 — Refine the grammar
 

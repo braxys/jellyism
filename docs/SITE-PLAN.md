@@ -21,13 +21,15 @@ Help a designer or developer understand Jellyism quickly, feel the interaction t
 
 ## Information architecture
 
-### Home / Definition
+The 0.1 slice ships this order. Items marked later are planned, not built.
+
+### Home
 
 Hero copy direction: **“Interfaces with a little give.”**
 
 Supporting copy: **“Jellyism is a design language for soft surfaces and responsive motion—interfaces that feel touchable without getting in the way.”**
 
-Hero interaction: one large button or soft body that visitors can press, hold, and release. Include an explicit reduced-motion preview control.
+Hero interaction: one large button that visitors can press, hold, and release. Include an explicit reduced-motion preview control. A status strip directly under the hero states the release maturity and what is still open.
 
 Primary actions: **Explore the playground** and **Read the principles**.
 
@@ -44,19 +46,21 @@ Explain material/behavior agreement, stable content, volume preservation, input-
 
 ### 03 — Material anatomy
 
-Interactive breakdown of fill, highlight, rim, underside, inner shadow, outer shadow, radius, and decorative blobs. Let users toggle layers and inspect tokens.
+Breakdown of fill, highlight, rim, underside, inner shadow, outer shadow, radius, and decorative blobs, plus the draft token table. Interactive layer toggles are later.
 
 ### 04 — Motion grammar
 
-Live Rest → Hover → Focus → Press → Held → Release → Reduced Motion demos. Support pointer, touch, and keyboard interaction; do not make hover the only path.
+Rest → Hover → Focus → Press → Held → Release → Cancel → Disabled → Reduced motion, documented as a matrix. Live state demos beyond the button are later.
 
-### 05 — Components
+### 05 — Playground
 
-Each component page includes purpose, anatomy, states, responsive behavior, accessibility requirements, code recipe, and anti-patterns.
+Controls for fill, accent, rim, radius, highlight, depth, squash, and motion preset, plus a reduced-motion preview. Live button and card preview. Copyable CSS variables, HTML, self-contained CSS, and JSON output. Warnings explain when settings undermine legibility, cause clipping, or make motion too intense.
 
-Initial component set:
+### 06–10 — Canonical specimens
 
-1. Button and icon button.
+Each specimen includes purpose, anatomy, states, responsive behavior, accessibility requirements, code recipe, and anti-patterns.
+
+1. Button and icon button (06 later; button specimen is in the hero and button guide).
 2. Card and interactive tile.
 3. Input and textarea.
 4. Switch and checkbox.
@@ -65,35 +69,18 @@ Initial component set:
 
 Expand the catalogue after these six prove the system.
 
-### 06 — Playground
+### 11 — Feedback and contribution
 
-Controls for fill, rim, radius, highlight, depth, press deformation, and motion preset. Show the component in rest, focus, press, held, release, and reduced-motion states. Provide CSS variables, CSS, HTML, and JSON output.
+- Project status strip and maturity labels.
+- Issues-only contribution path while no license is recorded.
+- Links to the decision log, accessibility review, and changelog.
 
-Playground must explain when settings undermine legibility, cause layout collision, or make motion too intense.
+### Later
 
-### 07 — Tokens and implementation
-
-- Semantic color and material tokens.
-- Shape and depth scale.
-- Motion presets and reduced-motion mapping.
-- Vanilla HTML/CSS as the canonical implementation.
-- Framework adapters later, based on community demand.
-
-### 08 — Accessibility and performance
-
-- Keyboard operation, visible focus, labels, target size, contrast, forced-colors, and reduced motion.
-- Stable layout during animation.
-- Guidance on when a CSS transform is enough and when simulation costs are justified.
-
-### 09 — Usage guide
-
-Where Jellyism works well, where to moderate it, and how to keep forms, long reading, dense data, and high-frequency actions calm.
-
-### 10 — Ecosystem and contribute
-
+- Semantic token reference and implementation guide.
+- Accessibility and performance section on the page.
+- Usage guide for forms, long reading, dense data, and high-frequency actions.
 - Related libraries and examples, with affiliation/status clearly stated.
-- Contribution instructions, issue/PR links, changelog, and design decisions.
-- Specification version and maturity status.
 
 ## MVP scope
 

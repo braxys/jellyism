@@ -8,6 +8,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -180,7 +181,7 @@ nav a:focus-visible,
   display: block;
   border-radius: 50%;
   filter: blur(2px);
-  opacity: 0.5;
+  opacity: 0.42;
   pointer-events: none;
   will-change: transform;
 }
@@ -356,7 +357,7 @@ h2 em {
   gap: 9px;
   margin-top: 72px;
   margin-bottom: 0;
-  color: rgba(203, 189, 238, 0.66);
+  color: var(--jelly-ink-muted);
   font-size: 0.61rem;
 }
 
@@ -1355,7 +1356,7 @@ input[type='range']::-moz-range-thumb {
 }
 
 .closing-panel .card-kicker {
-  color: rgba(23, 15, 46, 0.65);
+  color: rgba(16, 10, 35, 0.85);
 }
 
 .closing-panel h2 {
@@ -2134,11 +2135,19 @@ input[type='range']::-moz-range-thumb {
 
   .nav-wrap {
     min-height: 72px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 8px 16px;
   }
 
   nav {
-    gap: 13px;
-    font-size: 0.6rem;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    font-size: 0.58rem;
+  }
+
+  nav a {
+    padding: 7px 9px;
   }
 
   h1 {

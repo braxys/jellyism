@@ -208,7 +208,8 @@ const tokenText = `--jelly-canvas: #170F2E;
 --jelly-lime: #B4F03C;
 --jelly-pink: #FF4FA8;
 --jelly-cyan: #3EE0FF;
---jelly-rim: #4A3A80;`;
+--jelly-rim: #4A3A80;
+--jelly-grape: #9B7BFF;`;
 
 copyTokens.addEventListener('click', () => copyText(tokenText, copyTokens, 'Copy tokens'));
 

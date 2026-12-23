@@ -306,7 +306,7 @@ export function initPlayground() {
   };
 
   const outputs = {
-    cssvars: control('#pg-out-cssvars'),
+    cssVars: control('#pg-out-cssvars'),
     html: control('#pg-out-html'),
     css: control('#pg-out-css'),
     json: control('#pg-out-json'),
@@ -504,7 +504,7 @@ export function initPlayground() {
   }
 
   document.querySelectorAll('.pg-copy').forEach((button) => {
-    const key = button.dataset.copy;
+    const key = button.dataset.copy === 'cssvars' ? 'cssVars' : button.dataset.copy;
     const label = button.textContent;
     button.addEventListener('click', () => copyText(current[key] ?? '', button, label));
   });
