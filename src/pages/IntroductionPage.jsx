@@ -146,6 +146,90 @@ export function IntroductionPage() {
           </JellyCard>
         ))}
       </div>
+
+      {/* Style Comparison Table */}
+      <section className="grid gap-3">
+        <h2 className="m-0 font-display text-2xl font-normal" style={{ color: 'var(--ink)' }}>
+          Jellyism vs Neighboring UI Styles
+        </h2>
+        <JellyCard className="overflow-x-auto p-0">
+          <table className="w-full min-w-[580px] border-collapse text-left text-sm">
+            <thead>
+              <tr
+                className="border-b font-mono text-[11px] uppercase"
+                style={{ borderColor: 'var(--glass-outline)', color: 'var(--ink-subtle)' }}
+              >
+                <th className="px-5 py-3.5">Style</th>
+                <th className="px-5 py-3.5">Surface</th>
+                <th className="px-5 py-3.5">Lighting</th>
+                <th className="px-5 py-3.5">Interaction Feel</th>
+                <th className="px-5 py-3.5">Contrast</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                {
+                  style: 'Jellyism',
+                  surface: 'Translucent fruit-tinted gel',
+                  lighting: 'Satin top glint + inner glow + colored shadow',
+                  motion: 'Restrained volume-preserving spring give',
+                  contrast: 'Tested >= 4.5:1 across all presets',
+                  highlight: true,
+                },
+                {
+                  style: 'Claymorphism',
+                  surface: 'Opaque matte puffy shapes',
+                  lighting: 'Soft dual inner shadows',
+                  motion: 'Usually static',
+                  contrast: 'Depends on fill lightness',
+                },
+                {
+                  style: 'Glassmorphism',
+                  surface: 'Frosted neutral glass pane',
+                  lighting: 'Backdrop blur + thin white rim',
+                  motion: 'Rigid fade or lift',
+                  contrast: 'Sensitive to busy backgrounds',
+                },
+                {
+                  style: 'Neumorphism',
+                  surface: 'Monochrome extruded plastic',
+                  lighting: 'Opposing light/dark outer shadows',
+                  motion: 'Subtle shadow inversion',
+                  contrast: 'Often low without strong borders',
+                },
+              ].map((row) => (
+                <tr
+                  key={row.style}
+                  className="border-b last:border-b-0"
+                  style={{
+                    borderColor: 'var(--glass-outline)',
+                    background: row.highlight ? 'var(--jelly-tint)' : 'transparent',
+                  }}
+                >
+                  <td
+                    className="px-5 py-3.5 font-display text-base font-normal"
+                    style={{ color: row.highlight ? 'var(--jelly-primary)' : 'var(--ink)' }}
+                  >
+                    {row.style}
+                  </td>
+                  <td className="px-5 py-3.5 text-xs font-semibold" style={{ color: 'var(--ink-muted)' }}>
+                    {row.surface}
+                  </td>
+                  <td className="px-5 py-3.5 text-xs font-semibold" style={{ color: 'var(--ink-muted)' }}>
+                    {row.lighting}
+                  </td>
+                  <td className="px-5 py-3.5 text-xs font-semibold" style={{ color: 'var(--ink-muted)' }}>
+                    {row.motion}
+                  </td>
+                  <td className="px-5 py-3.5 text-xs font-semibold" style={{ color: 'var(--ink-muted)' }}>
+                    {row.contrast}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </JellyCard>
+      </section>
     </div>
   );
 }

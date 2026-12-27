@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { RouteSeo } from './hooks/usePageSeo.js';
 import { JellyProvider } from './context/JellyContext.jsx';
 import { JellyToastProvider } from './components/jelly/JellyToast.jsx';
 import { JellyGooFilter } from './components/JellyGooFilter.jsx';
@@ -20,6 +21,7 @@ export function App() {
     <JellyProvider>
       <JellyToastProvider>
         <BrowserRouter>
+          <RouteSeo />
           <JellyGooFilter />
           <JellyBackground />
           <div className="relative z-10 min-h-screen">

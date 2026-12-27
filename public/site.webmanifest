@@ -1,0 +1,16 @@
+{
+  "name": "Jellyism",
+  "short_name": "Jellyism",
+  "description": "Open UI design language and interactive documentation site for soft, translucent, tactile components.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff4f5",
+  "theme_color": "#fff4f5",
+  "icons": [
+    {
+      "src": "/og-image.png",
+      "sizes": "1280x720",
+      "type": "image/png"
+    }
+  ]
+}
