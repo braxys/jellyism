@@ -17,7 +17,7 @@ export function Footer() {
                 Jellyism
               </p>
               <p className="m-0 text-xs font-semibold" style={{ color: 'var(--ink-muted)' }}>
-                Open design reference for translucent, glossy, bouncy interfaces.
+                Open design reference for soft, translucent, tactile interfaces.
               </p>
             </div>
           </div>
@@ -47,7 +47,7 @@ export function Footer() {
           </div>
         </div>
         <p className="mt-4 text-center text-xs font-semibold" style={{ color: 'var(--ink-subtle)' }}>
-          Made with squish, gloss, and spring physics · Jellyism v2.0 Reference
+          Jellyism v2.0 · Built with React, Vite, and Tailwind CSS
         </p>
       </div>
     </footer>

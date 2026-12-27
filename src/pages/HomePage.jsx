@@ -8,7 +8,6 @@ import {
   Palette,
   Pause,
   Play,
-  Wand2,
 } from 'lucide-react';
 import { FLAVOR_LIST } from '../utils/flavorEngine.js';
 import { useJelly } from '../context/JellyContext.jsx';
@@ -142,7 +141,7 @@ export function HomePage() {
       <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-16">
         <div className="grid gap-6">
           <div className="flex flex-wrap items-center gap-2.5">
-            <JellyBadge dot>v2.2 Open Reference</JellyBadge>
+            <JellyBadge dot>v2.0 Open Reference</JellyBadge>
             <JellyBadge variant="soda" flavor="blueberry">
               12 Interactive Components
             </JellyBadge>
@@ -225,7 +224,7 @@ export function HomePage() {
                   className="rounded-full px-3 py-1 font-mono text-[11px] font-bold"
                   style={{ background: 'var(--jelly-tint)', color: 'var(--ink-muted)' }}
                 >
-                  Poke Jelli — she tracks your cursor
+                  Click Jelli, or move your cursor around
                 </span>
               </div>
 
@@ -364,7 +363,8 @@ export function HomePage() {
           </div>
           <Link to="/docs/effects" className="no-underline">
             <JellyButton variant="outline">
-              <Wand2 size={16} /> Open Effects Lab
+              <span>Open Effects Lab</span>
+              <ArrowRight size={16} />
             </JellyButton>
           </Link>
         </div>
@@ -382,10 +382,10 @@ export function HomePage() {
                 </span>
                 <div>
                   <h3 className="m-0 font-display text-lg font-normal" style={{ color: 'var(--ink)' }}>
-                    Pudding Pop Lo-Fi
+                    Soft Synth Study
                   </h3>
                   <p className="m-0 text-xs font-semibold" style={{ color: 'var(--ink-muted)' }}>
-                    Bloop Beats · 2:45
+                    Ambient Loop · 2:45
                   </p>
                 </div>
               </div>
@@ -509,7 +509,7 @@ export function HomePage() {
             <h3 className="m-0 font-display text-xl font-normal" style={{ color: 'var(--ink)' }}>
               Soft Mold Input
             </h3>
-            <JellyInput label="Your Nickname" placeholder="SweetBean42" />
+            <JellyInput label="Your Nickname" placeholder="e.g. alya.dev" />
             <Link to="/docs/flavors" className="no-underline">
               <JellyButton size="sm" className="w-full">
                 Customize Site Theme
@@ -530,11 +530,11 @@ export function HomePage() {
             Ready to build something tactile?
           </JellyBadge>
           <h2 className="m-0 max-w-2xl font-display text-4xl font-normal sm:text-5xl">
-            <JellyText text="Make the web feel delicious again." />
+            <JellyText text="Build interfaces people want to touch." />
           </h2>
           <p className="m-0 max-w-xl text-base font-semibold opacity-90">
-            Explore all 12 canonical Jellyism components, test interactions inside the Effects Lab,
-            and copy ready-to-use CSS variables or React snippets.
+            Explore all 12 components, test spring physics in the Effects Lab, and copy
+            framework-ready CSS variables or React snippets.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link to="/docs" className="no-underline">

@@ -4,12 +4,12 @@ import { useJellyPop } from '../hooks/useJellyPop.js';
 import { playBloop } from '../utils/jellySound.js';
 
 const POKE_LINES = [
-  'Boing!',
-  'Squishy~',
-  'Wobble wobble!',
-  'So soft!',
-  'Try another flavor!',
-  'Hehe, tickles!',
+  'Boing.',
+  'Squish.',
+  'Wobble.',
+  'Soft.',
+  'Switch flavors.',
+  'Hello.',
 ];
 
 const SIZE_MAP = {

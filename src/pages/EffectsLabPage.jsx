@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Volume2, Wand2 } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
 import { useJelly } from '../context/JellyContext.jsx';
 import { playBloop, playPop, playSquish } from '../utils/jellySound.js';
 import { JellyMascot } from '../components/JellyMascot.jsx';
@@ -31,8 +31,8 @@ export function EffectsLabPage() {
             1. Jelly Header Typography Hover
           </h2>
           <p className="m-0 text-sm" style={{ color: 'var(--ink-muted)' }}>
-            Sweep your cursor across the plump Bagel Fat One letters below — each glyph squishes
-            and rebounds independently with damped spring bounce. Click a letter for a pop sound!
+            Sweep your cursor across the Bagel Fat One letters below. Each glyph squishes and
+            rebounds independently with damped spring bounce. Click a letter for a pop sound.
           </p>
           <div
             className="flex min-h-[120px] items-center justify-center rounded-3xl jelly-dot-grid px-6 py-8 text-center"
@@ -70,7 +70,7 @@ export function EffectsLabPage() {
           </p>
           <div className="py-2">
             <JellyButton magnetic size="lg" flavor="grape">
-              <Wand2 size={18} /> Magnetic Tilt
+              Magnetic Tilt
             </JellyButton>
           </div>
         </JellyCard>

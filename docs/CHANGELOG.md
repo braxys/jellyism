@@ -1,33 +1,20 @@
 # Changelog
 
-All notable changes to the Jellyism reference site and its documents.
+All notable changes to Jellyism are documented in this file.
 
-## 0.1.0 — 2026-12-23
+## 2.0.0
 
-**Proposed reference; not a stable standard.**
+- Rebuilt the reference site with React 19, Vite 6, Tailwind CSS v4, and React Router v7.
+- Added multi-page documentation navigation with sticky sidebar, live preview stages, and React + HTML/CSS copy tabs.
+- Implemented a 5-layer translucent satin jelly material engine with calibrated default gloss (`42%`), soft refraction, and colored shadows.
+- Added 5 fruit-milk flavor quartets (Strawberry Pop, Matcha Lime, Blueberry Soda, Peach Mango, Grape Gummy) with smooth `@property` color transitions and a Dark Berry theme.
+- Adopted `Bagel Fat One` display headings with restrained per-letter hover deformation (`JellyText`) and `Figtree` body typography.
+- Shipped 12 canonical components: Button, Card, Badge, Input & Textarea, Switch & Checkbox, Tabs, Slider, Dialog, Alert & Toast, Tooltip, Accordion, and Progress & Avatar.
+- Added the live Flavor Customizer with WCAG contrast checking and CSS Variables, Vanilla CSS, Tailwind v4, and JSON exporters.
+- Added the Effects & Hover Lab featuring wobble hover, cursor spotlight tilt, SVG gooey metaballs, bubble-pop click bursts, optional Web Audio bloop synthesis, and the eye-tracking mascot Jelli.
+- Replaced pill/emoji decorations with clean editorial typography, minimal color-dot swatches, monograms, and numbered principle cards.
+- Removed obsolete v0.1 single-page docs from `main`; the complete v0.1 slice remains available at git tag `v0.1-archive`.
 
-### Added
+## 0.1.0 (archived at `v0.1-archive`)
 
-- Interactive playground (section 05) with a live button and card preview, material controls, motion presets, reduced-motion preview, and copyable CSS variables, HTML, self-contained CSS, and JSON output.
-- Canonical v0.1 specimens for button, card, input, switch/checkbox, tabs, and dialog.
-- Shared component stylesheet `src/jelly.css` imported by the site and quoted by the component recipes; the playground generator emits a self-contained mirror of the button layer with resolved values.
-- Full-page Jelly art direction: hero blob cluster, sticky glass header with pill navigation, glossy panel treatment, gradient section dividers, and subtle scroll reveals.
-- Status strip and feedback/contribution section on the page, plus `CONTRIBUTING.md`.
-- Maturity label vocabulary (Proposed, Canonical, Experimental, Stable) in `docs/DECISIONS.md` (D-007) and `design/FOUNDATION.md`.
-- Button activation behavior: native click on keyboard and pointer, live status message, and a short activation pulse.
-- Disabled state rules for canonical controls.
-- `npm test` with Node's built-in test runner for playground logic and button feedback strings.
-
-### Changed
-
-- D-004 (calm frame, playful specimens) is superseded for 0.1 by D-008 (full-page Jelly art direction with calm reading and code).
-- D-009 records that the site and recipes share the canonical stylesheet; the playground emits a self-contained mirror of the button layer.
-- D-010 records issues-only contribution until a license is chosen.
-- Section numbering: playground is 05, card 06, input 07, switch 08, tabs 09, dialog 10, feedback 11.
-- The hero specimen anchor is now `#hero-specimen`; `#playground` points to the playground section.
-
-### Still open
-
-- Full contrast audit and light theme.
-- Screen-reader, touch, forced-colors, and cross-browser validation.
-- State matrices, a 0.2 specification freeze, and license selection.
+- Initial vanilla HTML/CSS/JS single-page reference slice with 6 specimens and a basic playground.

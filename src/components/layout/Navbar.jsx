@@ -71,7 +71,7 @@ export function Navbar() {
               color: 'var(--jelly-primary)',
             }}
           >
-            v2.2
+            v2.0
           </span>
         </Link>
 
@@ -111,7 +111,7 @@ export function Navbar() {
 
         {/* Right Controls */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* Quick 5 Flavor Swatch Dots — bouncy on click */}
+          {/* Quick 5 Flavor Swatch Dots */}
           <div
             className="hidden items-center gap-1.5 rounded-full border border-white/45 px-2 py-1 lg:flex"
             style={{ background: 'var(--mold-bg)' }}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Heart, Mail, Search, Wand2 } from 'lucide-react';
+import { Heart, Mail, Search } from 'lucide-react';
 import {
   JellyAccordion,
   JellyAlert,
@@ -29,7 +29,7 @@ function DialogDemo() {
       <JellyDialog
         open={open}
         onClose={() => setOpen(false)}
-        title="Sweet Confirmation"
+        title="Confirm Changes"
         description="Frosted glass backdrop + bouncy modal surface that opens with spring physics."
         footer={
           <>
@@ -37,7 +37,7 @@ function DialogDemo() {
               Cancel
             </JellyButton>
             <JellyButton size="sm" onClick={() => setOpen(false)}>
-              Looks Yummy!
+              Confirm
             </JellyButton>
           </>
         }
@@ -61,8 +61,8 @@ function ToastDemo() {
         onClick={() =>
           showToast({
             tone: 'success',
-            title: 'Saved to jar!',
-            description: 'Your strawberry tokens are freshly chilled.',
+            title: 'Saved',
+            description: 'Theme tokens copied to clipboard.',
           })
         }
       >
@@ -187,12 +187,12 @@ function InputDemo() {
         label="Sweet Email"
         placeholder="jelli@candy.dev"
         icon={Mail}
-        success="Looks deliciously valid!"
+        success="Valid email address."
       />
       <JellyInput
         label="Error Shake Preview"
         defaultValue="too bitter"
-        error="Needs more sugar and gloss!"
+        error="Enter a valid flavor name."
       />
     </div>
   );
@@ -458,13 +458,11 @@ export function Demo() {
             {
               value: 'bounce',
               label: 'Physics',
-              icon: <Wand2 size={14} />,
               content: 'Volume-preserving squash and stretch makes every click feel elastic without shifting layout.',
             },
             {
               value: 'glow',
               label: 'Gloss',
-              icon: <Wand2 size={14} />,
               content: 'Dual top-left specular highlights and colored caustic shadows create convincing gelatin volume.',
             },
           ]}
@@ -561,11 +559,11 @@ export function Demo() {
   description="Spring-bounce modal dialog."
   footer={<JellyButton onClick={() => setOpen(false)}>Done</JellyButton>}
 >
-  <p>Your changes are freshly chilled!</p>
+  <p>Your theme preferences have been saved.</p>
 </JellyDialog>`,
     htmlCssCode: `<div role="dialog" aria-modal="true" class="jelly-glass animate-jelly-bounce-in p-7">
   <h3>Sweet Confirmation</h3>
-  <p>Your changes are freshly chilled!</p>
+  <p>Your theme preferences have been saved.</p>
 </div>`,
     propsTable: [
       { prop: 'open', type: 'boolean', default: 'false', description: 'Controls modal visibility.' },
@@ -625,16 +623,16 @@ showToast({
     ],
     PreviewComponent: () => (
       <div className="flex flex-wrap items-center justify-center gap-4 py-4">
-        <JellyTooltip content="Boing from the top!" placement="top">
+        <JellyTooltip content="Top placement" placement="top">
           <JellyButton size="sm" variant="soda">Top</JellyButton>
         </JellyTooltip>
-        <JellyTooltip content="Pop below!" placement="bottom">
+        <JellyTooltip content="Bottom placement" placement="bottom">
           <JellyButton size="sm" variant="soda">Bottom</JellyButton>
         </JellyTooltip>
-        <JellyTooltip content="Left squish!" placement="left">
+        <JellyTooltip content="Left placement" placement="left">
           <JellyButton size="sm" variant="outline">Left</JellyButton>
         </JellyTooltip>
-        <JellyTooltip content="Right sparkle!" placement="right">
+        <JellyTooltip content="Right placement" placement="right">
           <JellyButton size="sm" variant="outline">Right</JellyButton>
         </JellyTooltip>
       </div>
@@ -644,11 +642,11 @@ showToast({
         <JellyBadge dot>Hover or focus me</JellyBadge>
       </JellyTooltip>
     ),
-    reactCode: `<JellyTooltip content="Boing!" placement="top">
+    reactCode: `<JellyTooltip content="Quick tip" placement="top">
   <JellyButton size="sm">Hover me</JellyButton>
 </JellyTooltip>`,
     htmlCssCode: `<span role="tooltip" class="animate-jelly-bounce-in rounded-full px-3.5 py-1.5 shadow-lg">
-  Boing!
+  Quick tip
 </span>`,
     propsTable: [
       { prop: 'content', type: 'ReactNode', default: 'undefined', description: 'Tooltip bubble message.' },

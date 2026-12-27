@@ -42,8 +42,8 @@ export function FlavorCustomizerPage() {
             <JellyText text="Flavor Customizer" />
           </h1>
           <p className="m-0 max-w-2xl text-base font-medium" style={{ color: 'var(--ink-muted)' }}>
-            Every flavor shifts the entire milk canvas, ink tone, and jelly gel smoothly — just
-            like Jellico. Dial in your gloss, translucency, and bounce below!
+            Each flavor shifts the milk canvas, ink tone, and translucent gel together. Tune
+            radius, gloss, translucency, and bounce, then export tokens.
           </p>
         </div>
         <JellyButton size="sm" variant="outline" onClick={handleReset}>

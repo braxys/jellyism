@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Code2, Eye, Sparkles } from 'lucide-react';
+import { Code2, Eye, FileCode2 } from 'lucide-react';
 import { FLAVOR_LIST } from '../../utils/flavorEngine.js';
 import { CodeBlock } from './CodeBlock.jsx';
 
@@ -32,7 +32,7 @@ export function ComponentPreview({
           {[
             { id: 'preview', label: 'Preview', icon: Eye },
             { id: 'react', label: 'React', icon: Code2 },
-            { id: 'css', label: 'HTML + CSS', icon: Sparkles },
+            { id: 'css', label: 'HTML + CSS', icon: FileCode2 },
           ].map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;

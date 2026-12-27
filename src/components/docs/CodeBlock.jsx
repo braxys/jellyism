@@ -45,7 +45,7 @@ export function CodeBlock({ code = '', language = 'jsx', title }) {
           <span>{copied ? 'Copied!' : 'Copy'}</span>
         </button>
       </div>
-      <pre className="m-0 overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
+      <pre className="m-0 max-w-full overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:text-[13px]">
         <code>{code}</code>
       </pre>
     </div>

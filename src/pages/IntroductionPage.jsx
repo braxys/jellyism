@@ -6,12 +6,12 @@ const LAYERS = [
   { key: 'fill', label: '1. Translucent Juicy Fill', desc: 'Semi-transparent diagonal gradient tinted by the active fruit flavor.' },
   { key: 'blur', label: '2. Backdrop Refraction', desc: 'Blur + saturate pulls soft background color through the gel.' },
   { key: 'glow', label: '3. Subsurface Inner Glow', desc: 'Soft inner glow along the bottom curve makes light feel gently diffused inside.' },
-  { key: 'gloss', label: '4. Delicate Satin Glint', desc: 'Thin curved highlight stroke + tiny dewdrop — soft, never harsh plastic.' },
+  { key: 'gloss', label: '4. Delicate Satin Glint', desc: 'Thin curved highlight stroke and tiny dewdrop. Soft, never harsh plastic.' },
   { key: 'shadow', label: '5. Colored Caustic Shadow', desc: 'Soft flavor-colored drop shadow instead of muddy flat gray/black.' },
 ];
 
 const PRINCIPLES = [
-  { index: '01', title: 'Fun with Purpose', body: 'Playful motion and soft shimmer reward real user actions — never noisy chaos.' },
+  { index: '01', title: 'Fun with Purpose', body: 'Playful motion and soft shimmer reward real user actions without noisy chaos.' },
   { index: '02', title: 'Volume Preserved', body: 'When a jelly surface gets shorter on press (scaleY < 1), it widens (scaleX > 1) just like real gelatin.' },
   { index: '03', title: 'Crisp Legibility', body: 'Text always sits above soft gloss highlights and never inside SVG goo blur filters.' },
   { index: '04', title: 'Accessible Joy', body: 'WCAG contrast checks, native keyboard controls, and graceful Reduced Motion fallbacks.' },
@@ -37,7 +37,7 @@ export function IntroductionPage() {
         </h1>
         <p className="m-0 max-w-2xl text-base leading-relaxed font-medium" style={{ color: 'var(--ink-muted)' }}>
           Jellyism is an open UI design language where surfaces look <strong>soft, translucent,
-          and velvety like fruit jelly</strong> — with subtle, controlled elastic feedback.
+          and velvety like fruit jelly</strong>, with subtle and controlled elastic feedback.
         </p>
       </header>
 

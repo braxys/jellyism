@@ -2,6 +2,17 @@
   "name": "jellyism",
   "private": true,
   "version": "2.0.0",
+  "description": "Open design language and interactive documentation site for soft, translucent, tactile UI components.",
+  "keywords": [
+    "design-system",
+    "design-language",
+    "ui-components",
+    "react",
+    "tailwindcss",
+    "css",
+    "jellyism",
+    "documentation"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
