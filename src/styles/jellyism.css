@@ -425,6 +425,11 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  padding: 0.08em 0.04em 0.24em;
+  margin: -0.08em -0.04em -0.24em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  vertical-align: baseline;
 }
 
 /* Gooey SVG Metaball Layer (ONLY on shape layers, NEVER on text!) */

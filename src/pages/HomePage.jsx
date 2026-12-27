@@ -148,7 +148,7 @@ export function HomePage() {
           </div>
 
           <h1
-            className="m-0 font-display text-5xl font-normal leading-[1.06] sm:text-6xl lg:text-7xl"
+            className="m-0 font-display text-5xl font-normal leading-[1.12] sm:text-6xl lg:text-7xl"
             style={{ color: 'var(--ink)' }}
           >
             <JellyText text="Interfaces that" />{' '}
