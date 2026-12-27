@@ -1,61 +1,44 @@
-# Jellyism
+# Jellyism v2.0
 
-**A design language for interfaces that feel alive.**
+**A joyful, translucent, bouncy UI design language & interactive documentation site.**
 
-Jellyism is an open reference project for a playful, tactile interface style: soft-looking surfaces that respond to touch with controlled squash, stretch, and spring-back.
+Jellyism v2 rebuilds the project as a full multi-page design reference (inspired by the clarity and copy-paste utility of NeoBrutalism docs) built around authentic **5-layer translucent jelly material**, spring-bounce physics, unique hover/click effects, and a live fruit-flavor theme studio.
 
-This repository is being prepared as a design standard and learning resource. It is not the source of, nor affiliated with, existing projects that use the name Jelly UI.
+> Looking for the earlier vanilla HTML/CSS v0.1 prototype? It is preserved in git history under the `v0.1-archive` tag.
 
-## What Jellyism is for
+## Highlights
 
-- Explain the visual and interaction rules that make an interface feel like Jelly.
-- Show those rules through hands-on examples and a small playground.
-- Provide framework-independent tokens and implementation recipes.
-- Document accessibility, motion, and performance requirements alongside each pattern.
-- Give the community a clear way to suggest and review changes.
+- **Light Cream & Dark Berry Themes** — Bright pastel Milk Pudding Cream (`#FFF9F5`) by default with a one-click Dark Berry Mode (`#160D29`) toggle.
+- **5-Layer Translucent Jelly Material** — Semi-transparent gradient, backdrop blur refraction, subsurface inner glow, curved specular gloss pill, and colored caustic shadows.
+- **Signature Fun Effects** — Multi-bounce wobble hover, cursor-tracking specular shine & 3D magnetic tilt, volume-preserving press squish, SVG gooey metaball morphing (`#jelly-goo`), bubble-pop click bursts, eye-tracking kawaii mascot (**Jelli**), and optional Web Audio bloop sound FX.
+- **12 Canonical Components** — Button, Card, Badge, Input & Textarea, Switch & Checkbox, Tabs, Slider, Dialog, Alert & Toast, Tooltip, Accordion, and Progress & Avatar.
+- **Live Flavor Customizer** — Switch between **Strawberry Pop**, **Matcha Lime**, **Blueberry Soda**, **Peach Mango**, and **Grape Gummy**, tweak radius/gloss/translucency/wobble/spring speed live across the entire site, check WCAG contrast, and export **CSS Variables**, **Vanilla CSS**, **Tailwind v4**, or **JSON**.
 
-## Project status
+## Tech Stack
 
-**0.1 proposed reference slice.** The site has six canonical v0.1 specimens (button, card, input, switch, tabs, dialog), an interactive playground, and a documented status and feedback path. "Canonical" means this repository's reference implementation — not a validated stable standard.
+- React 19 + Vite 6
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- React Router v7
+- Lucide Icons
+- Fredoka + Nunito + JetBrains Mono
 
-## Start here
+## Routes
 
-- [Design foundation](design/FOUNDATION.md)
-- [Site plan](docs/SITE-PLAN.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Decision log](docs/DECISIONS.md)
-- [Changelog](docs/CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md)
-- [Button specimen](docs/BUTTON.md)
-- [Card specimen](docs/CARD.md)
-- [Input specimen](docs/INPUT.md)
-- [Switch specimen](docs/SWITCH.md)
-- [Tabs specimen](docs/TABS.md)
-- [Dialog specimen](docs/DIALOG.md)
-- [Accessibility and performance review](docs/ACCESSIBILITY.md)
+- `/` — Interactive landing showcase & bento playground
+- `/docs` — Introduction & interactive 5-Layer Material Dissector
+- `/docs/installation` — Fonts, CSS tokens & SVG goo filter setup
+- `/docs/material-physics` — Interactive spring curve lab
+- `/docs/effects` — Effects & Hover Lab (including Gooey Metaball Sandbox)
+- `/docs/flavors` — Live Flavor Customizer & code exporter
+- `/docs/components` — Searchable catalog of all 12 components
+- `/docs/components/:slug` — Individual component docs with Preview / React / HTML+CSS tabs
 
-## Run the reference site locally
-
-Requirements: Node.js 18 or newer.
+## Local Development
 
 ```bash
 npm install
-npm run dev
+npm run dev      # Start Vite dev server
+npm test         # Run flavor engine unit tests (node --test)
+npm run build    # Build production bundle
+npm run preview  # Preview production build
 ```
-
-Open the local URL printed by Vite. Create a production build with `npm run build`,
-preview that build with `npm run preview`, and run the logic tests with `npm test`.
-
-## Working definition
-
-> Jellyism is a soft material language for interfaces that respond to touch.
-
-The visual surface suggests a soft, elastic material. Interaction brings that material to life: it deforms under pressure and settles back into shape. The response is purposeful, restrained, and accessible.
-
-## Naming note
-
-“Jelly UI” is already used by component libraries and other projects. **Jellyism** names this reference project and its proposed design movement. The repository will describe related projects accurately and will not imply that they follow or endorse this specification.
-
-## License
-
-No license is recorded yet. Until one is chosen, code contributions cannot be accepted; feedback, accessibility evidence, and proposals are welcome as issues. See [CONTRIBUTING.md](CONTRIBUTING.md).

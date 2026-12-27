@@ -1,0 +1,612 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Fredoka', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   Jellyism v2 — Core Design Tokens & 5-Layer Translucent Material Engine
+   ========================================================================== */
+
+:root {
+  /* Dynamic Customizer Parameters */
+  --jelly-radius: 22px;
+  --jelly-gloss: 0.82;
+  --jelly-translucency: 0.82;
+  --jelly-wobble: 1;
+  --jelly-press-ms: 95ms;
+  --jelly-release-ms: 520ms;
+  --jelly-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --jelly-squish-x: 1.09;
+  --jelly-squish-y: 0.91;
+
+  /* Typography */
+  --font-display: 'Fredoka', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Default flavor fallbacks (Strawberry Pop) */
+  --jelly-primary: #ff4d94;
+  --jelly-light: #ff9bc3;
+  --jelly-deep: #d4206a;
+  --jelly-glow: #ffd1e6;
+  --jelly-secondary: #ff8e53;
+  --jelly-shadow: rgba(255, 77, 148, 0.34);
+  --jelly-on-primary: #ffffff;
+  --jelly-tint: rgba(255, 77, 148, 0.14);
+
+  /* Semantic accents */
+  --jelly-success: #22c55e;
+  --jelly-success-light: #86efac;
+  --jelly-success-deep: #15803d;
+  --jelly-warning: #f59e0b;
+  --jelly-warning-light: #fde68a;
+  --jelly-warning-deep: #b45309;
+  --jelly-danger: #f43f5e;
+  --jelly-danger-light: #fda4af;
+  --jelly-danger-deep: #be123c;
+  --jelly-info: #38bdf8;
+  --jelly-info-light: #bae6fd;
+  --jelly-info-deep: #0369a1;
+}
+
+/* Light Mode — Milk Pudding Cream */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --canvas: #fff9f5;
+  --canvas-2: #fff1f6;
+  --canvas-dot: rgba(181, 134, 214, 0.22);
+  --ink: #2b1b3d;
+  --ink-muted: #65507c;
+  --ink-subtle: #8c78a1;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --glass-outline: rgba(43, 27, 61, 0.08);
+  --glass-shadow: rgba(83, 45, 118, 0.11);
+  --mold-bg: rgba(240, 229, 248, 0.72);
+  --mold-border: rgba(140, 108, 179, 0.24);
+  --mold-shadow-top: rgba(83, 45, 118, 0.12);
+  --mold-shadow-bottom: rgba(255, 255, 255, 0.9);
+  --code-bg: #221436;
+  --code-ink: #fdf6ff;
+  --blob-opacity: 0.42;
+}
+
+/* Dark Mode — Dark Berry */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #160d29;
+  --canvas-2: #20123b;
+  --canvas-dot: rgba(196, 155, 255, 0.14);
+  --ink: #fff7fc;
+  --ink-muted: #cebde9;
+  --ink-subtle: #9a85bd;
+  --glass-bg: rgba(44, 28, 78, 0.64);
+  --glass-bg-strong: rgba(44, 28, 78, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.19);
+  --glass-outline: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(6, 2, 16, 0.44);
+  --mold-bg: rgba(16, 8, 32, 0.72);
+  --mold-border: rgba(255, 255, 255, 0.14);
+  --mold-shadow-top: rgba(0, 0, 0, 0.45);
+  --mold-shadow-bottom: rgba(255, 255, 255, 0.08);
+  --code-bg: #100820;
+  --code-ink: #fdf6ff;
+  --blob-opacity: 0.34;
+}
+
+/* ==========================================================================
+   5 Signature Fruit Jelly Flavors
+   ========================================================================== */
+
+[data-flavor='strawberry'] {
+  --jelly-primary: #ff4d94;
+  --jelly-light: #ffa3c7;
+  --jelly-deep: #cc1d65;
+  --jelly-glow: #ffd4e5;
+  --jelly-secondary: #ff8e53;
+  --jelly-shadow: rgba(255, 77, 148, 0.36);
+  --jelly-on-primary: #2a0919;
+  --jelly-tint: rgba(255, 77, 148, 0.14);
+}
+
+[data-flavor='matcha'] {
+  --jelly-primary: #8be04e;
+  --jelly-light: #ccf79c;
+  --jelly-deep: #4ea31d;
+  --jelly-glow: #e9ffca;
+  --jelly-secondary: #34d399;
+  --jelly-shadow: rgba(114, 204, 48, 0.36);
+  --jelly-on-primary: #172e05;
+  --jelly-tint: rgba(139, 224, 78, 0.18);
+}
+
+[data-flavor='blueberry'] {
+  --jelly-primary: #3b9eff;
+  --jelly-light: #9ed2ff;
+  --jelly-deep: #1562d1;
+  --jelly-glow: #d4eeff;
+  --jelly-secondary: #7c6bff;
+  --jelly-shadow: rgba(59, 158, 255, 0.36);
+  --jelly-on-primary: #071d3d;
+  --jelly-tint: rgba(59, 158, 255, 0.15);
+}
+
+[data-flavor='peach'] {
+  --jelly-primary: #ff9466;
+  --jelly-light: #ffd0b5;
+  --jelly-deep: #d6552a;
+  --jelly-glow: #ffe8d9;
+  --jelly-secondary: #ffcc4d;
+  --jelly-shadow: rgba(255, 134, 82, 0.36);
+  --jelly-on-primary: #381104;
+  --jelly-tint: rgba(255, 148, 102, 0.18);
+}
+
+[data-flavor='grape'] {
+  --jelly-primary: #a855f7;
+  --jelly-light: #dcb5ff;
+  --jelly-deep: #6b21c4;
+  --jelly-glow: #f1ddff;
+  --jelly-secondary: #f472b6;
+  --jelly-shadow: rgba(168, 85, 247, 0.36);
+  --jelly-on-primary: #ffffff;
+  --jelly-tint: rgba(168, 85, 247, 0.16);
+}
+
+/* ==========================================================================
+   Global Base Styles
+   ========================================================================== */
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 320ms ease, color 320ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--jelly-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   5-Layer Translucent Jelly Material Classes
+   Layer 1: Semi-transparent juicy gradient + backdrop blur refraction
+   Layer 2: Subsurface bottom inner glow + crisp top specular rim
+   Layer 3: Colored caustic outer shadow
+   Layer 4: Curved pill gloss highlight (::before)
+   Layer 5: Sparkle dot secondary highlight (::after)
+   ========================================================================== */
+
+.jelly-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.68);
+  border-radius: var(--jelly-radius);
+  color: var(--jelly-on-primary);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--jelly-light) calc(var(--jelly-translucency) * 98%), transparent) 0%,
+    color-mix(in srgb, var(--jelly-primary) calc(var(--jelly-translucency) * 92%), transparent) 52%,
+    color-mix(in srgb, var(--jelly-deep) calc(var(--jelly-translucency) * 96%), transparent) 100%
+  );
+  backdrop-filter: blur(14px) saturate(1.65);
+  -webkit-backdrop-filter: blur(14px) saturate(1.65);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.78),
+    inset 0 10px 18px color-mix(in srgb, #ffffff calc(var(--jelly-gloss) * 32%), transparent),
+    inset 0 -9px 16px color-mix(in srgb, var(--jelly-glow) 60%, transparent),
+    inset 0 -3px 5px color-mix(in srgb, var(--jelly-deep) 40%, transparent),
+    0 5px 0 color-mix(in srgb, var(--jelly-deep) 78%, transparent),
+    0 12px 26px -4px var(--jelly-shadow);
+  transition:
+    transform var(--jelly-release-ms) var(--jelly-spring),
+    box-shadow 220ms ease,
+    border-color 180ms ease,
+    filter 180ms ease;
+}
+
+.jelly-surface::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: 10%;
+  width: 58%;
+  height: 30%;
+  min-height: 7px;
+  max-height: 20px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  opacity: calc(var(--jelly-gloss) * 0.88);
+  pointer-events: none;
+  transform: rotate(-1.5deg);
+}
+
+.jelly-surface::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  right: 12%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  opacity: calc(var(--jelly-gloss) * 0.78);
+  pointer-events: none;
+  filter: blur(0.4px);
+}
+
+.jelly-surface-soda {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--jelly-light) calc(var(--jelly-translucency) * 48%), rgba(255, 255, 255, 0.35)) 0%,
+    color-mix(in srgb, var(--jelly-primary) calc(var(--jelly-translucency) * 32%), rgba(255, 255, 255, 0.12)) 100%
+  );
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--jelly-primary) 42%, rgba(255, 255, 255, 0.75));
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -8px 16px color-mix(in srgb, var(--jelly-primary) 22%, transparent),
+    0 4px 0 color-mix(in srgb, var(--jelly-primary) 34%, transparent),
+    0 12px 24px -6px var(--jelly-shadow);
+}
+
+.jelly-surface-outline {
+  background: color-mix(in srgb, var(--glass-bg) 82%, var(--jelly-tint));
+  color: var(--ink);
+  border: 2px solid color-mix(in srgb, var(--jelly-primary) 72%, rgba(255, 255, 255, 0.4));
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -6px 12px var(--jelly-tint),
+    0 4px 0 color-mix(in srgb, var(--jelly-primary) 28%, transparent),
+    0 8px 20px -6px var(--jelly-shadow);
+}
+
+.jelly-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Frosted Milky Glass Panel */
+.jelly-glass {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1.5px solid var(--glass-border);
+  border-radius: calc(var(--jelly-radius) + 4px);
+  backdrop-filter: blur(18px) saturate(1.45);
+  -webkit-backdrop-filter: blur(18px) saturate(1.45);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.58),
+    inset 0 -6px 14px color-mix(in srgb, var(--jelly-primary) 6%, transparent),
+    0 0 0 1px var(--glass-outline),
+    0 14px 36px -12px var(--glass-shadow);
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    box-shadow 260ms ease,
+    transform var(--jelly-release-ms) var(--jelly-spring);
+}
+
+[data-theme='dark'] .jelly-glass {
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -8px 18px color-mix(in srgb, var(--jelly-primary) 9%, transparent),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 18px 44px -12px var(--glass-shadow);
+}
+
+/* Recessed Jelly Mold (inputs, switch tracks, tab bars, sliders) */
+.jelly-mold {
+  background: var(--mold-bg);
+  border: 1.5px solid var(--mold-border);
+  border-radius: var(--jelly-radius);
+  box-shadow:
+    inset 0 3px 8px var(--mold-shadow-top),
+    inset 0 -2px 2px var(--mold-shadow-bottom);
+  transition: border-color 180ms ease, box-shadow 220ms ease, transform var(--jelly-release-ms) var(--jelly-spring);
+}
+
+/* Cursor-tracking Specular Spotlight Overlay */
+.jelly-spotlight {
+  position: relative;
+  --mx: 50%;
+  --my: 25%;
+}
+
+.jelly-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(
+    circle 170px at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.42),
+    transparent 65%
+  );
+  transition: opacity 220ms ease;
+}
+
+.jelly-spotlight:hover::after {
+  opacity: calc(var(--jelly-gloss) * 0.95);
+}
+
+/* Magnetic 3D Tilt helper */
+.jelly-tilt-target {
+  --rx: 0deg;
+  --ry: 0deg;
+  --tx: 0px;
+  --ty: 0px;
+  transform: perspective(760px) translate3d(var(--tx), var(--ty), 0) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 280ms var(--jelly-spring), box-shadow 220ms ease;
+  will-change: transform;
+}
+
+.jelly-tilt-target.is-tilting {
+  transition: transform 90ms ease-out, box-shadow 220ms ease;
+}
+
+/* Gooey SVG Metaball Layer (ONLY on shape layers, NEVER on text!) */
+.jelly-goo-layer {
+  filter: url(#jelly-goo);
+}
+
+/* Subtle dot pattern for background */
+.jelly-dot-grid {
+  background-image: radial-gradient(var(--canvas-dot) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* ==========================================================================
+   Signature Bouncy & Playful Animations
+   ========================================================================== */
+
+@keyframes jelly-jiggle {
+  0% { transform: scale(1, 1); }
+  22% { transform: scale(calc(1 + 0.09 * var(--jelly-wobble)), calc(1 - 0.08 * var(--jelly-wobble))); }
+  46% { transform: scale(calc(1 - 0.055 * var(--jelly-wobble)), calc(1 + 0.06 * var(--jelly-wobble))); }
+  68% { transform: scale(calc(1 + 0.03 * var(--jelly-wobble)), calc(1 - 0.025 * var(--jelly-wobble))); }
+  85% { transform: scale(calc(1 - 0.012 * var(--jelly-wobble)), calc(1 + 0.012 * var(--jelly-wobble))); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes jelly-bounce-in {
+  0% { opacity: 0; transform: scale(0.76) translateY(14px); }
+  55% { opacity: 1; transform: scale(1.045) translateY(-3px); }
+  78% { transform: scale(0.985) translateY(1px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes jelly-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  33% { transform: translate3d(18px, -16px, 0) rotate(5deg) scale(1.04, 0.96); }
+  66% { transform: translate3d(-14px, 12px, 0) rotate(-4deg) scale(0.96, 1.04); }
+}
+
+@keyframes jelly-bubble-pop {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1);
+  }
+}
+
+@keyframes jelly-shimmer {
+  0% { transform: translateX(-100%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+@keyframes jelly-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-1deg); }
+  40% { transform: translateX(7px) rotate(1deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes jelly-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes jelly-rise {
+  0% { transform: translateY(10px) scale(0.6); opacity: 0; }
+  40% { opacity: 0.85; }
+  100% { transform: translateY(-14px) scale(1.15); opacity: 0; }
+}
+
+@keyframes jelly-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.12); }
+}
+
+@keyframes jelly-wobble-hover-pop {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.11, 0.89); }
+  55% { transform: scale(0.95, 1.07); }
+  78% { transform: scale(1.03, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+.animate-jelly-jiggle {
+  animation: jelly-jiggle 620ms ease both;
+}
+
+.animate-jelly-bounce-in {
+  animation: jelly-bounce-in 480ms var(--jelly-spring) both;
+}
+
+.animate-jelly-float {
+  animation: jelly-float 20s ease-in-out infinite;
+}
+
+.animate-jelly-shimmer {
+  animation: jelly-shimmer 2.4s ease-in-out infinite;
+}
+
+.animate-jelly-shake {
+  animation: jelly-shake 420ms ease both;
+}
+
+.animate-jelly-marquee {
+  animation: jelly-marquee 28s linear infinite;
+}
+
+.animate-jelly-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-jelly-blink {
+  animation: jelly-blink 4.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.jelly-hover-wobble:hover:not(:disabled):not(.is-pressed) .jelly-wobble-shell {
+  animation: jelly-jiggle 580ms ease;
+}
+
+.jelly-pop-particle {
+  position: fixed;
+  z-index: 9999;
+  width: var(--size, 10px);
+  height: var(--size, 10px);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 32% 30%, #ffffff 0%, var(--bubble-color, var(--jelly-primary)) 45%, color-mix(in srgb, var(--bubble-color, var(--jelly-primary)) 80%, #000) 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  animation: jelly-bubble-pop 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom squishy range slider fallback styling */
+input[type='range'].jelly-native-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Scrollbar prettifying */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--jelly-primary) 38%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--jelly-primary) 62%, transparent);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ==========================================================================
+   Reduced Motion — Respect User Preference & Manual Preview Toggle
+   ========================================================================== */
+
+[data-reduced-motion='true'] .animate-jelly-jiggle,
+[data-reduced-motion='true'] .animate-jelly-bounce-in,
+[data-reduced-motion='true'] .animate-jelly-float,
+[data-reduced-motion='true'] .animate-jelly-shimmer,
+[data-reduced-motion='true'] .animate-jelly-shake,
+[data-reduced-motion='true'] .animate-jelly-marquee,
+[data-reduced-motion='true'] .animate-jelly-blink,
+[data-reduced-motion='true'] .jelly-pop-particle {
+  animation: none !important;
+}
+
+[data-reduced-motion='true'] .jelly-hover-wobble:hover .jelly-wobble-shell {
+  animation: none !important;
+}
+
+[data-reduced-motion='true'] .jelly-surface,
+[data-reduced-motion='true'] .jelly-glass,
+[data-reduced-motion='true'] .jelly-mold,
+[data-reduced-motion='true'] .jelly-tilt-target {
+  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease !important;
+  transform: none !important;
+}
+
+[data-reduced-motion='true'] .is-pressed-visual {
+  transform: none !important;
+  outline: 3px solid var(--jelly-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-jelly-jiggle,
+  .animate-jelly-bounce-in,
+  .animate-jelly-float,
+  .animate-jelly-shimmer,
+  .animate-jelly-shake,
+  .animate-jelly-marquee,
+  .animate-jelly-blink,
+  .jelly-pop-particle {
+    animation: none !important;
+  }
+
+  .jelly-hover-wobble:hover .jelly-wobble-shell {
+    animation: none !important;
+  }
+
+  .jelly-surface,
+  .jelly-glass,
+  .jelly-mold,
+  .jelly-tilt-target {
+    transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease !important;
+    transform: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

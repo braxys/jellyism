@@ -1,0 +1,70 @@
+import React, { useState } from 'react';
+import { FLAVORS } from '../../utils/flavorEngine.js';
+import { useJelly } from '../../context/JellyContext.jsx';
+import { useJellyTilt } from '../../hooks/useJellyTilt.js';
+
+export function JellyCard({
+  children,
+  variant = 'glass',
+  flavor,
+  magnetic = false,
+  interactive = false,
+  className = '',
+  style = {},
+  onClick,
+  ...props
+}) {
+  const { reducedMotion } = useJelly();
+  const { ref, handlers } = useJellyTilt({ maxTilt: 6, maxPull: 3 });
+  const [pressed, setPressed] = useState(false);
+
+  const preset = flavor && FLAVORS[flavor] ? FLAVORS[flavor] : null;
+  const flavorVars = preset
+    ? {
+        '--jelly-primary': preset.fill,
+        '--jelly-light': preset.light,
+        '--jelly-deep': preset.deep,
+        '--jelly-glow': preset.glow,
+        '--jelly-secondary': preset.secondary,
+        '--jelly-shadow': `${preset.fill}4d`,
+        '--jelly-on-primary': preset.label,
+        '--jelly-tint': `${preset.fill}22`,
+      }
+    : {};
+
+  const variantClass =
+    variant === 'juicy'
+      ? 'jelly-surface p-6'
+      : variant === 'sticker'
+        ? 'jelly-glass p-6 border-2 border-[var(--jelly-primary)]/40'
+        : 'jelly-glass p-6';
+
+  return (
+    <div
+      ref={magnetic ? ref : undefined}
+      onClick={onClick}
+      onPointerMove={magnetic ? handlers.onPointerMove : undefined}
+      onPointerLeave={() => {
+        setPressed(false);
+        if (magnetic) handlers.onPointerLeave();
+      }}
+      onPointerDown={interactive ? () => setPressed(true) : undefined}
+      onPointerUp={interactive ? () => setPressed(false) : undefined}
+      onPointerCancel={interactive ? () => setPressed(false) : undefined}
+      style={{
+        ...flavorVars,
+        transform:
+          pressed && interactive && !reducedMotion
+            ? 'scale(1.02, 0.97)'
+            : undefined,
+        ...style,
+      }}
+      className={`${variantClass} ${magnetic ? 'jelly-spotlight jelly-tilt-target' : ''} ${
+        interactive ? 'cursor-pointer hover:-translate-y-1' : ''
+      } ${className}`}
+      {...props}
+    >
+      <div className="jelly-content">{children}</div>
+    </div>
+  );
+}
