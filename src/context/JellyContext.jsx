@@ -143,8 +143,33 @@ export function JellyProvider({ children }) {
   return <JellyContext.Provider value={value}>{children}</JellyContext.Provider>;
 }
 
+const FALLBACK_TOKENS = deriveFlavorTokens(DEFAULT_CONFIG);
+const NOOP = () => {};
+
+function getFallbackContext() {
+  const reducedMotion =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false;
+  return {
+    theme: 'light',
+    setTheme: NOOP,
+    toggleTheme: NOOP,
+    flavor: 'strawberry',
+    setFlavor: NOOP,
+    config: DEFAULT_CONFIG,
+    updateConfig: NOOP,
+    tokens: FALLBACK_TOKENS,
+    soundEnabled: false,
+    setSoundEnabled: NOOP,
+    toggleSound: NOOP,
+    reducedMotion,
+    setReducedMotion: NOOP,
+  };
+}
+
 export function useJelly() {
   const ctx = useContext(JellyContext);
-  if (!ctx) throw new Error('useJelly must be used inside a <JellyProvider>');
+  if (!ctx) return getFallbackContext();
   return ctx;
 }

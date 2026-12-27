@@ -16,7 +16,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-seo.mjs",
+    "build:registry": "node scripts/build-registry.mjs",
+    "build": "node scripts/build-registry.mjs && vite build && node scripts/prerender-seo.mjs",
     "preview": "vite preview",
     "test": "node --test"
   },

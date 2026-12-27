@@ -1,10 +1,12 @@
 import React from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { COMPONENT_BY_SLUG } from '../data/componentsData.jsx';
+import { DEFAULT_SITE_URL } from '../utils/seoConfig.js';
 import { JellyText } from '../components/JellyText.jsx';
 import { JellyBadge, JellyCard } from '../components/jelly/index.js';
 import { ComponentPreview } from '../components/docs/ComponentPreview.jsx';
+import { PackageManagerCommand } from '../components/docs/PackageManagerCommand.jsx';
 
 export function ComponentDocPage() {
   const { slug } = useParams();
@@ -41,6 +43,25 @@ export function ComponentDocPage() {
       >
         <Preview />
       </ComponentPreview>
+
+      {/* CLI Installation */}
+      <section className="grid gap-3">
+        <h2 className="m-0 font-display text-2xl font-bold" style={{ color: 'var(--ink)' }}>
+          Installation
+        </h2>
+        <PackageManagerCommand
+          action="add"
+          url={`${DEFAULT_SITE_URL}/r/${item.slug}.json`}
+          title={`Install ${item.name}`}
+        />
+        <p className="m-0 text-xs font-medium" style={{ color: 'var(--ink-muted)' }}>
+          Need the flavor tokens and satin jelly CSS first?{' '}
+          <Link to="/docs/installation" className="font-bold underline" style={{ color: 'var(--jelly-primary)' }}>
+            Follow the styling setup guide
+          </Link>
+          .
+        </p>
+      </section>
 
       {/* Variants */}
       {Variants && (

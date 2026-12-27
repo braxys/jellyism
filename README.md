@@ -68,6 +68,23 @@ Each component doc page provides a **Preview** tab (with background switcher and
 
 See [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md) for details.
 
+## Install via shadcn CLI
+
+No cloning required. Add a Jellyism flavor style or individual component straight into your project using the static registry hosted under `/r/`:
+
+```bash
+# New project (writes tokens, satin jelly CSS, core runtime, and Button)
+npx shadcn@latest init https://jellyism.vercel.app/r/styling/strawberry.json
+
+# Existing project: merge styling
+npx shadcn@latest add https://jellyism.vercel.app/r/styling/blueberry.json
+
+# Add an individual component (pulls jelly-core automatically when needed)
+npx shadcn@latest add https://jellyism.vercel.app/r/card.json
+```
+
+Available flavor styles: `strawberry`, `matcha`, `blueberry`, `peach`, `grape`.
+
 ## Quick Start
 
 Requires Node.js 18 or newer.

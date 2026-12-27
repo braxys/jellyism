@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:ui",
+  "title": "Jelly Accordion",
+  "description": "Expandable disclosure panels with smooth chevron bounce and soft tactile feedback.",
+  "author": "Jellyism <https://jellyism.vercel.app>",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://jellyism.vercel.app/r/jelly-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/jelly/JellyAccordion.jsx",
+      "content": "import React, { useState } from 'react';\nimport { ChevronDown } from 'lucide-react';\nimport { useJelly } from '@/lib/jellyism/jelly-context';\nimport { playTab } from '@/lib/jellyism/jelly-sound';\n\nexport function JellyAccordion({ items = [], defaultOpen = 0, className = '' }) {\n  const { soundEnabled } = useJelly();\n  const [openIndex, setOpenIndex] = useState(defaultOpen);\n\n  const toggle = (index) => {\n    if (soundEnabled) playTab();\n    setOpenIndex((prev) => (prev === index ? -1 : index));\n  };\n\n  return (\n    <div className={`grid gap-3 ${className}`}>\n      {items.map((item, index) => {\n        const isOpen = openIndex === index;\n        return (\n          <div\n            key={item.id || item.title}\n            className=\"jelly-glass overflow-hidden transition-all\"\n            style={{\n              borderRadius: 'calc(var(--jelly-radius) - 2px)',\n              borderColor: isOpen\n                ? 'color-mix(in srgb, var(--jelly-primary) 48%, rgba(255,255,255,0.75))'\n                : undefined,\n            }}\n          >\n            <button\n              type=\"button\"\n              aria-expanded={isOpen}\n              onClick={() => toggle(index)}\n              className=\"flex w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent px-5 py-4 text-left font-display text-sm font-bold transition hover:bg-[var(--jelly-tint)]/50 sm:text-base\"\n              style={{ color: 'var(--ink)' }}\n            >\n              <span>{item.title}</span>\n              <span\n                className=\"inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-300\"\n                style={{\n                  background: isOpen ? 'var(--jelly-primary)' : 'var(--jelly-tint)',\n                  color: isOpen ? 'var(--jelly-on-primary)' : 'var(--jelly-primary)',\n                  transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',\n                  transitionTimingFunction: 'var(--jelly-spring)',\n                }}\n              >\n                <ChevronDown size={17} strokeWidth={2.8} />\n              </span>\n            </button>\n            {isOpen && (\n              <div\n                className=\"animate-jelly-bounce-in px-5 pb-5 text-sm leading-relaxed\"\n                style={{ color: 'var(--ink-muted)' }}\n              >\n                {item.content}\n              </div>\n            )}\n          </div>\n        );\n      })}\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/jelly-accordion.jsx"
+    }
+  ]
+}

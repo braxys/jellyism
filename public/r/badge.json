@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Jelly Badge",
+  "description": "Glossy status pill and dismissible flavor chip with optional bubble-pop exit effect.",
+  "author": "Jellyism <https://jellyism.vercel.app>",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://jellyism.vercel.app/r/jelly-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/jelly/JellyBadge.jsx",
+      "content": "import React from 'react';\nimport { X } from 'lucide-react';\nimport { FLAVORS } from '@/lib/jellyism/flavor-engine';\nimport { useJellyPop } from '@/hooks/use-jelly-pop';\n\nexport function JellyBadge({\n  children,\n  variant = 'juicy',\n  flavor,\n  dot = false,\n  size = 'md',\n  onDismiss,\n  className = '',\n  style = {},\n}) {\n  const { triggerPop } = useJellyPop();\n\n  const preset = flavor && FLAVORS[flavor] ? FLAVORS[flavor] : null;\n  const flavorVars = preset\n    ? {\n        '--jelly-primary': preset.fill,\n        '--jelly-light': preset.light,\n        '--jelly-deep': preset.deep,\n        '--jelly-glow': preset.glow,\n        '--jelly-shadow': `${preset.fill}38`,\n        '--jelly-on-primary': preset.label,\n        '--jelly-tint': `${preset.fill}22`,\n      }\n    : {};\n\n  const sizeClass = size === 'sm' ? 'px-2.5 py-0.5 text-[11px]' : 'px-3.5 py-1 text-xs';\n  const variantClass =\n    variant === 'soda'\n      ? 'jelly-surface jelly-surface-soda'\n      : variant === 'outline'\n        ? 'jelly-surface jelly-surface-outline'\n        : 'jelly-surface';\n\n  return (\n    <span\n      style={{\n        borderRadius: 999,\n        boxShadow:\n          variant === 'juicy'\n            ? 'inset 0 1px 2px rgba(255,255,255,0.44), inset 0 -4px 8px color-mix(in srgb, var(--jelly-glow) 34%, transparent), 0 3px 10px -3px var(--jelly-shadow)'\n            : undefined,\n        ...flavorVars,\n        ...style,\n      }}\n      className={`inline-flex items-center gap-1.5 rounded-full font-sans font-bold tracking-wide ${variantClass} ${sizeClass} ${className}`}\n    >\n      <span className=\"jelly-content inline-flex items-center gap-1.5\">\n        {dot && (\n          <span\n            className=\"h-1.5 w-1.5 rounded-full\"\n            style={{\n              backgroundColor: variant === 'juicy' ? 'currentColor' : 'var(--jelly-primary)',\n            }}\n          />\n        )}\n        <span>{children}</span>\n        {onDismiss && (\n          <button\n            type=\"button\"\n            onClick={(e) => {\n              e.stopPropagation();\n              triggerPop(e, preset?.fill, 5);\n              onDismiss();\n            }}\n            aria-label=\"Remove badge\"\n            className=\"ml-0.5 inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full border-0 bg-white/30 p-0 text-current transition hover:bg-white/55\"\n          >\n            <X size={10} strokeWidth={3} />\n          </button>\n        )}\n      </span>\n    </span>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/jelly-badge.jsx"
+    }
+  ]
+}

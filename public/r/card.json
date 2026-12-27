@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Jelly Card",
+  "description": "Frosted milky glass and juicy gel surface container with optional magnetic 3D spotlight tilt.",
+  "author": "Jellyism <https://jellyism.vercel.app>",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://jellyism.vercel.app/r/jelly-core.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/jelly/JellyCard.jsx",
+      "content": "import React, { useState } from 'react';\nimport { FLAVORS } from '@/lib/jellyism/flavor-engine';\nimport { useJelly } from '@/lib/jellyism/jelly-context';\nimport { useJellyTilt } from '@/hooks/use-jelly-tilt';\n\nexport function JellyCard({\n  children,\n  variant = 'glass',\n  flavor,\n  magnetic = false,\n  interactive = false,\n  className = '',\n  style = {},\n  onClick,\n  ...props\n}) {\n  const { reducedMotion } = useJelly();\n  const { ref, handlers } = useJellyTilt({ maxTilt: 6, maxPull: 3 });\n  const [pressed, setPressed] = useState(false);\n\n  const preset = flavor && FLAVORS[flavor] ? FLAVORS[flavor] : null;\n  const flavorVars = preset\n    ? {\n        '--jelly-primary': preset.fill,\n        '--jelly-light': preset.light,\n        '--jelly-deep': preset.deep,\n        '--jelly-glow': preset.glow,\n        '--jelly-secondary': preset.secondary,\n        '--jelly-shadow': `${preset.fill}42`,\n        '--jelly-on-primary': preset.label,\n        '--jelly-tint': `${preset.fill}20`,\n      }\n    : {};\n\n  const variantClass =\n    variant === 'juicy'\n      ? 'jelly-surface p-6'\n      : variant === 'sticker'\n        ? 'jelly-glass p-6 border-2 border-[var(--jelly-primary)]/35'\n        : 'jelly-glass p-6';\n\n  return (\n    <div\n      ref={magnetic ? ref : undefined}\n      onClick={onClick}\n      onPointerMove={magnetic ? handlers.onPointerMove : undefined}\n      onPointerLeave={() => {\n        setPressed(false);\n        if (magnetic) handlers.onPointerLeave();\n      }}\n      onPointerDown={interactive ? () => setPressed(true) : undefined}\n      onPointerUp={interactive ? () => setPressed(false) : undefined}\n      onPointerCancel={interactive ? () => setPressed(false) : undefined}\n      style={{\n        ...flavorVars,\n        transform:\n          pressed && interactive && !reducedMotion\n            ? 'scale(1.015, 0.985)'\n            : undefined,\n        ...style,\n      }}\n      className={`${variantClass} ${magnetic ? 'jelly-spotlight jelly-tilt-target' : ''} ${\n        interactive ? 'cursor-pointer hover:-translate-y-0.5' : ''\n      } ${className}`}\n      {...props}\n    >\n      <div className=\"jelly-content min-w-0\">{children}</div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/jelly-card.jsx"
+    }
+  ]
+}

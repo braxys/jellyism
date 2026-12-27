@@ -1,0 +1,311 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "jellyism",
+  "homepage": "https://jellyism.vercel.app",
+  "items": [
+    {
+      "name": "jellyism-strawberry",
+      "type": "registry:style",
+      "title": "Jellyism — Strawberry Pop",
+      "description": "Cherry-milk strawberry gel with velvet warmth and soft cherry rim. Includes 5-layer satin jelly CSS, spring physics tokens, and Dark Berry mode.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json",
+        "https://jellyism.vercel.app/r/button.json"
+      ]
+    },
+    {
+      "name": "jellyism-matcha",
+      "type": "registry:style",
+      "title": "Jellyism — Matcha Lime",
+      "description": "Calm botanical matcha jelly paired with soft yuzu milk. Includes 5-layer satin jelly CSS, spring physics tokens, and Dark Berry mode.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json",
+        "https://jellyism.vercel.app/r/button.json"
+      ]
+    },
+    {
+      "name": "jellyism-blueberry",
+      "type": "registry:style",
+      "title": "Jellyism — Blueberry Soda",
+      "description": "Clear sky ramune jelly tinted with cool milk-blue calm. Includes 5-layer satin jelly CSS, spring physics tokens, and Dark Berry mode.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json",
+        "https://jellyism.vercel.app/r/button.json"
+      ]
+    },
+    {
+      "name": "jellyism-peach",
+      "type": "registry:style",
+      "title": "Jellyism — Peach Mango",
+      "description": "Warm tangerine custard with plush apricot milk backdrop. Includes 5-layer satin jelly CSS, spring physics tokens, and Dark Berry mode.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json",
+        "https://jellyism.vercel.app/r/button.json"
+      ]
+    },
+    {
+      "name": "jellyism-grape",
+      "type": "registry:style",
+      "title": "Jellyism — Grape Gummy",
+      "description": "Velvet violet gummy with subtle orchid depth. Includes 5-layer satin jelly CSS, spring physics tokens, and Dark Berry mode.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json",
+        "https://jellyism.vercel.app/r/button.json"
+      ]
+    },
+    {
+      "name": "jelly-core",
+      "type": "registry:lib",
+      "title": "Jellyism Core Runtime",
+      "description": "Flavor token engine, optional Web Audio synth, JellyProvider context with standalone fallback, bubble-pop & magnetic tilt hooks, and SVG goo filter.",
+      "files": [
+        {
+          "path": "src/utils/flavorEngine.js",
+          "type": "registry:lib",
+          "target": "lib/jellyism/flavor-engine.js"
+        },
+        {
+          "path": "src/utils/jellySound.js",
+          "type": "registry:lib",
+          "target": "lib/jellyism/jelly-sound.js"
+        },
+        {
+          "path": "src/context/JellyContext.jsx",
+          "type": "registry:lib",
+          "target": "lib/jellyism/jelly-context.jsx"
+        },
+        {
+          "path": "src/hooks/useJellyPop.js",
+          "type": "registry:hook",
+          "target": "hooks/use-jelly-pop.js"
+        },
+        {
+          "path": "src/hooks/useJellyTilt.js",
+          "type": "registry:hook",
+          "target": "hooks/use-jelly-tilt.js"
+        },
+        {
+          "path": "src/components/JellyGooFilter.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-goo-filter.jsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Jelly Button",
+      "description": "Translucent tactile button with volume-preserving squish, spring release, bubble-pop particles, and magnetic tilt.",
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellyButton.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-button.jsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Jelly Card",
+      "description": "Frosted milky glass and juicy gel surface container with optional magnetic 3D spotlight tilt.",
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellyCard.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-card.jsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Jelly Badge",
+      "description": "Glossy status pill and dismissible flavor chip with optional bubble-pop exit effect.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellyBadge.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-badge.jsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Jelly Input & Textarea",
+      "description": "Recessed jelly mold text inputs and textareas with error shake feedback and validation states.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellyInput.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-input.jsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Jelly Switch & Checkbox",
+      "description": "Tactile toggle switch and checkbox with bouncy spring knob motion and optional audio cues.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellySwitch.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-switch.jsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Jelly Tabs",
+      "description": "Segmented control tabs with a spring-animated sliding gel indicator pill.",
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellyTabs.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-tabs.jsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Jelly Slider",
+      "description": "Smooth range slider styled as a recessed mold track with a glossy bouncy jelly thumb.",
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellySlider.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-slider.jsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Jelly Dialog",
+      "description": "Portal-mounted modal dialog with frosted backdrop blur, Escape dismissal, and spring entrance.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellyDialog.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-dialog.jsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Jelly Alert & Toast",
+      "description": "Semantic alert banners and a toast notification provider with spring-in popups.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellyToast.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-toast.jsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Jelly Tooltip",
+      "description": "Lightweight hover and focus tooltip with frosted jelly glass surface and bounce entrance.",
+      "files": [
+        {
+          "path": "src/components/jelly/JellyTooltip.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-tooltip.jsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Jelly Accordion",
+      "description": "Expandable disclosure panels with smooth chevron bounce and soft tactile feedback.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellyAccordion.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-accordion.jsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Jelly Progress & Avatar",
+      "description": "Shimmering liquid progress bar and glossy translucent avatar component.",
+      "registryDependencies": [
+        "https://jellyism.vercel.app/r/jelly-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/jelly/JellyProgress.jsx",
+          "type": "registry:ui",
+          "target": "components/ui/jelly-progress.jsx"
+        }
+      ]
+    }
+  ]
+}
