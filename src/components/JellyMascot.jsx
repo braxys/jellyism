@@ -124,7 +124,7 @@ export function JellyMascot({
         viewBox="0 0 120 120"
         width={dims.box}
         height={dims.box}
-        className={`${jiggleKey > 0 && !reducedMotion ? 'animate-jelly-blob-boing' : ''} ${
+        className={`${jiggleKey > 0 && !reducedMotion ? 'animate-jelly-jiggle' : ''} ${
           interactive && !reducedMotion ? 'transition-transform duration-300 hover:scale-105' : ''
         }`}
         style={{

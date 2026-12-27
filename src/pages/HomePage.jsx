@@ -3,24 +3,16 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Bell,
-  CircleDot,
-  Droplets,
   Heart,
-  Layers,
-  Magnet,
   Music2,
   Palette,
   Pause,
   Play,
-  Sparkles,
-  Volume2,
   Wand2,
 } from 'lucide-react';
 import { FLAVOR_LIST } from '../utils/flavorEngine.js';
 import { useJelly } from '../context/JellyContext.jsx';
-import { useJellyBounce } from '../hooks/useJellyBounce.js';
 import { JellyMascot } from '../components/JellyMascot.jsx';
-import { JellyDropIcon } from '../components/JellyDropIcon.jsx';
 import { JellyText } from '../components/JellyText.jsx';
 import {
   JellyAvatar,
@@ -36,54 +28,18 @@ import {
 } from '../components/jelly/index.js';
 import { Footer } from '../components/layout/Footer.jsx';
 
-const MARQUEE_ITEMS = [
+const MARQUEE_WORDS = [
   { id: 'strawberry', label: 'Strawberry Pop', flavor: 'strawberry' },
-  { id: 'layers', label: '5-Layer Translucent Gel', Icon: Layers },
+  { id: 'gel', label: 'Translucent Gel' },
   { id: 'matcha', label: 'Matcha Lime', flavor: 'matcha' },
-  { id: 'bubble', label: 'Bubble Pop Clicks', Icon: CircleDot },
+  { id: 'spring', label: 'Spring Physics' },
   { id: 'blueberry', label: 'Blueberry Soda', flavor: 'blueberry' },
-  { id: 'tilt', label: 'Magnetic 3D Tilt', Icon: Magnet },
+  { id: 'goo', label: 'Gooey Morph' },
   { id: 'peach', label: 'Peach Mango', flavor: 'peach' },
-  { id: 'goo', label: 'SVG Gooey Morph', Icon: Droplets },
+  { id: 'tilt', label: 'Magnetic Tilt' },
   { id: 'grape', label: 'Grape Gummy', flavor: 'grape' },
-  { id: 'sound', label: 'Optional Bloop FX', Icon: Volume2 },
+  { id: 'a11y', label: 'Accessible Motion' },
 ];
-
-function MarqueePill({ item }) {
-  const { setFlavor } = useJelly();
-  const { bounceClass, triggerBounce } = useJellyBounce({
-    pop: true,
-    popCount: 4,
-    sound: 'squish',
-    durationMs: 620,
-  });
-
-  const handleClick = (event) => {
-    triggerBounce(event);
-    if (item.flavor) setFlavor(item.flavor);
-  };
-
-  const Icon = item.Icon;
-
-  return (
-    <button
-      type="button"
-      onClick={handleClick}
-      className={`jelly-hover-wobble inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/55 px-4 py-1.5 font-sans text-sm font-bold shadow-sm transition hover:scale-105 ${bounceClass}`}
-      style={{
-        background: 'var(--glass-bg-strong)',
-        color: 'var(--ink)',
-      }}
-    >
-      {item.flavor ? (
-        <JellyDropIcon flavor={item.flavor} size="xs" bouncy={false} />
-      ) : Icon ? (
-        <Icon size={14} style={{ color: 'var(--jelly-primary)' }} />
-      ) : null}
-      <span>{item.label}</span>
-    </button>
-  );
-}
 
 function StyleComparisonCard({ type, title, subtitle, desc, isJelly }) {
   const [pressed, setPressed] = useState(false);
@@ -103,8 +59,8 @@ function StyleComparisonCard({ type, title, subtitle, desc, isJelly }) {
           <h3 className="m-0 font-display text-2xl font-normal">{title}</h3>
           <p className="mt-2 mb-0 text-sm font-semibold opacity-90">{desc}</p>
         </div>
-        <div className="mt-5 flex items-center gap-2 font-sans text-xs font-bold">
-          <Sparkles size={14} /> Press and feel the boing
+        <div className="mt-5 font-mono text-[11px] font-semibold opacity-85">
+          Press &amp; hover to compare
         </div>
       </JellyCard>
     );
@@ -186,7 +142,7 @@ export function HomePage() {
       <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-16">
         <div className="grid gap-6">
           <div className="flex flex-wrap items-center gap-2.5">
-            <JellyBadge dot>v2.1 Open Reference</JellyBadge>
+            <JellyBadge dot>v2.2 Open Reference</JellyBadge>
             <JellyBadge variant="soda" flavor="blueberry">
               12 Interactive Components
             </JellyBadge>
@@ -206,8 +162,7 @@ export function HomePage() {
             style={{ color: 'var(--ink-muted)' }}
           >
             <strong className="font-bold">Jellyism</strong> is a playful design language and
-            copy-paste documentation site for soft, translucent, spring-physics UI components —
-            hover the headlines, poke the background blobs, and squish everything.
+            copy-paste documentation site for soft, translucent, tactile UI components.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -225,29 +180,38 @@ export function HomePage() {
             </Link>
           </div>
 
-          {/* Quick Flavor Selector Pills — clean handcrafted drops */}
+          {/* Quick Flavor Selector — clean minimal swatch dots, zero emotes */}
           <div className="flex flex-wrap items-center gap-2 pt-2">
             <span className="font-mono text-xs font-semibold" style={{ color: 'var(--ink-subtle)' }}>
-              Try a flavor:
+              Flavor:
             </span>
-            {FLAVOR_LIST.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => setFlavor(f.id)}
-                className={`jelly-hover-wobble inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 font-sans text-xs font-bold transition ${
-                  flavor === f.id ? 'scale-105 shadow-md' : 'opacity-85 hover:opacity-100'
-                }`}
-                style={{
-                  background: flavor === f.id ? f.fill : 'var(--glass-bg)',
-                  color: flavor === f.id ? f.label : 'var(--ink)',
-                  borderColor: flavor === f.id ? 'rgba(255,255,255,0.65)' : 'var(--glass-outline)',
-                }}
-              >
-                <JellyDropIcon flavor={f.id} size="xs" bouncy={false} />
-                <span>{f.shortName}</span>
-              </button>
-            ))}
+            {FLAVOR_LIST.map((f) => {
+              const active = flavor === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setFlavor(f.id)}
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1 font-sans text-xs font-bold transition ${
+                    active ? 'shadow-sm' : 'opacity-85 hover:opacity-100'
+                  }`}
+                  style={{
+                    background: active ? f.fill : 'var(--glass-bg)',
+                    color: active ? f.label : 'var(--ink)',
+                    borderColor: active ? 'rgba(255,255,255,0.55)' : 'var(--glass-outline)',
+                  }}
+                >
+                  {!active && (
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: f.fill }}
+                    />
+                  )}
+                  <span>{f.shortName}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -274,8 +238,8 @@ export function HomePage() {
                       setLikes((n) => n + 1);
                       showToast({
                         tone: 'success',
-                        title: 'Boing! +1 Squish',
-                        description: `You popped Jelli ${likes + 1} times!`,
+                        title: '+1 Squish',
+                        description: `You popped Jelli ${likes + 1} times.`,
                       });
                     }}
                   >
@@ -300,18 +264,45 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* MARQUEE — Every pill is clickable & bouncy, zero emojis */}
-      <section className="relative overflow-hidden py-5" aria-label="Jellyism highlights">
+      {/* Clean Typographic Editorial Ticker — zero pill boxes, zero icons */}
+      <section className="relative overflow-hidden py-4" aria-label="Jellyism highlights">
         <div
-          className="border-y py-3.5 backdrop-blur-md"
+          className="border-y py-4 backdrop-blur-md"
           style={{
             borderColor: 'var(--glass-outline)',
-            background: 'color-mix(in srgb, var(--glass-bg) 68%, transparent)',
+            background: 'color-mix(in srgb, var(--glass-bg) 52%, transparent)',
           }}
         >
-          <div className="animate-jelly-marquee flex w-max items-center gap-3.5">
-            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-              <MarqueePill key={`${item.id}-${idx}`} item={item} />
+          <div className="animate-jelly-marquee flex w-max items-center gap-8">
+            {[...MARQUEE_WORDS, ...MARQUEE_WORDS].map((item, idx) => (
+              <React.Fragment key={`${item.id}-${idx}`}>
+                {item.flavor ? (
+                  <button
+                    type="button"
+                    onClick={() => setFlavor(item.flavor)}
+                    className="cursor-pointer border-0 bg-transparent p-0 font-display text-2xl font-normal tracking-wide transition hover:opacity-75"
+                    style={{
+                      color: idx % 2 === 0 ? 'var(--ink)' : 'var(--jelly-primary)',
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                ) : (
+                  <span
+                    className="font-display text-2xl font-normal tracking-wide"
+                    style={{
+                      color: idx % 2 === 0 ? 'var(--ink)' : 'var(--jelly-primary)',
+                    }}
+                  >
+                    {item.label}
+                  </span>
+                )}
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: 'var(--jelly-primary)', opacity: 0.45 }}
+                />
+              </React.Fragment>
             ))}
           </div>
         </div>
@@ -328,7 +319,7 @@ export function HomePage() {
           </h2>
           <p className="mt-3 mb-0 text-base font-medium" style={{ color: 'var(--ink-muted)' }}>
             Hover and press each card below to feel the difference between static styles and
-            authentic translucent elastic Jellyism.
+            translucent elastic Jellyism.
           </p>
         </div>
 
@@ -355,7 +346,7 @@ export function HomePage() {
             isJelly
             subtitle="Jellyism"
             title="Juicy & Alive"
-            desc="Satin translucency, inner glow, magnetic tilt, gooey morphs, and boing!"
+            desc="Satin translucency, inner glow, magnetic tilt, gooey morphs, and controlled give."
           />
         </div>
       </section>
@@ -416,7 +407,7 @@ export function HomePage() {
                 Pop a Notification
               </h3>
               <p className="mt-1 mb-0 text-sm" style={{ color: 'var(--ink-muted)' }}>
-                Trigger bouncy fruit-tinted corner toasts with optional sound FX.
+                Trigger fruit-tinted corner toasts with optional sound FX.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -426,8 +417,8 @@ export function HomePage() {
                 onClick={() =>
                   showToast({
                     tone: 'success',
-                    title: 'Freshly Jiggly!',
-                    description: 'Toasts bounce right into your corner.',
+                    title: 'Saved to jar',
+                    description: 'Toasts slide gently into your corner.',
                   })
                 }
               >
@@ -440,27 +431,27 @@ export function HomePage() {
                 onClick={() =>
                   showToast({
                     tone: 'info',
-                    title: 'Fizz tip',
+                    title: 'Theme tip',
                     description: 'Toggle Dark Berry Mode in the navbar.',
                   })
                 }
               >
-                Fizz Tip
+                Theme Tip
               </JellyButton>
             </div>
           </JellyCard>
 
-          {/* Card 3: Mood Gummy Picker */}
+          {/* Card 3: Flavor Monogram Picker */}
           <JellyCard magnetic className="grid gap-4">
             <h3 className="m-0 font-display text-xl font-normal" style={{ color: 'var(--ink)' }}>
-              Pick Your Mood Drop
+              Switch Palette
             </h3>
             <div className="flex items-center justify-around gap-2">
               {[
-                { id: 'happy', label: 'Sweet', f: 'strawberry' },
-                { id: 'chill', label: 'Zen', f: 'matcha' },
-                { id: 'fizzy', label: 'Fizzy', f: 'blueberry' },
-                { id: 'sunny', label: 'Sunny', f: 'peach' },
+                { id: 'happy', code: 'SB', label: 'Sweet', f: 'strawberry' },
+                { id: 'chill', code: 'ML', label: 'Zen', f: 'matcha' },
+                { id: 'fizzy', code: 'BS', label: 'Fizzy', f: 'blueberry' },
+                { id: 'sunny', code: 'PM', label: 'Sunny', f: 'peach' },
               ].map((m) => (
                 <button
                   key={m.id}
@@ -470,11 +461,11 @@ export function HomePage() {
                     setFlavor(m.f);
                   }}
                   className={`flex cursor-pointer flex-col items-center gap-1.5 border-0 bg-transparent p-1 transition ${
-                    mood === m.id ? 'scale-110' : 'opacity-75 hover:opacity-100'
+                    mood === m.id ? 'scale-105' : 'opacity-75 hover:opacity-100'
                   }`}
                 >
                   <JellyAvatar
-                    icon={<JellyDropIcon flavor={m.f} size="md" bouncy={false} />}
+                    initials={m.code}
                     flavor={m.f}
                     size="md"
                     status={mood === m.id ? 'online' : undefined}
@@ -502,7 +493,7 @@ export function HomePage() {
                 {
                   value: 'fun',
                   label: 'Extra Fun',
-                  content: 'Per-letter jelly headlines, bouncy floating background blobs, magnetic 3D tilt, SVG goo morphs, and our mascot Jelli.',
+                  content: 'Per-letter jelly headlines, satin translucency, magnetic 3D tilt, SVG goo morphs, and our mascot Jelli.',
                 },
                 {
                   value: 'a11y',
@@ -542,7 +533,7 @@ export function HomePage() {
             <JellyText text="Make the web feel delicious again." />
           </h2>
           <p className="m-0 max-w-xl text-base font-semibold opacity-90">
-            Explore all 12 canonical Jellyism components, test wild physics inside the Effects Lab,
+            Explore all 12 canonical Jellyism components, test interactions inside the Effects Lab,
             and copy ready-to-use CSS variables or React snippets.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">

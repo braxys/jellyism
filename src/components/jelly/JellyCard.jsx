@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { FLAVORS } from '../../utils/flavorEngine.js';
 import { useJelly } from '../../context/JellyContext.jsx';
 import { useJellyTilt } from '../../hooks/useJellyTilt.js';
-import { useJellyBounce } from '../../hooks/useJellyBounce.js';
 
 export function JellyCard({
   children,
@@ -10,7 +9,6 @@ export function JellyCard({
   flavor,
   magnetic = false,
   interactive = false,
-  bouncy = true,
   className = '',
   style = {},
   onClick,
@@ -18,11 +16,6 @@ export function JellyCard({
 }) {
   const { reducedMotion } = useJelly();
   const { ref, handlers } = useJellyTilt({ maxTilt: 6, maxPull: 3 });
-  const { bounceClass, triggerBounce } = useJellyBounce({
-    ignoreInteractiveChildren: true,
-    sound: 'squish',
-    durationMs: 650,
-  });
   const [pressed, setPressed] = useState(false);
 
   const preset = flavor && FLAVORS[flavor] ? FLAVORS[flavor] : null;
@@ -46,15 +39,10 @@ export function JellyCard({
         ? 'jelly-glass p-6 border-2 border-[var(--jelly-primary)]/35'
         : 'jelly-glass p-6';
 
-  const handleClick = (event) => {
-    if (bouncy) triggerBounce(event);
-    onClick?.(event);
-  };
-
   return (
     <div
       ref={magnetic ? ref : undefined}
-      onClick={handleClick}
+      onClick={onClick}
       onPointerMove={magnetic ? handlers.onPointerMove : undefined}
       onPointerLeave={() => {
         setPressed(false);
@@ -67,13 +55,13 @@ export function JellyCard({
         ...flavorVars,
         transform:
           pressed && interactive && !reducedMotion
-            ? 'scale(1.02, 0.97)'
+            ? 'scale(1.015, 0.985)'
             : undefined,
         ...style,
       }}
       className={`${variantClass} ${magnetic ? 'jelly-spotlight jelly-tilt-target' : ''} ${
-        interactive ? 'cursor-pointer hover:-translate-y-1' : ''
-      } ${bounceClass} ${className}`}
+        interactive ? 'cursor-pointer hover:-translate-y-0.5' : ''
+      } ${className}`}
       {...props}
     >
       <div className="jelly-content min-w-0">{children}</div>

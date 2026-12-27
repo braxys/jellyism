@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-import { Accessibility, BookOpen, Droplets, Sparkles } from 'lucide-react';
-import { useJellyBounce } from '../hooks/useJellyBounce.js';
 import { JellyText } from '../components/JellyText.jsx';
 import { JellyBadge, JellyCard, JellyCheckbox } from '../components/jelly/index.js';
 
@@ -13,10 +11,10 @@ const LAYERS = [
 ];
 
 const PRINCIPLES = [
-  { Icon: Sparkles, title: 'Fun with Purpose', body: 'Playful bounce and soft shimmer reward real user actions — never noisy chaos.' },
-  { Icon: Droplets, title: 'Volume Preserved', body: 'When a jelly surface gets shorter on press (scaleY < 1), it widens (scaleX > 1) just like real gelatin.' },
-  { Icon: BookOpen, title: 'Crisp Legibility', body: 'Text always sits above soft gloss highlights and never inside SVG goo blur filters.' },
-  { Icon: Accessibility, title: 'Accessible Joy', body: 'WCAG contrast checks, native keyboard controls, and graceful Reduced Motion fallbacks.' },
+  { index: '01', title: 'Fun with Purpose', body: 'Playful motion and soft shimmer reward real user actions — never noisy chaos.' },
+  { index: '02', title: 'Volume Preserved', body: 'When a jelly surface gets shorter on press (scaleY < 1), it widens (scaleX > 1) just like real gelatin.' },
+  { index: '03', title: 'Crisp Legibility', body: 'Text always sits above soft gloss highlights and never inside SVG goo blur filters.' },
+  { index: '04', title: 'Accessible Joy', body: 'WCAG contrast checks, native keyboard controls, and graceful Reduced Motion fallbacks.' },
 ];
 
 export function IntroductionPage() {
@@ -26,14 +24,6 @@ export function IntroductionPage() {
     glow: true,
     gloss: true,
     shadow: true,
-  });
-
-  const { bounceClass, triggerBounce } = useJellyBounce({
-    pop: true,
-    popCount: 7,
-    sound: 'squish',
-    animationClass: 'animate-jelly-blob-boing',
-    durationMs: 780,
   });
 
   const toggle = (key) => setActive((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -47,111 +37,112 @@ export function IntroductionPage() {
         </h1>
         <p className="m-0 max-w-2xl text-base leading-relaxed font-medium" style={{ color: 'var(--ink-muted)' }}>
           Jellyism is an open UI design language where surfaces look <strong>soft, translucent,
-          and velvety like fruit jelly</strong> — and respond to every hover, press, and click with
-          <strong> volume-preserving elastic bounce</strong>.
+          and velvety like fruit jelly</strong> — with subtle, controlled elastic feedback.
         </p>
       </header>
 
       {/* Interactive 5-Layer Dissector */}
-      <JellyCard className="grid gap-6">
-        <div>
-          <h2 className="m-0 font-display text-2xl font-normal" style={{ color: 'var(--ink)' }}>
-            Interactive 5-Layer Material Dissector
-          </h2>
-          <p className="mt-1 mb-0 text-sm" style={{ color: 'var(--ink-muted)' }}>
-            Toggle each checkbox and click the jelly cube to feel how every layer contributes to soft gelatin depth.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
-          {/* Live Cube Stage */}
-          <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-3xl jelly-dot-grid p-8" style={{ background: 'var(--mold-bg)' }}>
-            <span
-              className="pointer-events-none absolute top-4 left-6 h-32 w-32 rounded-full blur-xl"
-              style={{ background: 'var(--jelly-secondary)', opacity: 0.58 }}
-            />
-            <span
-              className="pointer-events-none absolute right-6 bottom-4 h-36 w-36 rounded-full blur-xl"
-              style={{ background: '#38bdf8', opacity: 0.5 }}
-            />
-
-            <button
-              type="button"
-              onClick={triggerBounce}
-              className={`relative z-10 flex h-36 w-56 cursor-pointer items-center justify-center font-display text-3xl font-normal transition-all duration-300 ${bounceClass}`}
-              style={{
-                borderRadius: 34,
-                border: active.gloss
-                  ? '1.5px solid color-mix(in srgb, var(--jelly-primary) 26%, rgba(255,255,255,0.52))'
-                  : '1.5px solid var(--glass-outline)',
-                background: active.fill
-                  ? 'linear-gradient(155deg, color-mix(in srgb, var(--jelly-light) 86%, transparent), color-mix(in srgb, var(--jelly-primary) 76%, transparent) 55%, color-mix(in srgb, var(--jelly-deep) 82%, transparent))'
-                  : 'rgba(180, 180, 200, 0.25)',
-                backdropFilter: active.blur ? 'blur(12px) saturate(1.4)' : 'none',
-                WebkitBackdropFilter: active.blur ? 'blur(12px) saturate(1.4)' : 'none',
-                color: active.fill ? 'var(--jelly-on-primary)' : 'var(--ink)',
-                boxShadow: [
-                  active.glow
-                    ? 'inset 0 2px 3px rgba(255,255,255,0.44), inset 0 -10px 18px color-mix(in srgb, var(--jelly-glow) 38%, transparent)'
-                    : '',
-                  active.shadow
-                    ? '0 6px 0 color-mix(in srgb, var(--jelly-deep) 68%, transparent), 0 16px 28px -6px var(--jelly-shadow)'
-                    : '',
-                ]
-                  .filter(Boolean)
-                  .join(', ') || 'none',
-              }}
-            >
-              {active.gloss && (
-                <>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-2.5 left-6 h-2 w-24 rounded-full blur-[0.7px]"
-                    style={{
-                      background:
-                        'linear-gradient(180deg, rgba(255,255,255,0.56), transparent)',
-                    }}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-3 right-7 h-2 w-2 rounded-full bg-white/48 blur-[0.5px]"
-                  />
-                </>
-              )}
-              <span className="relative z-10">Jelly!</span>
-            </button>
+      <JellyCard>
+        <div className="grid gap-6">
+          <div>
+            <h2 className="m-0 font-display text-2xl font-normal" style={{ color: 'var(--ink)' }}>
+              Interactive 5-Layer Material Dissector
+            </h2>
+            <p className="mt-1 mb-0 text-sm" style={{ color: 'var(--ink-muted)' }}>
+              Toggle each checkbox to inspect how every layer contributes to soft gelatin depth.
+            </p>
           </div>
 
-          <div className="grid gap-3">
-            {LAYERS.map((layer) => (
-              <JellyCheckbox
-                key={layer.key}
-                checked={active[layer.key]}
-                onChange={() => toggle(layer.key)}
-                label={layer.label}
-                description={layer.desc}
+          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-2">
+            {/* Live Cube Stage */}
+            <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-3xl jelly-dot-grid p-8" style={{ background: 'var(--mold-bg)' }}>
+              <span
+                className="pointer-events-none absolute top-4 left-6 h-32 w-32 rounded-full blur-xl"
+                style={{ background: 'var(--jelly-secondary)', opacity: 0.58 }}
               />
-            ))}
+              <span
+                className="pointer-events-none absolute right-6 bottom-4 h-36 w-36 rounded-full blur-xl"
+                style={{ background: '#38bdf8', opacity: 0.5 }}
+              />
+
+              <div
+                className="relative z-10 flex h-36 w-56 items-center justify-center font-display text-3xl font-normal transition-all duration-300"
+                style={{
+                  borderRadius: 34,
+                  border: active.gloss
+                    ? '1.5px solid color-mix(in srgb, var(--jelly-primary) 26%, rgba(255,255,255,0.52))'
+                    : '1.5px solid var(--glass-outline)',
+                  background: active.fill
+                    ? 'linear-gradient(155deg, color-mix(in srgb, var(--jelly-light) 86%, transparent), color-mix(in srgb, var(--jelly-primary) 76%, transparent) 55%, color-mix(in srgb, var(--jelly-deep) 82%, transparent))'
+                    : 'rgba(180, 180, 200, 0.25)',
+                  backdropFilter: active.blur ? 'blur(12px) saturate(1.4)' : 'none',
+                  WebkitBackdropFilter: active.blur ? 'blur(12px) saturate(1.4)' : 'none',
+                  color: active.fill ? 'var(--jelly-on-primary)' : 'var(--ink)',
+                  boxShadow: [
+                    active.glow
+                      ? 'inset 0 2px 3px rgba(255,255,255,0.44), inset 0 -10px 18px color-mix(in srgb, var(--jelly-glow) 38%, transparent)'
+                      : '',
+                    active.shadow
+                      ? '0 6px 0 color-mix(in srgb, var(--jelly-deep) 68%, transparent), 0 16px 28px -6px var(--jelly-shadow)'
+                      : '',
+                  ]
+                    .filter(Boolean)
+                    .join(', ') || 'none',
+                }}
+              >
+                {active.gloss && (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-2.5 left-6 h-2 w-24 rounded-full blur-[0.7px]"
+                      style={{
+                        background:
+                          'linear-gradient(180deg, rgba(255,255,255,0.56), transparent)',
+                      }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-3 right-7 h-2 w-2 rounded-full bg-white/48 blur-[0.5px]"
+                    />
+                  </>
+                )}
+                <span className="relative z-10">Jelly</span>
+              </div>
+            </div>
+
+            <div className="grid gap-3">
+              {LAYERS.map((layer) => (
+                <JellyCheckbox
+                  key={layer.key}
+                  checked={active[layer.key]}
+                  onChange={() => toggle(layer.key)}
+                  label={layer.label}
+                  description={layer.desc}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </JellyCard>
 
-      {/* Core Principles — clean Lucide icons, zero emojis */}
+      {/* Core Principles — clean numbered editorial cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {PRINCIPLES.map(({ Icon, title, body }) => (
-          <JellyCard key={title} className="grid gap-2">
-            <span
-              className="inline-flex h-10 w-10 items-center justify-center rounded-2xl"
-              style={{ background: 'var(--jelly-tint)', color: 'var(--jelly-primary)' }}
-            >
-              <Icon size={20} strokeWidth={2.2} />
-            </span>
-            <h3 className="m-0 font-display text-xl font-normal" style={{ color: 'var(--ink)' }}>
-              {title}
-            </h3>
-            <p className="m-0 text-sm" style={{ color: 'var(--ink-muted)' }}>
-              {body}
-            </p>
+        {PRINCIPLES.map((p) => (
+          <JellyCard key={p.index}>
+            <div className="grid gap-2">
+              <span
+                className="font-mono text-xs font-bold"
+                style={{ color: 'var(--jelly-primary)' }}
+              >
+                {p.index}
+              </span>
+              <h3 className="m-0 font-display text-xl font-normal" style={{ color: 'var(--ink)' }}>
+                {p.title}
+              </h3>
+              <p className="m-0 text-sm" style={{ color: 'var(--ink-muted)' }}>
+                {p.body}
+              </p>
+            </div>
           </JellyCard>
         ))}
       </div>

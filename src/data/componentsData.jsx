@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Bell, Droplets, Heart, Mail, Search, Sparkles, Star, Wand2 } from 'lucide-react';
-import { JellyDropIcon } from '../components/JellyDropIcon.jsx';
+import { Heart, Mail, Search, Wand2 } from 'lucide-react';
 import {
   JellyAccordion,
   JellyAlert,
@@ -25,7 +24,7 @@ function DialogDemo() {
   return (
     <>
       <JellyButton magnetic onClick={() => setOpen(true)}>
-        <Sparkles size={16} /> Open Jelly Dialog
+        Open Jelly Dialog
       </JellyButton>
       <JellyDialog
         open={open}
@@ -217,7 +216,7 @@ export const COMPONENTS_DATA = [
     PreviewComponent: () => (
       <div className="flex flex-wrap items-center justify-center gap-4">
         <JellyButton magnetic>
-          <Sparkles size={16} /> Press &amp; Pop
+          Press &amp; Pop
         </JellyButton>
         <JellyButton variant="soda">Soda Clear</JellyButton>
         <JellyButton variant="outline">Gummy Rim</JellyButton>
@@ -226,10 +225,10 @@ export const COMPONENTS_DATA = [
     ),
     VariantsComponent: () => (
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <JellyButton size="sm" flavor="strawberry"><JellyDropIcon flavor="strawberry" size="xs" bouncy={false} /> Small</JellyButton>
-        <JellyButton size="md" flavor="matcha"><JellyDropIcon flavor="matcha" size="xs" bouncy={false} /> Medium</JellyButton>
-        <JellyButton size="lg" flavor="blueberry" magnetic><JellyDropIcon flavor="blueberry" size="xs" bouncy={false} /> Large Tilt</JellyButton>
-        <JellyButton flavor="peach"><JellyDropIcon flavor="peach" size="xs" bouncy={false} /> Peach</JellyButton>
+        <JellyButton size="sm" flavor="strawberry">Small</JellyButton>
+        <JellyButton size="md" flavor="matcha">Medium</JellyButton>
+        <JellyButton size="lg" flavor="blueberry" magnetic>Large Tilt</JellyButton>
+        <JellyButton flavor="peach">Peach</JellyButton>
         <JellyButton flavor="grape" disabled>Disabled</JellyButton>
       </div>
     ),
@@ -459,7 +458,7 @@ export function Demo() {
             {
               value: 'bounce',
               label: 'Physics',
-              icon: <Sparkles size={14} />,
+              icon: <Wand2 size={14} />,
               content: 'Volume-preserving squash and stretch makes every click feel elastic without shifting layout.',
             },
             {
@@ -731,9 +730,9 @@ showToast({
           <JellyProgress label="Fizz Charge" value={45} flavor="blueberry" size="sm" />
         </div>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <JellyAvatar icon={<JellyDropIcon flavor="strawberry" size="md" bouncy={false} />} flavor="strawberry" size="lg" status="online" />
+          <JellyAvatar initials="SB" flavor="strawberry" size="lg" status="online" />
           <JellyAvatar initials="ML" flavor="matcha" size="md" status="away" />
-          <JellyAvatar icon={<JellyDropIcon flavor="blueberry" size="sm" bouncy={false} />} flavor="blueberry" size="md" status="online" />
+          <JellyAvatar initials="BS" flavor="blueberry" size="md" status="online" />
           <JellyAvatar initials="PM" flavor="peach" size="md" status="busy" />
           <JellyAvatar initials="GG" flavor="grape" size="sm" />
         </div>
@@ -741,9 +740,9 @@ showToast({
     ),
     VariantsComponent: () => (
       <div className="flex items-center gap-3">
-        <JellyAvatar icon={<Sparkles size={15} />} size="sm" />
-        <JellyAvatar icon={<Droplets size={18} />} flavor="peach" size="md" />
-        <JellyAvatar icon={<JellyDropIcon flavor="blueberry" size="md" bouncy={false} />} flavor="blueberry" size="lg" />
+        <JellyAvatar initials="JL" size="sm" />
+        <JellyAvatar initials="AN" flavor="peach" size="md" />
+        <JellyAvatar initials="DK" flavor="blueberry" size="lg" />
       </div>
     ),
     reactCode: `<JellyProgress label="Sugar Level" value={84} size="lg" />

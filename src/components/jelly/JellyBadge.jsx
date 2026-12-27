@@ -2,7 +2,6 @@ import React from 'react';
 import { X } from 'lucide-react';
 import { FLAVORS } from '../../utils/flavorEngine.js';
 import { useJellyPop } from '../../hooks/useJellyPop.js';
-import { useJellyBounce } from '../../hooks/useJellyBounce.js';
 
 export function JellyBadge({
   children,
@@ -15,10 +14,6 @@ export function JellyBadge({
   style = {},
 }) {
   const { triggerPop } = useJellyPop();
-  const { bounceClass, triggerBounce } = useJellyBounce({
-    ignoreInteractiveChildren: true,
-    durationMs: 620,
-  });
 
   const preset = flavor && FLAVORS[flavor] ? FLAVORS[flavor] : null;
   const flavorVars = preset
@@ -43,7 +38,6 @@ export function JellyBadge({
 
   return (
     <span
-      onClick={triggerBounce}
       style={{
         borderRadius: 999,
         boxShadow:
@@ -53,12 +47,12 @@ export function JellyBadge({
         ...flavorVars,
         ...style,
       }}
-      className={`jelly-hover-wobble inline-flex cursor-pointer items-center gap-1.5 rounded-full font-sans font-bold tracking-wide ${variantClass} ${sizeClass} ${bounceClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full font-sans font-bold tracking-wide ${variantClass} ${sizeClass} ${className}`}
     >
       <span className="jelly-content inline-flex items-center gap-1.5">
         {dot && (
           <span
-            className="h-2 w-2 rounded-full animate-pulse"
+            className="h-1.5 w-1.5 rounded-full"
             style={{
               backgroundColor: variant === 'juicy' ? 'currentColor' : 'var(--jelly-primary)',
             }}

@@ -1,7 +1,6 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react';
 import { useJelly } from '../../context/JellyContext.jsx';
-import { useJellyBounce } from '../../hooks/useJellyBounce.js';
 import { playPop } from '../../utils/jellySound.js';
 
 const TONES = {
@@ -44,16 +43,11 @@ export function JellyAlert({
 }) {
   const palette = TONES[tone] || TONES.info;
   const Icon = palette.icon;
-  const { bounceClass, triggerBounce } = useJellyBounce({
-    ignoreInteractiveChildren: true,
-    durationMs: 620,
-  });
 
   return (
     <div
       role="status"
-      onClick={triggerBounce}
-      className={`jelly-glass relative flex cursor-pointer items-start gap-3.5 overflow-hidden p-4 ${bounceClass} ${className}`}
+      className={`jelly-glass relative flex items-start gap-3.5 overflow-hidden p-4 ${className}`}
       style={{
         background: palette.bg,
         borderColor: `color-mix(in srgb, ${palette.accent} 40%, rgba(255,255,255,0.45))`,

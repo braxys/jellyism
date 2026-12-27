@@ -15,9 +15,8 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
-  const { theme, toggleTheme, flavor, setFlavor, soundEnabled, toggleSound, reducedMotion } = useJelly();
+  const { theme, toggleTheme, flavor, setFlavor, soundEnabled, toggleSound } = useJelly();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [bouncingSwatch, setBouncingSwatch] = useState(null);
   const [bead, setBead] = useState({ left: 0, width: 0, visible: false });
   const navRef = useRef(null);
 
@@ -32,10 +31,6 @@ export function Navbar() {
   const handleFlavorSelect = (id) => {
     setFlavor(id);
     if (soundEnabled) playPop();
-    if (!reducedMotion) {
-      setBouncingSwatch(null);
-      window.requestAnimationFrame(() => setBouncingSwatch(id));
-    }
   };
 
   const moveBeadTo = (el) => {
@@ -76,7 +71,7 @@ export function Navbar() {
               color: 'var(--jelly-primary)',
             }}
           >
-            v2.1
+            v2.2
           </span>
         </Link>
 
@@ -133,12 +128,7 @@ export function Navbar() {
                   aria-label={`Switch flavor to ${f.name}`}
                   aria-pressed={active}
                   onClick={() => handleFlavorSelect(f.id)}
-                  onAnimationEnd={() => {
-                    if (bouncingSwatch === f.id) setBouncingSwatch(null);
-                  }}
-                  className={`h-5 w-5 cursor-pointer rounded-full border-2 p-0 transition-transform duration-200 hover:scale-125 ${
-                    bouncingSwatch === f.id ? 'animate-jelly-blob-boing' : ''
-                  }`}
+                  className="h-5 w-5 cursor-pointer rounded-full border-2 p-0 transition-transform duration-150 hover:scale-115"
                   style={{
                     background: `radial-gradient(circle at 35% 30%, ${f.light}, ${f.fill} 66%, ${f.deep})`,
                     borderColor: active ? 'var(--ink)' : 'rgba(255,255,255,0.65)',

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Sparkles, Volume2, Wand2 } from 'lucide-react';
+import { Volume2, Wand2 } from 'lucide-react';
 import { useJelly } from '../context/JellyContext.jsx';
-import { useJellyBounce } from '../hooks/useJellyBounce.js';
 import { playBloop, playPop, playSquish } from '../utils/jellySound.js';
 import { JellyMascot } from '../components/JellyMascot.jsx';
 import { JellyText } from '../components/JellyText.jsx';
@@ -11,10 +10,6 @@ export function EffectsLabPage() {
   const { soundEnabled, toggleSound } = useJelly();
   const [gooSpread, setGooSpread] = useState(46);
   const [gooMerged, setGooMerged] = useState(false);
-  const { bounceClass: gooBounce, triggerBounce: triggerGooBounce } = useJellyBounce({
-    animationClass: 'animate-jelly-blob-boing',
-    durationMs: 780,
-  });
 
   return (
     <div className="grid gap-8">
@@ -98,11 +93,8 @@ export function EffectsLabPage() {
           </div>
 
           <div
-            onClick={(e) => {
-              triggerGooBounce(e);
-              setGooMerged((m) => !m);
-            }}
-            className={`relative flex h-56 cursor-pointer items-center justify-center overflow-hidden rounded-3xl jelly-dot-grid ${gooBounce}`}
+            onClick={() => setGooMerged((m) => !m)}
+            className="relative flex h-56 cursor-pointer items-center justify-center overflow-hidden rounded-3xl jelly-dot-grid"
             style={{ background: 'var(--mold-bg)' }}
           >
             <div className="jelly-goo-layer relative flex h-full w-full items-center justify-center">
@@ -161,7 +153,7 @@ export function EffectsLabPage() {
             Click anywhere on these candy buttons to burst soft micro-droplets outward.
           </p>
           <div className="flex flex-wrap gap-3 py-2">
-            <JellyButton flavor="strawberry" pop><Sparkles size={16} /> Berry Pop</JellyButton>
+            <JellyButton flavor="strawberry" pop>Berry Pop</JellyButton>
             <JellyButton flavor="blueberry" pop>Fizz Pop</JellyButton>
             <JellyButton flavor="peach" pop>Peach Pop</JellyButton>
           </div>

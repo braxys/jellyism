@@ -9,7 +9,6 @@ import {
 } from '../utils/flavorEngine.js';
 import { useJelly } from '../context/JellyContext.jsx';
 import { JellyMascot } from '../components/JellyMascot.jsx';
-import { JellyDropIcon } from '../components/JellyDropIcon.jsx';
 import { JellyText } from '../components/JellyText.jsx';
 import {
   JellyBadge,
@@ -69,16 +68,22 @@ export function FlavorCustomizerPage() {
                     key={f.id}
                     type="button"
                     onClick={() => setFlavor(f.id)}
-                    className={`jelly-hover-wobble inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-3.5 py-2 font-sans text-xs font-bold transition ${
-                      active ? 'scale-105 shadow-md' : 'opacity-85 hover:opacity-100'
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-3.5 py-2 font-sans text-xs font-bold transition ${
+                      active ? 'shadow-sm' : 'opacity-85 hover:opacity-100'
                     }`}
                     style={{
-                      background: f.fill,
-                      color: f.label,
-                      borderColor: active ? 'var(--ink)' : 'rgba(255,255,255,0.65)',
+                      background: active ? f.fill : 'var(--glass-bg)',
+                      color: active ? f.label : 'var(--ink)',
+                      borderColor: active ? 'var(--ink)' : 'var(--glass-outline)',
                     }}
                   >
-                    <JellyDropIcon flavor={f.id} size="xs" bouncy={false} />
+                    {!active && (
+                      <span
+                        aria-hidden="true"
+                        className="h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: f.fill }}
+                      />
+                    )}
                     <span>{f.shortName}</span>
                   </button>
                 );
