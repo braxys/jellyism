@@ -1,3 +1,6 @@
+import { buttonStatusText } from './button-feedback.js';
+import { initPlayground } from './playground.js';
+
 const root = document.documentElement;
 const jellyButton = document.querySelector('#jelly-button');
 const demoStatus = document.querySelector('#demo-status');
@@ -11,8 +14,9 @@ const jellyTextarea = document.querySelector('#jelly-textarea');
 const inputCount = document.querySelector('#input-count');
 const demoSwitch = document.querySelector('#demo-switch');
 const demoCheckbox = document.querySelector('#demo-checkbox');
-const toggleStatus = document.querySelector('#toggle-status');
-const tabs = [...document.querySelectorAll('.jelly-tab')];
+const switchStatus = document.querySelector('#switch-status');
+const checkboxStatus = document.querySelector('#checkbox-status');
+const tabs = [...document.querySelectorAll('#tabs-demo .jelly-tab')];
 const dialog = document.querySelector('#jelly-dialog');
 const openDialog = document.querySelector('#open-dialog');
 const closeDialog = document.querySelector('#close-dialog');
@@ -21,6 +25,7 @@ const copyTokens = document.querySelector('#copy-tokens');
 
 let isPressed = false;
 let isCardPressed = false;
+let activatedOnKeydown = false;
 
 function setIntensity(value) {
   const amount = Number(value) / 100;
@@ -33,18 +38,20 @@ function setIntensity(value) {
   intensityValue.textContent = `${value}%`;
 }
 
-function setPressed(next, source = 'pointer') {
+function setPressed(next, source = 'pointer', { announce = true } = {}) {
   if (isPressed === next) return;
 
   isPressed = next;
   jellyButton.classList.toggle('is-pressed', next);
 
+  if (!announce) return;
+
   if (next) {
-    demoStatus.textContent = source === 'keyboard' ? 'Held with the keyboard.' : 'Held. The surface gives under pressure.';
+    demoStatus.textContent = buttonStatusText('press', { source });
   } else {
-    demoStatus.textContent = root.classList.contains('is-reduced-motion')
-      ? 'Released. Reduced motion keeps the state change clear.'
-      : 'Released. The surface springs back.';
+    demoStatus.textContent = buttonStatusText('release', {
+      reduced: root.classList.contains('is-reduced-motion'),
+    });
   }
 }
 
@@ -69,15 +76,24 @@ jellyButton.addEventListener('lostpointercapture', () => setPressed(false));
 
 jellyButton.addEventListener('keydown', (event) => {
   if (event.key !== ' ' && event.key !== 'Enter') return;
-  event.preventDefault();
+  if (event.repeat) return;
+  if (event.key === 'Enter') activatedOnKeydown = true;
   setPressed(true, 'keyboard');
 });
 jellyButton.addEventListener('keyup', (event) => {
   if (event.key !== ' ' && event.key !== 'Enter') return;
-  event.preventDefault();
-  setPressed(false, 'keyboard');
+  const activated = activatedOnKeydown;
+  activatedOnKeydown = false;
+  setPressed(false, 'keyboard', { announce: !activated });
 });
 jellyButton.addEventListener('blur', () => setPressed(false));
+jellyButton.addEventListener('click', () => {
+  demoStatus.textContent = buttonStatusText('activate');
+  jellyButton.classList.remove('is-activated');
+  void jellyButton.offsetWidth;
+  jellyButton.classList.add('is-activated');
+  window.setTimeout(() => jellyButton.classList.remove('is-activated'), 320);
+});
 
 function setCardPressed(next) {
   if (isCardPressed === next) return;
@@ -108,19 +124,24 @@ function updateInputCount() {
 jellyTextarea.addEventListener('input', updateInputCount);
 updateInputCount();
 
-function updateToggleStatus() {
-  toggleStatus.textContent = demoSwitch.checked
-    ? 'Tactile feedback is enabled.'
-    : 'Tactile feedback is disabled.';
+function updateSwitchStatus() {
+  if (switchStatus) {
+    switchStatus.textContent = demoSwitch.checked
+      ? 'Tactile feedback is enabled.'
+      : 'Tactile feedback is disabled.';
+  }
 }
 
-demoSwitch.addEventListener('change', updateToggleStatus);
-demoCheckbox.addEventListener('change', () => {
-  demoCheckbox.setAttribute('aria-describedby', 'toggle-status');
-  toggleStatus.textContent = demoCheckbox.checked
-    ? 'Labels will remain steady.'
-    : 'Label stability preference is off.';
-});
+function updateCheckboxStatus() {
+  if (checkboxStatus) {
+    checkboxStatus.textContent = demoCheckbox.checked
+      ? 'Labels will remain steady.'
+      : 'Label stability preference is off.';
+  }
+}
+
+demoSwitch.addEventListener('change', updateSwitchStatus);
+demoCheckbox.addEventListener('change', updateCheckboxStatus);
 
 function selectTab(nextTab) {
   tabs.forEach((tab) => {
@@ -159,9 +180,11 @@ dialog.addEventListener('click', (event) => {
 });
 
 async function copyText(text, button, label) {
+  let copied = false;
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
+      copied = true;
     } else {
       const copyArea = document.createElement('textarea');
       copyArea.value = text;
@@ -169,15 +192,18 @@ async function copyText(text, button, label) {
       copyArea.style.position = 'fixed';
       copyArea.style.opacity = '0';
       document.body.append(copyArea);
-      copyArea.select();
-      document.execCommand('copy');
-      copyArea.remove();
+      try {
+        copyArea.select();
+        copied = document.execCommand('copy') === true;
+      } finally {
+        copyArea.remove();
+      }
     }
-    button.textContent = 'Copied';
   } catch {
-    button.textContent = 'Copy failed';
+    copied = false;
   }
 
+  button.textContent = copied ? 'Copied' : 'Copy failed';
   window.setTimeout(() => { button.textContent = label; }, 1600);
 }
 
@@ -199,7 +225,8 @@ const tokenText = `--jelly-canvas: #170F2E;
 --jelly-lime: #B4F03C;
 --jelly-pink: #FF4FA8;
 --jelly-cyan: #3EE0FF;
---jelly-rim: #4A3A80;`;
+--jelly-rim: #4A3A80;
+--jelly-grape: #9B7BFF;`;
 
 copyTokens.addEventListener('click', () => copyText(tokenText, copyTokens, 'Copy tokens'));
 
@@ -226,6 +253,37 @@ function applyMotionPreference() {
 }
 
 applyMotionPreference();
+
+initPlayground();
+
+function initReveals() {
+  const items = [...document.querySelectorAll('.reveal')];
+  if (!items.length) return;
+
+  const reduced = motionPreference.matches || root.classList.contains('is-reduced-motion');
+
+  if (reduced || typeof IntersectionObserver !== 'function') {
+    items.forEach((item) => item.classList.add('is-visible'));
+    return;
+  }
+
+  root.classList.add('has-reveal');
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+  );
+
+  items.forEach((item) => observer.observe(item));
+}
+
+initReveals();
 
 if (typeof motionPreference.addEventListener === 'function') {
   motionPreference.addEventListener('change', applyMotionPreference);

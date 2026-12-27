@@ -1,6 +1,6 @@
 # Switch and checkbox specimen
 
-**Status: Experimental · v0.1.** The home-page examples are not canonical components or a standalone package.
+**Status: Canonical · v0.1.** This repository's reference implementation for the switch and checkbox specimen. Not yet validated as stable: contrast, screen-reader, touch, forced-colors, and browser checks remain open.
 
 ## Purpose and limits
 
@@ -21,7 +21,7 @@ Do not use a switch for navigation, a one-time action, or a choice that needs a 
 | Checked | Color, position, and checkmark communicate on together |
 | Focus-visible | A high-contrast ring surrounds the native control's visual proxy |
 | Press | An optional short settle may move the thumb; content and layout stay still |
-| Disabled | Native disabled semantics and a clearly unavailable appearance |
+| Disabled | Native disabled semantics; proxy reduced to half opacity with not-allowed cursor |
 | Reduced motion | Immediate color/position change with no transition |
 
 The entire labeled row can be a comfortable touch target, but there must be one native checkbox in the accessibility tree. Do not add `role="switch"` to a checkbox unless the semantics, form behavior, and announcements have been deliberately reviewed; this slice uses native checkbox semantics.
@@ -45,7 +45,7 @@ The row wraps naturally on narrow screens. Keep the control and its label togeth
 </label>
 ```
 
-Copy the relevant `.jelly-switch-*` styles from [styles.css](../src/styles.css). Keep the native input and label association when adapting the visual treatment.
+Copy the relevant `.jelly-switch-*` styles from [jelly.css](../src/jelly.css). Keep the native input and label association when adapting the visual treatment.
 
 ## Anti-patterns and review status
 
@@ -56,4 +56,4 @@ Copy the relevant `.jelly-switch-*` styles from [styles.css](../src/styles.css).
 
 Implemented: native checkbox semantics, visible labels, keyboard and touch operation, focus treatment, checked/unchecked cues, and reduced-motion mapping.
 
-Not yet validated: contrast, forced colors, screen-reader announcements across browsers, disabled styling in product contexts, and physical touch devices. The specimen remains experimental.
+Not yet validated: contrast, forced colors, screen-reader announcements across browsers, disabled styling in product contexts, and physical touch devices. The specimen is canonical for v0.1, not stable.

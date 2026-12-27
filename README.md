@@ -16,7 +16,7 @@ This repository is being prepared as a design standard and learning resource. It
 
 ## Project status
 
-**Pre-MVP / first reference slice.** The home page includes a live experimental button and specimen notes. The first release will be an open reference, with proposed guidance clearly marked while it is being reviewed.
+**0.1 proposed reference slice.** The site has six canonical v0.1 specimens (button, card, input, switch, tabs, dialog), an interactive playground, and a documented status and feedback path. "Canonical" means this repository's reference implementation — not a validated stable standard.
 
 ## Start here
 
@@ -24,12 +24,14 @@ This repository is being prepared as a design standard and learning resource. It
 - [Site plan](docs/SITE-PLAN.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Decision log](docs/DECISIONS.md)
-- [Experimental button specimen](docs/BUTTON.md)
-- [Experimental card specimen](docs/CARD.md)
-- [Experimental input specimen](docs/INPUT.md)
-- [Experimental switch specimen](docs/SWITCH.md)
-- [Experimental tabs specimen](docs/TABS.md)
-- [Experimental dialog specimen](docs/DIALOG.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Button specimen](docs/BUTTON.md)
+- [Card specimen](docs/CARD.md)
+- [Input specimen](docs/INPUT.md)
+- [Switch specimen](docs/SWITCH.md)
+- [Tabs specimen](docs/TABS.md)
+- [Dialog specimen](docs/DIALOG.md)
 - [Accessibility and performance review](docs/ACCESSIBILITY.md)
 
 ## Run the reference site locally
@@ -42,7 +44,7 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. Create a production build with `npm run build`,
-or preview that build with `npm run preview`.
+preview that build with `npm run preview`, and run the logic tests with `npm test`.
 
 ## Working definition
 
@@ -56,4 +58,4 @@ The visual surface suggests a soft, elastic material. Interaction brings that ma
 
 ## License
 
-License selection is an open project decision. Choose and document it before publishing reusable code or accepting external contributions.
+No license is recorded yet. Until one is chosen, code contributions cannot be accepted; feedback, accessibility evidence, and proposals are welcome as issues. See [CONTRIBUTING.md](CONTRIBUTING.md).
