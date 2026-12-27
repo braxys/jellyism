@@ -20,7 +20,7 @@ export function JellyInput({
       {label && (
         <label
           htmlFor={inputId}
-          className="font-display text-sm font-semibold"
+          className="font-sans text-sm font-bold"
           style={{ color: 'var(--ink)' }}
         >
           {label}
@@ -113,7 +113,7 @@ export function JellyTextarea({
       {label && (
         <label
           htmlFor={textareaId}
-          className="font-display text-sm font-semibold"
+          className="font-sans text-sm font-bold"
           style={{ color: 'var(--ink)' }}
         >
           {label}

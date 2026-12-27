@@ -12,7 +12,7 @@ import {
   generateCodeExports,
 } from '../src/utils/flavorEngine.js';
 
-test('exposes all 5 canonical Jellyism flavors', () => {
+test('exposes all 5 canonical Jellyism flavors with Jellico color quartets and no emoji slop', () => {
   assert.equal(FLAVOR_LIST.length, 5);
   assert.deepEqual(
     Object.keys(FLAVORS).sort(),
@@ -20,9 +20,17 @@ test('exposes all 5 canonical Jellyism flavors', () => {
   );
   for (const flavor of FLAVOR_LIST) {
     assert.match(flavor.fill, /^#[0-9a-f]{6}$/i);
-    assert.ok(flavor.emoji.length > 0);
+    assert.match(flavor.milk, /^#[0-9a-f]{6}$/i);
+    assert.match(flavor.ink, /^#[0-9a-f]{6}$/i);
+    assert.match(flavor.light, /^#[0-9a-f]{6}$/i);
+    assert.match(flavor.deep, /^#[0-9a-f]{6}$/i);
+    assert.equal(flavor.emoji, undefined);
     assert.ok(flavor.name.length > 0);
   }
+});
+
+test('uses toned-down default satin gloss of 42', () => {
+  assert.equal(DEFAULT_CONFIG.gloss, 42);
 });
 
 test('normalizes shorthand and invalid hex colors safely', () => {
@@ -39,7 +47,7 @@ test('mixHex interpolates cleanly between colors', () => {
 
 test('contrastRatio returns 21 for pure black vs pure white', () => {
   assert.equal(contrastRatio('#000000', '#ffffff'), 21);
-  assert.equal(contrastRatio('#ff4d94', '#ff4d94'), 1);
+  assert.equal(contrastRatio('#ef1f52', '#ef1f52'), 1);
 });
 
 test('deriveFlavorTokens computes readable label contrast for every preset', () => {
@@ -64,25 +72,26 @@ test('deriveFlavorTokens triggers warnings on extreme wobble and low translucenc
   assert.ok(tokens.warnings.includes(WARNING_MESSAGES.veryClear));
 });
 
-test('generateCodeExports emits valid cssVars, vanillaCss, tailwindTheme, and json', () => {
+test('generateCodeExports emits valid cssVars, vanillaCss, tailwindTheme, and json with --jelly-boing', () => {
   const out = generateCodeExports({
-    fill: '#3b9eff',
-    secondary: '#7c6bff',
+    fill: '#0b7df0',
+    secondary: '#6b63ff',
     radius: 26,
-    gloss: 90,
-    translucency: 80,
+    gloss: 42,
+    translucency: 82,
     wobble: 120,
     speed: 'wobbly',
   });
 
-  assert.match(out.cssVars, /--jelly-primary:\s*#3b9eff;/);
+  assert.match(out.cssVars, /--jelly-primary:\s*#0b7df0;/);
   assert.match(out.cssVars, /--jelly-radius:\s*26px;/);
+  assert.match(out.cssVars, /--jelly-boing:\s*linear\(/);
   assert.match(out.vanillaCss, /\.jelly-button\s*\{/);
-  assert.match(out.vanillaCss, /@keyframes jelly-jiggle/);
-  assert.match(out.tailwindTheme, /@theme\s*\{/);
+  assert.match(out.vanillaCss, /var\(--jelly-boing\)/);
+  assert.match(out.tailwindTheme, /Bagel Fat One/);
 
   const parsed = JSON.parse(out.json);
-  assert.equal(parsed.flavor.fill, '#3b9eff');
+  assert.equal(parsed.flavor.fill, '#0b7df0');
   assert.equal(parsed.motion.preset, 'wobbly');
   assert.equal(parsed.material.radiusPx, 26);
 });

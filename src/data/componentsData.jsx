@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Bell, Heart, Mail, Search, Sparkles, Star, Wand2 } from 'lucide-react';
+import { Bell, Droplets, Heart, Mail, Search, Sparkles, Star, Wand2 } from 'lucide-react';
+import { JellyDropIcon } from '../components/JellyDropIcon.jsx';
 import {
   JellyAccordion,
   JellyAlert,
@@ -29,7 +30,7 @@ function DialogDemo() {
       <JellyDialog
         open={open}
         onClose={() => setOpen(false)}
-        title="Sweet Confirmation 🍓"
+        title="Sweet Confirmation"
         description="Frosted glass backdrop + bouncy modal surface that opens with spring physics."
         footer={
           <>
@@ -61,7 +62,7 @@ function ToastDemo() {
         onClick={() =>
           showToast({
             tone: 'success',
-            title: 'Saved to jar! ✨',
+            title: 'Saved to jar!',
             description: 'Your strawberry tokens are freshly chilled.',
           })
         }
@@ -74,7 +75,7 @@ function ToastDemo() {
         onClick={() =>
           showToast({
             tone: 'info',
-            title: 'New flavor unlocked 🫐',
+            title: 'New flavor unlocked',
             description: 'Try Blueberry Soda in the header swatch bar!',
           })
         }
@@ -225,10 +226,10 @@ export const COMPONENTS_DATA = [
     ),
     VariantsComponent: () => (
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <JellyButton size="sm" flavor="strawberry">🍓 Small</JellyButton>
-        <JellyButton size="md" flavor="matcha">🍵 Medium</JellyButton>
-        <JellyButton size="lg" flavor="blueberry" magnetic>🫐 Large Tilt</JellyButton>
-        <JellyButton flavor="peach">🍑 Peach</JellyButton>
+        <JellyButton size="sm" flavor="strawberry"><JellyDropIcon flavor="strawberry" size="xs" bouncy={false} /> Small</JellyButton>
+        <JellyButton size="md" flavor="matcha"><JellyDropIcon flavor="matcha" size="xs" bouncy={false} /> Medium</JellyButton>
+        <JellyButton size="lg" flavor="blueberry" magnetic><JellyDropIcon flavor="blueberry" size="xs" bouncy={false} /> Large Tilt</JellyButton>
+        <JellyButton flavor="peach"><JellyDropIcon flavor="peach" size="xs" bouncy={false} /> Peach</JellyButton>
         <JellyButton flavor="grape" disabled>Disabled</JellyButton>
       </div>
     ),
@@ -278,7 +279,7 @@ export function Demo() {
             Glass + Magnetic
           </p>
           <h4 className="mt-1 mb-2 font-display text-xl font-bold" style={{ color: 'var(--ink)' }}>
-            Tilt my gloss ✨
+            Tilt my gloss
           </h4>
           <p className="m-0 text-sm" style={{ color: 'var(--ink-muted)' }}>
             Move your cursor across this card to feel the soft 3D magnetic tilt and specular spotlight.
@@ -286,7 +287,7 @@ export function Demo() {
         </JellyCard>
         <JellyCard variant="juicy" flavor="blueberry" magnetic interactive>
           <p className="m-0 font-mono text-[11px] font-bold uppercase opacity-80">Juicy Card</p>
-          <h4 className="mt-1 mb-2 font-display text-xl font-bold">Ramune Pop 🫐</h4>
+          <h4 className="mt-1 mb-2 font-display text-xl font-normal">Ramune Pop</h4>
           <p className="m-0 text-sm opacity-90">
             Rich translucent fruit tint with inner glow and glossy pill highlight.
           </p>
@@ -625,10 +626,10 @@ showToast({
     ],
     PreviewComponent: () => (
       <div className="flex flex-wrap items-center justify-center gap-4 py-4">
-        <JellyTooltip content="Boing from the top! ✨" placement="top">
+        <JellyTooltip content="Boing from the top!" placement="top">
           <JellyButton size="sm" variant="soda">Top</JellyButton>
         </JellyTooltip>
-        <JellyTooltip content="Pop below! 🍓" placement="bottom">
+        <JellyTooltip content="Pop below!" placement="bottom">
           <JellyButton size="sm" variant="soda">Bottom</JellyButton>
         </JellyTooltip>
         <JellyTooltip content="Left squish!" placement="left">
@@ -644,11 +645,11 @@ showToast({
         <JellyBadge dot>Hover or focus me</JellyBadge>
       </JellyTooltip>
     ),
-    reactCode: `<JellyTooltip content="Boing! ✨" placement="top">
+    reactCode: `<JellyTooltip content="Boing!" placement="top">
   <JellyButton size="sm">Hover me</JellyButton>
 </JellyTooltip>`,
     htmlCssCode: `<span role="tooltip" class="animate-jelly-bounce-in rounded-full px-3.5 py-1.5 shadow-lg">
-  Boing! ✨
+  Boing!
 </span>`,
     propsTable: [
       { prop: 'content', type: 'ReactNode', default: 'undefined', description: 'Tooltip bubble message.' },
@@ -730,30 +731,30 @@ showToast({
           <JellyProgress label="Fizz Charge" value={45} flavor="blueberry" size="sm" />
         </div>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <JellyAvatar emoji="🍓" flavor="strawberry" size="lg" status="online" />
+          <JellyAvatar icon={<JellyDropIcon flavor="strawberry" size="md" bouncy={false} />} flavor="strawberry" size="lg" status="online" />
           <JellyAvatar initials="ML" flavor="matcha" size="md" status="away" />
-          <JellyAvatar emoji="🫐" flavor="blueberry" size="md" status="online" />
+          <JellyAvatar icon={<JellyDropIcon flavor="blueberry" size="sm" bouncy={false} />} flavor="blueberry" size="md" status="online" />
           <JellyAvatar initials="PM" flavor="peach" size="md" status="busy" />
-          <JellyAvatar emoji="🍇" flavor="grape" size="sm" />
+          <JellyAvatar initials="GG" flavor="grape" size="sm" />
         </div>
       </div>
     ),
     VariantsComponent: () => (
       <div className="flex items-center gap-3">
-        <JellyAvatar emoji="✨" size="sm" />
-        <JellyAvatar emoji="🍮" flavor="peach" size="md" />
-        <JellyAvatar emoji="🫧" flavor="blueberry" size="lg" />
+        <JellyAvatar icon={<Sparkles size={15} />} size="sm" />
+        <JellyAvatar icon={<Droplets size={18} />} flavor="peach" size="md" />
+        <JellyAvatar icon={<JellyDropIcon flavor="blueberry" size="md" bouncy={false} />} flavor="blueberry" size="lg" />
       </div>
     ),
     reactCode: `<JellyProgress label="Sugar Level" value={84} size="lg" />
-<JellyAvatar emoji="🍓" flavor="strawberry" size="lg" status="online" />`,
+<JellyAvatar initials="SB" flavor="strawberry" size="lg" status="online" />`,
     htmlCssCode: `<div role="progressbar" aria-valuenow="84" class="jelly-mold h-5 w-full rounded-full overflow-hidden">
   <div class="h-full rounded-full" style="width:84%; background:var(--jelly-primary)"></div>
 </div>`,
     propsTable: [
       { prop: 'value / max', type: 'number (Progress)', default: '60 / 100', description: 'Fill amount.' },
       { prop: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Bar height or avatar box size.' },
-      { prop: 'initials / emoji', type: 'string (Avatar)', default: "'JL'", description: 'Avatar center content.' },
+      { prop: 'initials / icon', type: 'string / ReactNode (Avatar)', default: "'JL'", description: 'Avatar center content.' },
       { prop: 'status', type: "'online' | 'away' | 'busy'", default: 'undefined', description: 'Optional corner status droplet.' },
     ],
   },

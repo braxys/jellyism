@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
+import { useJellyBounce } from '../../hooks/useJellyBounce.js';
 
 export function JellyDialog({
   open,
@@ -11,6 +12,11 @@ export function JellyDialog({
   footer,
   maxWidth = '480px',
 }) {
+  const { bounceClass, triggerBounce } = useJellyBounce({
+    ignoreInteractiveChildren: true,
+    durationMs: 620,
+  });
+
   useEffect(() => {
     if (!open) return undefined;
     const handleKey = (e) => {
@@ -45,9 +51,10 @@ export function JellyDialog({
         }}
       />
 
-      {/* Bouncy glossy modal card */}
+      {/* Bouncy satin modal card */}
       <div
-        className="animate-jelly-bounce-in jelly-glass relative z-10 w-full overflow-hidden p-6 sm:p-7"
+        onClick={triggerBounce}
+        className={`animate-jelly-bounce-in jelly-glass relative z-10 w-full overflow-hidden p-6 sm:p-7 ${bounceClass}`}
         style={{
           maxWidth,
           background: 'var(--glass-bg-strong)',

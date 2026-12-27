@@ -1,5 +1,6 @@
 import React from 'react';
 import { FLAVORS } from '../../utils/flavorEngine.js';
+import { useJellyBounce } from '../../hooks/useJellyBounce.js';
 
 export function JellyProgress({
   value = 60,
@@ -10,6 +11,7 @@ export function JellyProgress({
   flavor,
   className = '',
 }) {
+  const { bounceClass, triggerBounce } = useJellyBounce({ durationMs: 620 });
   const pct = Math.min(100, Math.max(0, Math.round((value / max) * 100)));
   const preset = flavor && FLAVORS[flavor] ? FLAVORS[flavor] : null;
   const heightClass = size === 'sm' ? 'h-3' : size === 'lg' ? 'h-7' : 'h-5';
@@ -28,7 +30,7 @@ export function JellyProgress({
       {(label || showPercent) && (
         <div className="flex items-center justify-between gap-2 text-xs font-bold">
           {label ? (
-            <span className="font-display text-sm" style={{ color: 'var(--ink)' }}>
+            <span className="font-sans text-sm font-bold" style={{ color: 'var(--ink)' }}>
               {label}
             </span>
           ) : (
@@ -46,7 +48,8 @@ export function JellyProgress({
         aria-valuenow={pct}
         aria-valuemin={0}
         aria-valuemax={100}
-        className={`jelly-mold relative w-full overflow-hidden rounded-full ${heightClass}`}
+        onClick={triggerBounce}
+        className={`jelly-mold relative w-full cursor-pointer overflow-hidden rounded-full ${heightClass} ${bounceClass}`}
         style={{ borderRadius: 999 }}
       >
         <div
@@ -55,19 +58,19 @@ export function JellyProgress({
             width: `${pct}%`,
             background:
               'linear-gradient(90deg, var(--jelly-light) 0%, var(--jelly-primary) 65%, var(--jelly-deep) 100%)',
-            boxShadow: 'inset 0 2px 3px rgba(255,255,255,0.68), inset 0 -3px 6px rgba(0,0,0,0.12)',
-            transitionTimingFunction: 'var(--jelly-spring)',
+            boxShadow: 'inset 0 1.5px 2px rgba(255,255,255,0.42), inset 0 -3px 6px rgba(0,0,0,0.1)',
+            transitionTimingFunction: 'var(--jelly-boing)',
           }}
         >
-          {/* Gloss top strip */}
+          {/* Soft subtle top highlight */}
           <span
             aria-hidden="true"
-            className="absolute top-[2px] right-2 left-2 h-[35%] rounded-full bg-white/55"
+            className="absolute top-[2px] right-2 left-2 h-[26%] rounded-full bg-white/30"
           />
-          {/* Shimmer sweep */}
+          {/* Subtle shimmer sweep */}
           <span
             aria-hidden="true"
-            className="animate-jelly-shimmer absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+            className="animate-jelly-shimmer absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/25 to-transparent"
           />
         </div>
       </div>
@@ -83,12 +86,18 @@ const AVATAR_SIZES = {
 
 export function JellyAvatar({
   initials = 'JL',
-  emoji,
+  icon,
   flavor,
   size = 'md',
   status,
   className = '',
 }) {
+  const { bounceClass, triggerBounce } = useJellyBounce({
+    pop: true,
+    popCount: 5,
+    durationMs: 650,
+  });
+
   const preset = flavor && FLAVORS[flavor] ? FLAVORS[flavor] : null;
   const flavorVars = preset
     ? {
@@ -97,7 +106,7 @@ export function JellyAvatar({
         '--jelly-deep': preset.deep,
         '--jelly-glow': preset.glow,
         '--jelly-on-primary': preset.label,
-        '--jelly-shadow': `${preset.fill}4d`,
+        '--jelly-shadow': `${preset.fill}3d`,
       }
     : {};
 
@@ -111,18 +120,24 @@ export function JellyAvatar({
           : null;
 
   return (
-    <span className={`relative inline-flex ${className}`} style={flavorVars}>
+    <span
+      onClick={triggerBounce}
+      className={`relative inline-flex cursor-pointer ${bounceClass} ${className}`}
+      style={flavorVars}
+    >
       <span
-        className={`jelly-surface jelly-hover-wobble inline-flex items-center justify-center font-display font-bold ${
+        className={`jelly-surface jelly-hover-wobble inline-flex items-center justify-center font-display font-normal ${
           AVATAR_SIZES[size] || AVATAR_SIZES.md
         }`}
         style={{
           borderRadius: '34%',
           boxShadow:
-            'inset 0 2px 3px rgba(255,255,255,0.82), inset 0 -6px 10px color-mix(in srgb, var(--jelly-glow) 55%, transparent), 0 4px 12px var(--jelly-shadow)',
+            'inset 0 1.5px 2px rgba(255,255,255,0.48), inset 0 -6px 10px color-mix(in srgb, var(--jelly-glow) 36%, transparent), 0 4px 12px var(--jelly-shadow)',
         }}
       >
-        <span className="jelly-content">{emoji || initials}</span>
+        <span className="jelly-content inline-flex items-center justify-center">
+          {icon || initials}
+        </span>
       </span>
       {statusColor && (
         <span

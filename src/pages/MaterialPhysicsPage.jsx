@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { SPEED_LIST } from '../utils/flavorEngine.js';
+import { JellyText } from '../components/JellyText.jsx';
 import { JellyBadge, JellyCard } from '../components/jelly/index.js';
 
 export function MaterialPhysicsPage() {
@@ -9,8 +10,8 @@ export function MaterialPhysicsPage() {
     <div className="grid gap-8">
       <header className="grid gap-3">
         <JellyBadge size="sm" flavor="matcha" className="w-fit">Motion Grammar</JellyBadge>
-        <h1 className="m-0 font-display text-4xl font-bold sm:text-5xl" style={{ color: 'var(--ink)' }}>
-          Material &amp; Physics
+        <h1 className="m-0 font-display text-4xl font-normal sm:text-5xl" style={{ color: 'var(--ink)' }}>
+          <JellyText text="Material & Physics" />
         </h1>
         <p className="m-0 max-w-2xl text-base font-medium" style={{ color: 'var(--ink-muted)' }}>
           Great jelly motion feels elastic, not sluggish. Press and release each cube below to

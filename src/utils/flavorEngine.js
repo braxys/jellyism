@@ -1,68 +1,91 @@
+export const JELLY_BOING_CURVE =
+  'linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1)';
+
 export const FLAVORS = {
   strawberry: {
     id: 'strawberry',
     name: 'Strawberry Pop',
     shortName: 'Strawberry',
-    emoji: '🍓',
-    fill: '#ff4d94',
-    light: '#ffa3c7',
-    deep: '#cc1d65',
-    glow: '#ffd4e5',
-    secondary: '#ff8e53',
-    label: '#2a0919',
-    description: 'Sweet glossy pink berry with warm coral bounce.',
+    fill: '#e0174a',
+    light: '#ff9fb2',
+    deep: '#aa0e36',
+    glow: '#ffd4de',
+    secondary: '#ff8a5b',
+    milk: '#fff4f5',
+    ink: '#57061f',
+    word: '#fff1f3',
+    darkCanvas: '#1c0a14',
+    darkInk: '#fff2f5',
+    label: '#ffffff',
+    description: 'Cherry-milk strawberry gel with velvet warmth and soft cherry rim.',
   },
   matcha: {
     id: 'matcha',
     name: 'Matcha Lime',
     shortName: 'Matcha',
-    emoji: '🍵',
-    fill: '#8be04e',
-    light: '#ccf79c',
-    deep: '#4ea31d',
-    glow: '#e9ffca',
-    secondary: '#34d399',
-    label: '#172e05',
-    description: 'Zesty green jelly inspired by melon soda & matcha mochi.',
+    fill: '#4fa800',
+    light: '#b4e356',
+    deep: '#337500',
+    glow: '#dff8a8',
+    secondary: '#18b68c',
+    milk: '#f8ffe6',
+    ink: '#1d3d00',
+    word: '#f8ffe6',
+    darkCanvas: '#0e1908',
+    darkInk: '#f4ffe3',
+    label: '#142900',
+    description: 'Calm botanical matcha jelly paired with soft yuzu milk.',
   },
   blueberry: {
     id: 'blueberry',
     name: 'Blueberry Soda',
     shortName: 'Blueberry',
-    emoji: '🫐',
-    fill: '#3b9eff',
-    light: '#9ed2ff',
-    deep: '#1562d1',
-    glow: '#d4eeff',
-    secondary: '#7c6bff',
-    label: '#071d3d',
-    description: 'Fizzy sky-blue gel with dreamy ramune clarity.',
+    fill: '#0b7df0',
+    light: '#8ec5ff',
+    deep: '#0756b0',
+    glow: '#cbe5ff',
+    secondary: '#6b63ff',
+    milk: '#f1f8ff',
+    ink: '#052a55',
+    word: '#f1f8ff',
+    darkCanvas: '#081224',
+    darkInk: '#eef6ff',
+    label: '#041d3c',
+    description: 'Clear sky ramune jelly tinted with cool milk-blue calm.',
   },
   peach: {
     id: 'peach',
     name: 'Peach Mango',
     shortName: 'Peach',
-    emoji: '🍑',
-    fill: '#ff9466',
-    light: '#ffd0b5',
-    deep: '#d6552a',
-    glow: '#ffe8d9',
-    secondary: '#ffcc4d',
-    label: '#381104',
-    description: 'Juicy pastel sunset pudding with sunny highlights.',
+    fill: '#f76a00',
+    light: '#ffb066',
+    deep: '#c44d00',
+    glow: '#ffe0c2',
+    secondary: '#ef3f71',
+    milk: '#fff5ea',
+    ink: '#571d00',
+    word: '#fff5ea',
+    darkCanvas: '#1f0e07',
+    darkInk: '#fff4ea',
+    label: '#2d0e00',
+    description: 'Warm tangerine custard with plush apricot milk backdrop.',
   },
   grape: {
     id: 'grape',
     name: 'Grape Gummy',
     shortName: 'Grape',
-    emoji: '🍇',
-    fill: '#a855f7',
-    light: '#dcb5ff',
-    deep: '#6b21c4',
-    glow: '#f1ddff',
-    secondary: '#f472b6',
+    fill: '#8f35e6',
+    light: '#c9a2ff',
+    deep: '#631bb0',
+    glow: '#e8d4ff',
+    secondary: '#ec4899',
+    milk: '#f8f2ff',
+    ink: '#2f0c5e',
+    word: '#f8f2ff',
+    darkCanvas: '#160b26',
+    darkInk: '#f6efff',
     label: '#ffffff',
-    description: 'Plump candy violet with electric magenta sheen.',
+    description: 'Velvet violet gummy with subtle orchid depth.',
   },
 };
 
@@ -73,36 +96,36 @@ export const SPEED_PRESETS = {
     id: 'snappy',
     label: 'Snappy',
     pressMs: 70,
-    releaseMs: 320,
-    wobbleScale: 0.75,
+    releaseMs: 360,
+    wobbleScale: 0.78,
     curve: 'cubic-bezier(0.22, 1.45, 0.36, 1)',
     description: 'Crisp and fast for frequent toolbar controls.',
   },
   bouncy: {
     id: 'bouncy',
     label: 'Bouncy',
-    pressMs: 95,
-    releaseMs: 520,
+    pressMs: 85,
+    releaseMs: 680,
     wobbleScale: 1.0,
-    curve: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-    description: 'The signature Jellyism spring-back feel.',
+    curve: JELLY_BOING_CURVE,
+    description: 'The signature Jellico-inspired damped spring boing.',
   },
   wobbly: {
     id: 'wobbly',
     label: 'Wobbly',
-    pressMs: 115,
-    releaseMs: 680,
-    wobbleScale: 1.35,
-    curve: 'cubic-bezier(0.18, 1.78, 0.32, 1)',
-    description: 'Extra gelatinous! Fun for hero buttons & toys.',
+    pressMs: 110,
+    releaseMs: 760,
+    wobbleScale: 1.32,
+    curve: JELLY_BOING_CURVE,
+    description: 'Extra gelatinous oscillation for hero toys.',
   },
   pudding: {
     id: 'pudding',
     label: 'Pudding',
-    pressMs: 150,
-    releaseMs: 820,
+    pressMs: 140,
+    releaseMs: 900,
     wobbleScale: 1.5,
-    curve: 'cubic-bezier(0.14, 1.85, 0.28, 1)',
+    curve: JELLY_BOING_CURVE,
     description: 'Slow, silky, jiggly dessert physics.',
   },
 };
@@ -113,8 +136,8 @@ export const DEFAULT_CONFIG = {
   flavor: 'strawberry',
   fill: FLAVORS.strawberry.fill,
   secondary: FLAVORS.strawberry.secondary,
-  radius: 22,
-  gloss: 82,
+  radius: 24,
+  gloss: 42,
   translucency: 82,
   wobble: 100,
   speed: 'bouncy',
@@ -205,8 +228,14 @@ export function deriveFlavorTokens(rawConfig = {}) {
   const light = presetMatch ? presetMatch.light : mixHex(fill, '#ffffff', 0.42);
   const deep = presetMatch ? presetMatch.deep : mixHex(fill, '#180521', 0.28);
   const glow = presetMatch ? presetMatch.glow : mixHex(fill, '#ffffff', 0.68);
-  const shadow = hexToRgba(fill, 0.36);
-  const tint = hexToRgba(fill, 0.15);
+  const milk = presetMatch ? presetMatch.milk : mixHex(fill, '#fff9fb', 0.92);
+  const ink = presetMatch ? presetMatch.ink : mixHex(fill, '#180521', 0.68);
+  const word = presetMatch ? presetMatch.word : '#fff6f8';
+  const darkCanvas = presetMatch ? presetMatch.darkCanvas : mixHex(fill, '#0c0616', 0.88);
+  const darkInk = presetMatch ? presetMatch.darkInk : '#fff4f8';
+
+  const shadow = hexToRgba(fill, 0.26);
+  const tint = hexToRgba(fill, 0.13);
 
   const darkContrast = contrastRatio(DARK_INK, fill);
   const whiteContrast = contrastRatio(WHITE_INK, fill);
@@ -228,6 +257,11 @@ export function deriveFlavorTokens(rawConfig = {}) {
     light,
     deep,
     glow,
+    milk,
+    ink,
+    word,
+    darkCanvas,
+    darkInk,
     shadow,
     tint,
     label,
@@ -255,6 +289,8 @@ export function generateCodeExports(rawConfig = {}) {
   const t = deriveFlavorTokens(rawConfig);
 
   const cssVars = `:root {
+  --canvas: ${t.milk};
+  --ink: ${t.ink};
   --jelly-primary: ${t.fill};
   --jelly-light: ${t.light};
   --jelly-deep: ${t.deep};
@@ -269,7 +305,7 @@ export function generateCodeExports(rawConfig = {}) {
   --jelly-wobble: ${t.wobbleFactor};
   --jelly-press-ms: ${t.pressMs}ms;
   --jelly-release-ms: ${t.releaseMs}ms;
-  --jelly-spring: ${t.curve};
+  --jelly-boing: ${JELLY_BOING_CURVE};
 }`;
 
   const vanillaCss = `.jelly-button {
@@ -278,76 +314,72 @@ export function generateCodeExports(rawConfig = {}) {
   align-items: center;
   justify-content: center;
   padding: 0.85rem 1.75rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border: 1.5px solid color-mix(in srgb, ${t.fill} 28%, rgba(255, 255, 255, 0.54));
   border-radius: ${t.radius}px;
   background: linear-gradient(
     155deg,
-    ${hexToRgba(t.light, t.translucencyDecimal)} 0%,
-    ${hexToRgba(t.fill, t.translucencyDecimal * 0.94)} 52%,
-    ${hexToRgba(t.deep, t.translucencyDecimal)} 100%
+    ${hexToRgba(t.light, t.translucencyDecimal * 0.96)} 0%,
+    ${hexToRgba(t.fill, t.translucencyDecimal * 0.9)} 54%,
+    ${hexToRgba(t.deep, t.translucencyDecimal * 0.95)} 100%
   );
   color: ${t.label};
-  font-weight: 700;
-  backdrop-filter: blur(14px) saturate(1.65);
+  font-weight: 600;
+  backdrop-filter: blur(12px) saturate(1.4);
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.78),
-    inset 0 -9px 16px ${hexToRgba(t.glow, 0.6)},
-    0 5px 0 ${hexToRgba(t.deep, 0.78)},
-    0 12px 26px -4px ${t.shadow};
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.44),
+    inset 0 -8px 14px ${hexToRgba(t.glow, 0.36)},
+    0 4px 0 ${hexToRgba(t.deep, 0.68)},
+    0 10px 22px -6px ${t.shadow};
   cursor: pointer;
   overflow: hidden;
-  transition: transform ${t.releaseMs}ms ${t.curve}, box-shadow 200ms ease;
+  transition: transform ${t.releaseMs}ms var(--jelly-boing), box-shadow 200ms ease;
 }
 
 .jelly-button::before {
   content: '';
   position: absolute;
-  top: 5px;
-  left: 12%;
-  width: 56%;
-  height: 30%;
+  top: 4px;
+  left: 14%;
+  width: 42%;
+  height: 16%;
+  max-height: 7px;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, ${t.glossDecimal}), rgba(255, 255, 255, 0.1));
+  background: linear-gradient(180deg, rgba(255, 255, 255, ${(t.glossDecimal * 0.72).toFixed(2)}), transparent);
+  filter: blur(0.6px);
   pointer-events: none;
 }
 
 .jelly-button:hover {
-  animation: jelly-jiggle 580ms ease;
+  animation: jelly-jiggle 620ms ease;
 }
 
 .jelly-button:active {
   transform: translateY(3px) scale(${t.squishX}, ${t.squishY});
   transition-duration: ${t.pressMs}ms;
-}
-
-@keyframes jelly-jiggle {
-  0%, 100% { transform: scale(1, 1); }
-  25% { transform: scale(${t.squishX}, ${t.squishY}); }
-  55% { transform: scale(0.95, 1.06); }
-  78% { transform: scale(1.03, 0.97); }
 }`;
 
   const tailwindTheme = `/* Tailwind v4 theme snippet — paste inside your main CSS */
 @theme {
+  --font-display: 'Bagel Fat One', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
   --color-jelly: ${t.fill};
+  --color-jelly-milk: ${t.milk};
+  --color-jelly-ink: ${t.ink};
   --color-jelly-light: ${t.light};
   --color-jelly-deep: ${t.deep};
   --color-jelly-glow: ${t.glow};
   --color-jelly-secondary: ${t.secondary};
   --radius-jelly: ${t.radius}px;
-  --ease-jelly-spring: ${t.curve};
-}
-
-/* Usage */
-/* <button class="rounded-[var(--radius-jelly)] bg-jelly text-[${t.label}] shadow-lg jelly-surface jelly-hover-wobble">
-     Squish me!
-   </button> */`;
+  --ease-jelly-boing: ${JELLY_BOING_CURVE};
+}`;
 
   const json = JSON.stringify(
     {
       name: 'Jellyism Flavor Tokens',
-      version: '2.0',
+      version: '2.1',
       flavor: {
+        milk: t.milk,
+        ink: t.ink,
         fill: t.fill,
         light: t.light,
         deep: t.deep,

@@ -9,6 +9,8 @@ import {
 } from '../utils/flavorEngine.js';
 import { useJelly } from '../context/JellyContext.jsx';
 import { JellyMascot } from '../components/JellyMascot.jsx';
+import { JellyDropIcon } from '../components/JellyDropIcon.jsx';
+import { JellyText } from '../components/JellyText.jsx';
 import {
   JellyBadge,
   JellyButton,
@@ -37,12 +39,12 @@ export function FlavorCustomizerPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="grid gap-2">
           <JellyBadge size="sm" dot className="w-fit">Live Theme Studio</JellyBadge>
-          <h1 className="m-0 font-display text-4xl font-bold sm:text-5xl" style={{ color: 'var(--ink)' }}>
-            Flavor Customizer
+          <h1 className="m-0 font-display text-4xl font-normal sm:text-5xl" style={{ color: 'var(--ink)' }}>
+            <JellyText text="Flavor Customizer" />
           </h1>
           <p className="m-0 max-w-2xl text-base font-medium" style={{ color: 'var(--ink-muted)' }}>
-            Every slider updates the <strong>entire Jellyism website live</strong>! Dial in your
-            dream flavor, gloss, translucency, and bounce — then copy CSS or Tailwind tokens.
+            Every flavor shifts the entire milk canvas, ink tone, and jelly gel smoothly — just
+            like Jellico. Dial in your gloss, translucency, and bounce below!
           </p>
         </div>
         <JellyButton size="sm" variant="outline" onClick={handleReset}>
@@ -50,12 +52,13 @@ export function FlavorCustomizerPage() {
         </JellyButton>
       </header>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.02fr_0.98fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
         {/* Controls */}
-        <JellyCard className="grid gap-6">
+        <JellyCard className="min-w-0">
+          <div className="grid min-w-0 gap-6">
           {/* Presets */}
           <div className="grid gap-2.5">
-            <span className="font-display text-sm font-bold" style={{ color: 'var(--ink)' }}>
+            <span className="font-sans text-sm font-bold" style={{ color: 'var(--ink)' }}>
               Fruit Flavor Presets
             </span>
             <div className="flex flex-wrap gap-2">
@@ -66,16 +69,16 @@ export function FlavorCustomizerPage() {
                     key={f.id}
                     type="button"
                     onClick={() => setFlavor(f.id)}
-                    className={`jelly-hover-wobble inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-3.5 py-2 font-display text-xs font-bold transition ${
+                    className={`jelly-hover-wobble inline-flex cursor-pointer items-center gap-2 rounded-full border-2 px-3.5 py-2 font-sans text-xs font-bold transition ${
                       active ? 'scale-105 shadow-md' : 'opacity-85 hover:opacity-100'
                     }`}
                     style={{
                       background: f.fill,
                       color: f.label,
-                      borderColor: active ? 'var(--ink)' : 'rgba(255,255,255,0.8)',
+                      borderColor: active ? 'var(--ink)' : 'rgba(255,255,255,0.65)',
                     }}
                   >
-                    <span>{f.emoji}</span>
+                    <JellyDropIcon flavor={f.id} size="xs" bouncy={false} />
                     <span>{f.shortName}</span>
                   </button>
                 );
@@ -84,35 +87,35 @@ export function FlavorCustomizerPage() {
           </div>
 
           {/* Custom Color Picker */}
-          <div className="grid grid-cols-2 gap-4">
-            <label className="grid gap-1.5">
-              <span className="font-display text-xs font-bold" style={{ color: 'var(--ink)' }}>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="min-w-0 grid gap-1.5">
+              <span className="font-sans text-xs font-bold" style={{ color: 'var(--ink)' }}>
                 Primary Fill
               </span>
-              <div className="jelly-mold flex items-center gap-2 px-3 py-2">
+              <div className="jelly-mold flex min-w-0 items-center gap-2 px-3 py-2">
                 <input
                   type="color"
                   value={tokens.fill}
                   onChange={(e) => updateConfig({ fill: e.target.value })}
-                  className="h-7 w-9 cursor-pointer border-0 bg-transparent p-0"
+                  className="h-7 w-9 shrink-0 cursor-pointer border-0 bg-transparent p-0"
                 />
-                <span className="font-mono text-xs font-semibold" style={{ color: 'var(--ink)' }}>
+                <span className="truncate font-mono text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                   {tokens.fill}
                 </span>
               </div>
             </label>
-            <label className="grid gap-1.5">
-              <span className="font-display text-xs font-bold" style={{ color: 'var(--ink)' }}>
+            <label className="min-w-0 grid gap-1.5">
+              <span className="font-sans text-xs font-bold" style={{ color: 'var(--ink)' }}>
                 Secondary Glow
               </span>
-              <div className="jelly-mold flex items-center gap-2 px-3 py-2">
+              <div className="jelly-mold flex min-w-0 items-center gap-2 px-3 py-2">
                 <input
                   type="color"
                   value={tokens.secondary}
                   onChange={(e) => updateConfig({ secondary: e.target.value })}
-                  className="h-7 w-9 cursor-pointer border-0 bg-transparent p-0"
+                  className="h-7 w-9 shrink-0 cursor-pointer border-0 bg-transparent p-0"
                 />
-                <span className="font-mono text-xs font-semibold" style={{ color: 'var(--ink)' }}>
+                <span className="truncate font-mono text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                   {tokens.secondary}
                 </span>
               </div>
@@ -130,7 +133,7 @@ export function FlavorCustomizerPage() {
               unit="px"
             />
             <JellySlider
-              label="Specular Gloss Shine"
+              label="Surface Shine (Gloss)"
               min={0}
               max={100}
               value={config.gloss}
@@ -157,7 +160,7 @@ export function FlavorCustomizerPage() {
 
           {/* Speed Pills */}
           <div className="grid gap-2">
-            <span className="font-display text-sm font-bold" style={{ color: 'var(--ink)' }}>
+            <span className="font-sans text-sm font-bold" style={{ color: 'var(--ink)' }}>
               Spring Feel Preset
             </span>
             <div className="flex flex-wrap gap-2">
@@ -187,13 +190,15 @@ export function FlavorCustomizerPage() {
               label="Reduced Motion"
             />
           </div>
+          </div>
         </JellyCard>
 
         {/* Live Preview Stage */}
-        <div className="grid gap-5">
-          <JellyCard className="grid gap-5">
+        <div className="min-w-0 grid content-start gap-5">
+          <JellyCard className="min-w-0">
+          <div className="grid min-w-0 gap-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="m-0 font-display text-xl font-bold" style={{ color: 'var(--ink)' }}>
+              <h2 className="m-0 font-display text-xl font-normal" style={{ color: 'var(--ink)' }}>
                 Live Preview
               </h2>
               <span
@@ -227,7 +232,7 @@ export function FlavorCustomizerPage() {
                 <JellyBadge dot>Live Token</JellyBadge>
               </div>
               <div className="w-full max-w-xs">
-                <JellyProgress label="Juiciness" value={config.gloss} />
+                <JellyProgress label="Soft Shine" value={config.gloss} />
               </div>
               <div className="w-full max-w-xs">
                 <JellyInput placeholder="Test input glow..." />
@@ -252,14 +257,15 @@ export function FlavorCustomizerPage() {
                 ))}
               </ul>
             )}
-          </JellyCard>
+          </div>
+        </JellyCard>
         </div>
       </div>
 
       {/* Export Code Panel */}
       <JellyCard className="grid gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="m-0 font-display text-2xl font-bold" style={{ color: 'var(--ink)' }}>
+          <h2 className="m-0 font-display text-2xl font-normal" style={{ color: 'var(--ink)' }}>
             Export Your Flavor
           </h2>
           <div className="jelly-mold inline-flex flex-wrap gap-1 p-1" style={{ borderRadius: 999 }}>
@@ -273,7 +279,7 @@ export function FlavorCustomizerPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setExportTab(t.id)}
-                className={`cursor-pointer rounded-full border-0 px-3 py-1.5 font-display text-xs font-semibold transition ${
+                className={`cursor-pointer rounded-full border-0 px-3 py-1.5 font-sans text-xs font-bold transition ${
                   exportTab === t.id ? 'jelly-surface' : 'bg-transparent'
                 }`}
                 style={{

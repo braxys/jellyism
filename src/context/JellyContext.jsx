@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
-import { DEFAULT_CONFIG, FLAVORS, deriveFlavorTokens } from '../utils/flavorEngine.js';
+import { DEFAULT_CONFIG, FLAVORS, deriveFlavorTokens, hexToRgba, mixHex } from '../utils/flavorEngine.js';
 
 const JellyContext = createContext(null);
-const STORAGE_KEY = 'jellyism-v2-prefs';
+const STORAGE_KEY = 'jellyism-v2-1-prefs';
 
 function loadSaved() {
   if (typeof window === 'undefined') return {};
@@ -67,6 +67,20 @@ export function JellyProvider({ children }) {
     root.setAttribute('data-theme', theme);
     root.setAttribute('data-flavor', flavor);
     root.setAttribute('data-reduced-motion', String(Boolean(config.reducedMotion)));
+
+    const isDark = theme === 'dark';
+    const canvas = isDark ? tokens.darkCanvas : tokens.milk;
+    const ink = isDark ? tokens.darkInk : tokens.ink;
+    const inkMuted = isDark ? mixHex(tokens.darkInk, tokens.darkCanvas, 0.28) : mixHex(tokens.ink, tokens.milk, 0.3);
+    const inkSubtle = isDark ? mixHex(tokens.darkInk, tokens.darkCanvas, 0.45) : mixHex(tokens.ink, tokens.milk, 0.48);
+
+    root.style.setProperty('--canvas', canvas);
+    root.style.setProperty('--canvas-2', isDark ? mixHex(canvas, tokens.fill, 0.1) : mixHex(canvas, tokens.light, 0.18));
+    root.style.setProperty('--canvas-dot', hexToRgba(tokens.fill, isDark ? 0.14 : 0.13));
+    root.style.setProperty('--ink', ink);
+    root.style.setProperty('--ink-muted', inkMuted);
+    root.style.setProperty('--ink-subtle', inkSubtle);
+    root.style.setProperty('--word', tokens.word);
 
     root.style.setProperty('--jelly-primary', tokens.fill);
     root.style.setProperty('--jelly-light', tokens.light);

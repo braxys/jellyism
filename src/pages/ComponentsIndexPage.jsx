@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Search } from 'lucide-react';
 import { COMPONENTS_DATA } from '../data/componentsData.jsx';
+import { JellyText } from '../components/JellyText.jsx';
 import { JellyBadge, JellyCard, JellyInput } from '../components/jelly/index.js';
 
 export function ComponentsIndexPage() {
@@ -22,8 +23,8 @@ export function ComponentsIndexPage() {
     <div className="grid gap-8">
       <header className="grid gap-4">
         <JellyBadge size="sm" dot className="w-fit">12 Components</JellyBadge>
-        <h1 className="m-0 font-display text-4xl font-bold sm:text-5xl" style={{ color: 'var(--ink)' }}>
-          All Components
+        <h1 className="m-0 font-display text-4xl font-normal sm:text-5xl" style={{ color: 'var(--ink)' }}>
+          <JellyText text="All Components" />
         </h1>
         <p className="m-0 max-w-2xl text-base font-medium" style={{ color: 'var(--ink-muted)' }}>
           Browse our canonical translucent Jellyism building blocks. Each page includes a live

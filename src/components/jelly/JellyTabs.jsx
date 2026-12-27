@@ -93,9 +93,9 @@ export function JellyTabs({
                 borderRadius: 999,
                 transition: reducedMotion
                   ? 'none'
-                  : 'transform 460ms var(--jelly-spring), width 360ms var(--jelly-spring)',
+                  : 'transform 540ms var(--jelly-boing), width 460ms var(--jelly-boing)',
                 boxShadow:
-                  'inset 0 2px 3px rgba(255,255,255,0.75), inset 0 -5px 10px color-mix(in srgb, var(--jelly-glow) 55%, transparent), 0 4px 12px -2px var(--jelly-shadow)',
+                  'inset 0 1px 2px rgba(255,255,255,0.44), inset 0 -5px 10px color-mix(in srgb, var(--jelly-glow) 34%, transparent), 0 4px 10px -3px var(--jelly-shadow)',
               }}
             />
           </div>

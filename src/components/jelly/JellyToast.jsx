@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react';
 import { useJelly } from '../../context/JellyContext.jsx';
+import { useJellyBounce } from '../../hooks/useJellyBounce.js';
 import { playPop } from '../../utils/jellySound.js';
 
 const TONES = {
@@ -43,25 +44,30 @@ export function JellyAlert({
 }) {
   const palette = TONES[tone] || TONES.info;
   const Icon = palette.icon;
+  const { bounceClass, triggerBounce } = useJellyBounce({
+    ignoreInteractiveChildren: true,
+    durationMs: 620,
+  });
 
   return (
     <div
       role="status"
-      className={`jelly-glass relative flex items-start gap-3.5 overflow-hidden p-4 ${className}`}
+      onClick={triggerBounce}
+      className={`jelly-glass relative flex cursor-pointer items-start gap-3.5 overflow-hidden p-4 ${bounceClass} ${className}`}
       style={{
         background: palette.bg,
-        borderColor: `color-mix(in srgb, ${palette.accent} 45%, rgba(255,255,255,0.65))`,
-        boxShadow: `inset 0 2px 2px rgba(255,255,255,0.55), 0 8px 20px -8px ${palette.accent}44`,
+        borderColor: `color-mix(in srgb, ${palette.accent} 40%, rgba(255,255,255,0.45))`,
+        boxShadow: `inset 0 1px 2px rgba(255,255,255,0.34), 0 8px 20px -10px ${palette.accent}38`,
       }}
     >
       <span
-        className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/75 text-white"
+        className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/50 text-white"
         style={{
           background: `linear-gradient(155deg, ${palette.light}, ${palette.accent})`,
-          boxShadow: `0 3px 10px ${palette.accent}55`,
+          boxShadow: `0 3px 8px ${palette.accent}42`,
         }}
       >
-        <Icon size={16} strokeWidth={2.6} />
+        <Icon size={16} strokeWidth={2.5} />
       </span>
       <div className="min-w-0 flex-1 grid gap-0.5">
         {title && (

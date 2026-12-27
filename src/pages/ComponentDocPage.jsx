@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { COMPONENT_BY_SLUG } from '../data/componentsData.jsx';
+import { JellyText } from '../components/JellyText.jsx';
 import { JellyBadge, JellyCard } from '../components/jelly/index.js';
 import { ComponentPreview } from '../components/docs/ComponentPreview.jsx';
 
@@ -24,8 +25,8 @@ export function ComponentDocPage() {
           <JellyBadge size="sm" variant="soda">{item.category}</JellyBadge>
           {item.badge && <JellyBadge size="sm" dot>{item.badge}</JellyBadge>}
         </div>
-        <h1 className="m-0 font-display text-4xl font-bold sm:text-5xl" style={{ color: 'var(--ink)' }}>
-          {item.name}
+        <h1 className="m-0 font-display text-4xl font-normal sm:text-5xl" style={{ color: 'var(--ink)' }}>
+          <JellyText text={item.name} />
         </h1>
         <p className="m-0 max-w-2xl text-base leading-relaxed font-medium" style={{ color: 'var(--ink-muted)' }}>
           {item.description}

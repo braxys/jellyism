@@ -29,7 +29,7 @@ export function JellyTooltip({ content, placement = 'top', children, className =
             background: 'var(--glass-bg-strong)',
             color: 'var(--ink)',
             backdropFilter: 'blur(12px)',
-            boxShadow: 'inset 0 2px 2px rgba(255,255,255,0.7), 0 8px 20px -4px var(--jelly-shadow)',
+            boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.4), 0 8px 18px -6px var(--jelly-shadow)',
           }}
         >
           {content}

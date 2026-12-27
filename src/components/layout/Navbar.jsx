@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Github, Menu, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import { FLAVOR_LIST } from '../../utils/flavorEngine.js';
 import { useJelly } from '../../context/JellyContext.jsx';
 import { playBloop, playPop } from '../../utils/jellySound.js';
 import { JellyMascot } from '../JellyMascot.jsx';
+import { JellyText } from '../JellyText.jsx';
 
 const NAV_LINKS = [
   { to: '/docs', label: 'Docs', end: true },
@@ -14,8 +15,11 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
-  const { theme, toggleTheme, flavor, setFlavor, soundEnabled, toggleSound } = useJelly();
+  const { theme, toggleTheme, flavor, setFlavor, soundEnabled, toggleSound, reducedMotion } = useJelly();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [bouncingSwatch, setBouncingSwatch] = useState(null);
+  const [bead, setBead] = useState({ left: 0, width: 0, visible: false });
+  const navRef = useRef(null);
 
   const handleSoundClick = () => {
     const turningOn = !soundEnabled;
@@ -28,6 +32,21 @@ export function Navbar() {
   const handleFlavorSelect = (id) => {
     setFlavor(id);
     if (soundEnabled) playPop();
+    if (!reducedMotion) {
+      setBouncingSwatch(null);
+      window.requestAnimationFrame(() => setBouncingSwatch(id));
+    }
+  };
+
+  const moveBeadTo = (el) => {
+    if (!navRef.current || !el) return;
+    const navRect = navRef.current.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    setBead({
+      left: elRect.left - navRect.left,
+      width: elRect.width,
+      visible: true,
+    });
   };
 
   return (
@@ -39,16 +58,16 @@ export function Navbar() {
           background: 'var(--glass-bg-strong)',
         }}
       >
-        {/* Brand */}
+        {/* Brand with bouncy per-letter JellyText wordmark */}
         <Link to="/" className="group flex shrink-0 items-center gap-2.5 no-underline">
           <span className="transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
-            <JellyMascot size="sm" interactive={false} />
+            <JellyMascot size="sm" interactive />
           </span>
           <span
-            className="font-display text-xl font-bold tracking-tight"
+            className="font-display text-2xl font-normal tracking-wide"
             style={{ color: 'var(--ink)' }}
           >
-            Jellyism
+            <JellyText text="Jellyism" />
           </span>
           <span
             className="hidden rounded-full px-2 py-0.5 font-mono text-[10px] font-bold sm:inline-flex"
@@ -57,25 +76,37 @@ export function Navbar() {
               color: 'var(--jelly-primary)',
             }}
           >
-            v2.0
+            v2.1
           </span>
         </Link>
 
-        {/* Center Nav */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+        {/* Center Nav with Jellico Sliding Liquid Bead */}
+        <nav
+          ref={navRef}
+          onMouseLeave={() => setBead((prev) => ({ ...prev, visible: false }))}
+          className="relative hidden items-center gap-1 py-1 md:flex"
+          aria-label="Main navigation"
+        >
+          <span
+            aria-hidden="true"
+            className="jelly-nav-bead"
+            style={{
+              width: `${bead.width}px`,
+              transform: `translateX(${bead.left}px)`,
+              opacity: bead.visible ? 1 : 0,
+            }}
+          />
           {NAV_LINKS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
-              className={({ isActive }) =>
-                `jelly-hover-wobble rounded-full px-3.5 py-2 font-display text-sm font-semibold no-underline transition-all ${
-                  isActive ? 'shadow-sm' : 'hover:bg-[var(--jelly-tint)]/60'
-                }`
-              }
+              onMouseEnter={(e) => moveBeadTo(e.currentTarget)}
+              onFocus={(e) => moveBeadTo(e.currentTarget)}
+              className="relative z-10 rounded-full px-4 py-2 font-sans text-sm font-bold no-underline transition-transform duration-300 hover:scale-[1.06] active:scale-[1.12,0.88]"
               style={({ isActive }) => ({
-                background: isActive ? 'var(--jelly-tint)' : 'transparent',
-                color: isActive ? 'var(--ink)' : 'var(--ink-muted)',
+                color: isActive ? 'var(--jelly-primary)' : 'var(--ink)',
+                transitionTimingFunction: 'var(--jelly-boing)',
               })}
             >
               {item.label}
@@ -85,9 +116,9 @@ export function Navbar() {
 
         {/* Right Controls */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* Quick 5 Flavor Swatch Dots */}
+          {/* Quick 5 Flavor Swatch Dots — bouncy on click */}
           <div
-            className="hidden items-center gap-1.5 rounded-full border border-white/60 px-2 py-1 lg:flex"
+            className="hidden items-center gap-1.5 rounded-full border border-white/45 px-2 py-1 lg:flex"
             style={{ background: 'var(--mold-bg)' }}
             role="group"
             aria-label="Quick flavor switcher"
@@ -102,11 +133,16 @@ export function Navbar() {
                   aria-label={`Switch flavor to ${f.name}`}
                   aria-pressed={active}
                   onClick={() => handleFlavorSelect(f.id)}
-                  className="h-5 w-5 cursor-pointer rounded-full border-2 p-0 transition-transform duration-200 hover:scale-125"
+                  onAnimationEnd={() => {
+                    if (bouncingSwatch === f.id) setBouncingSwatch(null);
+                  }}
+                  className={`h-5 w-5 cursor-pointer rounded-full border-2 p-0 transition-transform duration-200 hover:scale-125 ${
+                    bouncingSwatch === f.id ? 'animate-jelly-blob-boing' : ''
+                  }`}
                   style={{
-                    background: `radial-gradient(circle at 32% 28%, ${f.light}, ${f.fill} 65%, ${f.deep})`,
-                    borderColor: active ? 'var(--ink)' : 'rgba(255,255,255,0.85)',
-                    transform: active ? 'scale(1.18)' : undefined,
+                    background: `radial-gradient(circle at 35% 30%, ${f.light}, ${f.fill} 66%, ${f.deep})`,
+                    borderColor: active ? 'var(--ink)' : 'rgba(255,255,255,0.65)',
+                    transform: active ? 'scale(1.16)' : undefined,
                   }}
                 />
               );
@@ -120,7 +156,7 @@ export function Navbar() {
             title={soundEnabled ? 'Mute jelly sounds' : 'Enable cute bloop sounds'}
             aria-label={soundEnabled ? 'Mute jelly sounds' : 'Enable cute bloop sounds'}
             aria-pressed={soundEnabled}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/60 transition hover:scale-105"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/45 transition hover:scale-105"
             style={{
               background: soundEnabled ? 'var(--jelly-tint)' : 'transparent',
               color: soundEnabled ? 'var(--jelly-primary)' : 'var(--ink-muted)',
@@ -135,7 +171,7 @@ export function Navbar() {
             onClick={toggleTheme}
             title={theme === 'light' ? 'Switch to Dark Berry Mode' : 'Switch to Cream Light Mode'}
             aria-label={theme === 'light' ? 'Switch to Dark Berry Mode' : 'Switch to Cream Light Mode'}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/60 transition hover:scale-105"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/45 transition hover:scale-105"
             style={{
               background: 'transparent',
               color: 'var(--ink)',
@@ -150,7 +186,7 @@ export function Navbar() {
             target="_blank"
             rel="noreferrer"
             aria-label="Jellyism GitHub repository"
-            className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/60 transition hover:scale-105 sm:inline-flex"
+            className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/45 transition hover:scale-105 sm:inline-flex"
             style={{ color: 'var(--ink)' }}
           >
             <Github size={17} />
@@ -161,7 +197,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/60 md:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/45 md:hidden"
             style={{ color: 'var(--ink)', background: 'var(--jelly-tint)' }}
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -181,7 +217,7 @@ export function Navbar() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-2xl px-4 py-2.5 font-display text-sm font-semibold no-underline hover:bg-[var(--jelly-tint)]"
+                className="rounded-2xl px-4 py-2.5 font-sans text-sm font-bold no-underline hover:bg-[var(--jelly-tint)]"
                 style={{ color: 'var(--ink)' }}
               >
                 {item.label}
@@ -200,8 +236,8 @@ export function Navbar() {
                 onClick={() => handleFlavorSelect(f.id)}
                 className="h-6 w-6 cursor-pointer rounded-full border-2 p-0"
                 style={{
-                  background: `radial-gradient(circle at 32% 28%, ${f.light}, ${f.fill} 65%, ${f.deep})`,
-                  borderColor: flavor === f.id ? 'var(--ink)' : 'rgba(255,255,255,0.85)',
+                  background: `radial-gradient(circle at 35% 30%, ${f.light}, ${f.fill} 66%, ${f.deep})`,
+                  borderColor: flavor === f.id ? 'var(--ink)' : 'rgba(255,255,255,0.65)',
                 }}
               />
             ))}

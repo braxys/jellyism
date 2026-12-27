@@ -33,7 +33,7 @@ export function JellySlider({
         {label && (
           <label
             htmlFor={id}
-            className="font-display text-sm font-semibold"
+            className="font-sans text-sm font-bold"
             style={{ color: 'var(--ink)' }}
           >
             {label}
@@ -89,24 +89,24 @@ export function JellySlider({
           </div>
         )}
 
-        {/* Glossy jelly bubble thumb */}
+        {/* Glossy jelly bubble thumb (softened satin highlight) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 z-10 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/85"
+          className="pointer-events-none absolute top-1/2 z-10 h-7 w-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/60"
           style={{
             left: `${pct}%`,
             background:
-              'radial-gradient(circle at 34% 28%, #ffffff 0%, var(--jelly-light) 28%, var(--jelly-primary) 68%, var(--jelly-deep) 100%)',
-            boxShadow: '0 4px 12px var(--jelly-shadow), inset 0 -3px 6px rgba(0,0,0,0.12)',
+              'radial-gradient(circle at 35% 30%, var(--jelly-light) 0%, var(--jelly-primary) 62%, var(--jelly-deep) 100%)',
+            boxShadow: '0 4px 10px var(--jelly-shadow), inset 0 -2px 5px rgba(0,0,0,0.12)',
             transform: `translate(-50%, -50%) scale(${
               dragging && !reducedMotion ? '1.22, 0.86' : '1, 1'
             })`,
             transition: dragging
               ? 'transform 120ms ease-out'
-              : 'left 120ms ease-out, transform 340ms var(--jelly-spring)',
+              : 'left 120ms ease-out, transform 420ms var(--jelly-boing)',
           }}
         >
-          <span className="absolute top-1 left-1.5 h-2 w-2.5 -rotate-20 rounded-full bg-white/85" />
+          <span className="absolute top-1.5 left-1.5 h-1.5 w-2 -rotate-20 rounded-full bg-white/50" />
         </div>
 
         {/* Accessible native range input overlay */}

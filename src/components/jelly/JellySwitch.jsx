@@ -92,13 +92,13 @@ export function JellySwitch({
           )}
         </span>
 
-        {/* Crisp specular highlight sitting above the goo layer */}
+        {/* Soft specular highlight sitting above the goo layer */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-[8px] left-[10px] h-[6px] w-[10px] rounded-full bg-white/80 transition-transform duration-300"
+          className="pointer-events-none absolute top-[8px] left-[10px] h-[5px] w-[9px] rounded-full bg-white/48 transition-transform duration-300"
           style={{
             transform: `translateX(${checked ? 32 : 0}px)`,
-            transitionTimingFunction: 'var(--jelly-spring)',
+            transitionTimingFunction: 'var(--jelly-boing)',
           }}
         />
       </span>
@@ -106,7 +106,7 @@ export function JellySwitch({
       {(label || description) && (
         <span className="grid gap-0.5">
           {label && (
-            <span className="font-display text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+            <span className="font-sans text-sm font-bold" style={{ color: 'var(--ink)' }}>
               {label}
             </span>
           )}
@@ -185,7 +185,7 @@ export function JellyCheckbox({
       {(label || description) && (
         <span className="grid gap-0.5">
           {label && (
-            <span className="font-display text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+            <span className="font-sans text-sm font-bold" style={{ color: 'var(--ink)' }}>
               {label}
             </span>
           )}

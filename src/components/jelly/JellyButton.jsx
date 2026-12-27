@@ -108,7 +108,7 @@ export function JellyButton({
         onKeyUp?.(e);
       }}
       style={{ ...flavorVars, ...style }}
-      className={`group relative inline-flex select-none items-center justify-center border-0 bg-transparent p-0 font-display font-semibold tracking-tight ${
+      className={`group relative inline-flex select-none items-center justify-center border-0 bg-transparent p-0 font-display font-normal tracking-wide ${
         disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
       } ${wobble && !disabled ? 'jelly-hover-wobble' : ''} ${
         magnetic && !disabled ? 'jelly-tilt-target' : ''

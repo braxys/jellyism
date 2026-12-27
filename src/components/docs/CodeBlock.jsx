@@ -42,7 +42,7 @@ export function CodeBlock({ code = '', language = 'jsx', title }) {
           className="jelly-hover-wobble inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-display text-xs font-semibold text-white transition hover:bg-white/20"
         >
           {copied ? <Check size={13} /> : <Copy size={13} />}
-          <span>{copied ? 'Copied! ✨' : 'Copy'}</span>
+          <span>{copied ? 'Copied!' : 'Copy'}</span>
         </button>
       </div>
       <pre className="m-0 overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:text-[13px]">

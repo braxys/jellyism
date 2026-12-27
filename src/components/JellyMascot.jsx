@@ -4,11 +4,11 @@ import { useJellyPop } from '../hooks/useJellyPop.js';
 import { playBloop } from '../utils/jellySound.js';
 
 const POKE_LINES = [
-  'Boing! ✨',
+  'Boing!',
   'Squishy~',
   'Wobble wobble!',
-  'So glossy!',
-  'Try a new flavor!',
+  'So soft!',
+  'Try another flavor!',
   'Hehe, tickles!',
 ];
 
@@ -76,7 +76,7 @@ export function JellyMascot({
   const handlePoke = (event) => {
     if (!interactive) return;
     if (soundEnabled) playBloop();
-    triggerPop(event, fill, size === 'sm' ? 5 : 10);
+    triggerPop(event, fill, size === 'sm' ? 4 : 8);
     setJiggleKey((k) => k + 1);
     setIsSquished(true);
     window.setTimeout(() => setIsSquished(false), 260);
@@ -97,18 +97,18 @@ export function JellyMascot({
     <Wrapper
       ref={rootRef}
       type={isButton ? 'button' : undefined}
-      onClick={isButton ? handlePoke : undefined}
+      onClick={interactive ? handlePoke : undefined}
       onMouseEnter={interactive ? () => setIsHovered(true) : undefined}
       onMouseLeave={interactive ? () => setIsHovered(false) : undefined}
       aria-label={isButton ? 'Poke Jelli the mascot' : undefined}
       className={`relative inline-flex select-none items-center justify-center border-0 bg-transparent p-0 focus-visible:outline-none ${
-        isButton ? 'cursor-pointer' : ''
+        interactive ? 'cursor-pointer' : ''
       } ${className}`}
       style={{ width: dims.box, height: dims.box }}
     >
       {showBubble && bubbleText && (
         <span
-          className="animate-jelly-bounce-in pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/80 px-3 py-1 font-display text-xs font-semibold shadow-lg"
+          className="animate-jelly-bounce-in pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/60 px-3 py-1 font-display text-sm shadow-md"
           style={{
             background: 'var(--glass-bg-strong)',
             color: 'var(--ink)',
@@ -124,14 +124,14 @@ export function JellyMascot({
         viewBox="0 0 120 120"
         width={dims.box}
         height={dims.box}
-        className={`${jiggleKey > 0 && !reducedMotion ? 'animate-jelly-jiggle' : ''} ${
+        className={`${jiggleKey > 0 && !reducedMotion ? 'animate-jelly-blob-boing' : ''} ${
           interactive && !reducedMotion ? 'transition-transform duration-300 hover:scale-105' : ''
         }`}
         style={{
           filter:
             size === 'sm'
-              ? `drop-shadow(0 3px 6px ${fill}55)`
-              : `drop-shadow(0 14px 22px ${fill}55)`,
+              ? `drop-shadow(0 3px 6px ${fill}40)`
+              : `drop-shadow(0 12px 20px ${fill}3d)`,
           transform: isSquished && !reducedMotion ? 'scale(1.16, 0.84)' : undefined,
         }}
         role="img"
@@ -139,12 +139,12 @@ export function JellyMascot({
       >
         <defs>
           <radialGradient id={gradientId} cx="35%" cy="26%" r="76%">
-            <stop offset="0%" stopColor={light} stopOpacity="0.96" />
-            <stop offset="48%" stopColor={fill} stopOpacity="0.88" />
+            <stop offset="0%" stopColor={light} stopOpacity="0.94" />
+            <stop offset="50%" stopColor={fill} stopOpacity="0.88" />
             <stop offset="100%" stopColor={deep} stopOpacity="0.95" />
           </radialGradient>
           <radialGradient id={`${gradientId}-glow`} cx="50%" cy="88%" r="55%">
-            <stop offset="0%" stopColor={glow} stopOpacity="0.82" />
+            <stop offset="0%" stopColor={glow} stopOpacity="0.56" />
             <stop offset="100%" stopColor={glow} stopOpacity="0" />
           </radialGradient>
         </defs>
@@ -153,33 +153,30 @@ export function JellyMascot({
         <path
           d="M60 14 C88 14, 106 34, 106 66 C106 94, 88 106, 60 106 C32 106, 14 94, 14 66 C14 34, 32 14, 60 14 Z"
           fill={`url(#${gradientId})`}
-          stroke="rgba(255,255,255,0.78)"
-          strokeWidth="2.5"
+          stroke="rgba(255,255,255,0.52)"
+          strokeWidth="2.2"
         />
 
-        {/* Subsurface bottom inner glow */}
+        {/* Soft subsurface inner glow */}
         <path
           d="M22 68 C22 90, 38 101, 60 101 C82 101, 98 90, 98 68 C90 88, 76 96, 60 96 C44 96, 30 88, 22 68 Z"
           fill={`url(#${gradientId}-glow)`}
         />
 
-        {/* Glossy curved highlight pill */}
-        <ellipse
-          cx="41"
-          cy="34"
-          rx="18"
-          ry="8.5"
-          transform="rotate(-24 41 34)"
-          fill="#ffffff"
-          fillOpacity="0.72"
+        {/* Tamed delicate curved highlight (Jellico satin feel) */}
+        <path
+          d="M28 40 C33 27, 45 21, 58 21"
+          fill="none"
+          stroke="#ffffff"
+          strokeOpacity="0.46"
+          strokeWidth="5.5"
+          strokeLinecap="round"
         />
-        {/* Secondary sparkle dot */}
-        <circle cx="66" cy="25" r="4.5" fill="#ffffff" fillOpacity="0.68" />
-        {dims.gloss && <circle cx="77" cy="29" r="2.2" fill="#ffffff" fillOpacity="0.55" />}
+        {dims.gloss && <circle cx="70" cy="23" r="2.8" fill="#ffffff" fillOpacity="0.42" />}
 
         {/* Rosy blushing cheeks */}
-        <ellipse cx="32" cy="72" rx="8.5" ry="5" fill="#ff7ab8" fillOpacity="0.55" />
-        <ellipse cx="88" cy="72" rx="8.5" ry="5" fill="#ff7ab8" fillOpacity="0.55" />
+        <ellipse cx="32" cy="72" rx="8.5" ry="5" fill="#ff7ab8" fillOpacity="0.45" />
+        <ellipse cx="88" cy="72" rx="8.5" ry="5" fill="#ff7ab8" fillOpacity="0.45" />
 
         {/* Eyes */}
         {isSquished ? (
@@ -189,32 +186,30 @@ export function JellyMascot({
           </g>
         ) : (
           <g className={size !== 'sm' && !reducedMotion ? 'animate-jelly-blink' : ''}>
-            {/* Left eye */}
-            <circle cx="43" cy="63" r="8.2" fill="#2a1238" />
-            <circle cx={43 + pupil.x} cy={63 + pupil.y} r="3.4" fill="#ffffff" />
+            <circle cx="43" cy="63" r="8" fill="#2a1238" />
+            <circle cx={43 + pupil.x} cy={63 + pupil.y} r="3.1" fill="#ffffff" fillOpacity="0.92" />
             <circle
               cx={46.5 + pupil.x * 0.6}
               cy={67 + pupil.y * 0.6}
-              r={isHovered ? 1.8 : 1.3}
+              r={isHovered ? 1.6 : 1.2}
               fill="#ffffff"
-              fillOpacity="0.85"
+              fillOpacity="0.72"
             />
-            {/* Right eye */}
-            <circle cx="77" cy="63" r="8.2" fill="#2a1238" />
-            <circle cx={77 + pupil.x} cy={63 + pupil.y} r="3.4" fill="#ffffff" />
+            <circle cx="77" cy="63" r="8" fill="#2a1238" />
+            <circle cx={77 + pupil.x} cy={63 + pupil.y} r="3.1" fill="#ffffff" fillOpacity="0.92" />
             <circle
               cx={80.5 + pupil.x * 0.6}
               cy={67 + pupil.y * 0.6}
-              r={isHovered ? 1.8 : 1.3}
+              r={isHovered ? 1.6 : 1.2}
               fill="#ffffff"
-              fillOpacity="0.85"
+              fillOpacity="0.72"
             />
           </g>
         )}
 
         {/* Cute expressive mouth */}
         {isSquished ? (
-          <ellipse cx="60" cy="77" rx="6" ry="4.5" fill="#2a1238" />
+          <ellipse cx="60" cy="77" rx="5.8" ry="4.2" fill="#2a1238" />
         ) : isHovered ? (
           <path
             d="M52 74 Q60 85 68 74 Z"
@@ -228,7 +223,7 @@ export function JellyMascot({
             d="M52 74 Q60 82 68 74"
             fill="none"
             stroke="#2a1238"
-            strokeWidth="3.6"
+            strokeWidth="3.5"
             strokeLinecap="round"
           />
         )}
